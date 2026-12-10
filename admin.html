@@ -1182,6 +1182,35 @@ body.dark-mode ::selection { background:#E0A636; color:#071B19; }
 .ord-btn.pause-on{background:#c0392b;border-color:#c0392b;color:#fff}
 .nav-badge{display:inline-block;min-width:20px;padding:0 6px;margin-inline-start:8px;border-radius:999px;background:#F39A1D;color:#fff;font-size:12px;font-weight:900;text-align:center;line-height:20px}
 </style>
+<style id="admin-orders-v3">
+.ord-toolbar{display:flex;gap:8px;margin-bottom:10px}
+.ord-toolbar .ord-search{flex:1;min-width:0}
+.ord-period{padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-light);font:700 14px inherit;font-family:inherit}
+.ord-controls{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.ord-chip{flex:0 0 auto;white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.ord-chip i{font-style:normal;font-size:11px;min-width:20px;padding:0 5px;border-radius:999px;background:rgba(128,128,128,.18);text-align:center}
+#ordersList{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.ord-day{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.ord-day h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:16px;font-weight:900;color:var(--text-light);padding:0 4px 6px;border-bottom:1px solid var(--border)}
+.ord-day h3 span{font-size:12px;font-weight:700;color:var(--text-muted)}
+.ord-card{--st:#8a8f98;display:block;padding:0;gap:0;overflow:hidden;border-radius:14px;border-inline-start:5px solid var(--st)}
+.ord-card.st-new{--st:#F39A1D;background:rgba(243,154,29,.07)}
+.ord-card.st-preparing{--st:#2f80ed}.ord-card.st-delivering{--st:#8e5bd9}.ord-card.st-done{--st:#16915a}.ord-card.st-cancelled{--st:#c0392b;opacity:.65}
+.ord-head{display:grid;grid-template-columns:48px minmax(0,1fr) auto auto;grid-template-areas:"time who pill total" ". sum sum sum" ". note note note";gap:4px 10px;align-items:center;width:100%;padding:12px 14px;background:none;border:0;cursor:pointer;color:var(--text-light);font-family:inherit;text-align:start}
+.ord-head .ord-time{grid-area:time;font-size:13px;font-weight:800}
+.ord-who{grid-area:who;display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;min-width:0}
+.ord-who b{font-size:15px;overflow-wrap:anywhere}.ord-who small{font-size:11px;color:var(--text-muted)}
+.ord-pill{grid-area:pill;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;color:#fff;background:var(--st);white-space:nowrap}
+.ord-head .ord-total{grid-area:total;font-size:15px;white-space:nowrap}
+.ord-summary{grid-area:sum;font-size:13px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ord-head .ord-note{grid-area:note;font-size:12.5px;padding:5px 9px}
+.ord-next{display:block;width:calc(100% - 28px);margin:0 14px 12px;padding:9px;border:0;border-radius:10px;background:var(--st);color:#fff;font:800 13.5px inherit;font-family:inherit;cursor:pointer}
+.ord-next:disabled{opacity:.6}
+.ord-body{display:grid;gap:10px;padding:12px 14px;border-top:1px dashed var(--border)}
+.ord-body[hidden]{display:none}
+@media (min-width:700px){.ord-next{width:auto;min-width:180px;margin-inline-start:auto}}
+@media (max-width:480px){.ord-head{grid-template-columns:66px minmax(0,1fr) auto;grid-template-areas:"time who total" "pill sum sum" "note note note"}.ord-pill{padding:2px 6px;font-size:10.5px;justify-self:start}}
+</style>
 </head>
 <body>
 
@@ -1321,14 +1350,22 @@ body.dark-mode ::selection { background:#E0A636; color:#071B19; }
           </div>
         </div>
         <div class="ord-stats" id="ordersStats"></div>
-        <div class="ord-controls">
+        <div class="ord-toolbar">
           <input type="search" id="ordersSearch" class="ord-search" placeholder="بحث بالاسم أو الهاتف أو رقم الطلب" aria-label="بحث في الطلبات">
-          <button type="button" class="ord-chip active" data-filter="all">الكل</button>
-          <button type="button" class="ord-chip" data-filter="new">جديد</button>
-          <button type="button" class="ord-chip" data-filter="preparing">قيد التحضير</button>
-          <button type="button" class="ord-chip" data-filter="delivering">في الطريق</button>
-          <button type="button" class="ord-chip" data-filter="done">تم التسليم</button>
-          <button type="button" class="ord-chip" data-filter="cancelled">ملغي</button>
+          <select id="ordersPeriod" class="ord-period" aria-label="الفترة">
+            <option value="all">كل الأيام</option>
+            <option value="today">اليوم</option>
+            <option value="yesterday">أمس</option>
+            <option value="week">آخر 7 أيام</option>
+          </select>
+        </div>
+        <div class="ord-controls">
+          <button type="button" class="ord-chip active" data-filter="all">الكل <i></i></button>
+          <button type="button" class="ord-chip" data-filter="new">جديد <i></i></button>
+          <button type="button" class="ord-chip" data-filter="preparing">قيد التحضير <i></i></button>
+          <button type="button" class="ord-chip" data-filter="delivering">في الطريق <i></i></button>
+          <button type="button" class="ord-chip" data-filter="done">تم التسليم <i></i></button>
+          <button type="button" class="ord-chip" data-filter="cancelled">ملغي <i></i></button>
         </div>
         <div id="ordersList" class="orders-list">
           <div class="empty-state">لا توجد طلبات حتى الآن</div>
@@ -1689,7 +1726,7 @@ function loadMenu(){
 
 const ORDER_STATUS = { new:'جديد', preparing:'قيد التحضير', delivering:'في الطريق', done:'تم التسليم', cancelled:'ملغي' };
 const OPEN_MIN = 10*60, CLOSE_MIN = 2*60; // 10:00 → 02:00 (توقيت الجزائر)
-let orderFilter='all', orderSearch='', knownOrderKeys=null, ordersAudioCtx=null, dbConnected=true;
+let orderPeriod='all', openOrders=new Set(), orderFilter='all', orderSearch='', knownOrderKeys=null, ordersAudioCtx=null, dbConnected=true;
 
 function algiersMinutes(){
   try{
@@ -1754,8 +1791,8 @@ function updateOrderBadges(){
 
 function renderOrdersStats(){
   const el=document.getElementById('ordersStats'); if(!el) return;
-  const today=dayKey(Date.now());
-  const todays=orders.filter(o=>dayKey(o.timestamp)===today && o.status!=='cancelled');
+  const today=workDay(Date.now());
+  const todays=orders.filter(o=>workDay(o.timestamp)===today && o.status!=='cancelled');
   const revenue=todays.reduce((t,o)=>t+(Number(o.total)||0),0);
   const open=isOpenNow() && !ordersPaused;
   const state= ordersPaused ? 'متوقف مؤقتاً' : (isOpenNow() ? 'مفتوح' : 'مغلق');
@@ -1777,41 +1814,76 @@ function orderItemsHtml(o){
   return t ? '<ul class="ord-items">'+t.split(/\s*,\s*/).map(x=>`<li>${escapeHtml(x)}</li>`).join('')+'</ul>' : '<div class="ord-time">لا توجد بيانات</div>';
 }
 
+function workDay(ts){ return ts ? dayKey(Number(ts)-3*3600e3) : ''; }
+function dayLabel(key){
+  if(!key) return 'بدون تاريخ';
+  if(key===workDay(Date.now())) return 'اليوم';
+  if(key===workDay(Date.now()-86400e3)) return 'أمس';
+  return new Date(key+'T12:00:00Z').toLocaleDateString('ar-DZ',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+}
+const NEXT_STEP={ new:['preparing','بدء التحضير'], preparing:['delivering','خرج للتوصيل'], delivering:['done','تم التسليم'] };
+
+function orderCardHtml(o){
+  const st=o.status||'new', key=escapeHtml(o.firebaseKey);
+  const name=o.customer||o.name||'غير معروف', phone=String(o.phone||o.phoneNumber||'').replace(/\s/g,'');
+  const address=String(o.address||o.location||'غير محدد');
+  const code=o.code||String(o.firebaseKey).slice(-5).toUpperCase();
+  const mc=address.match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
+  const copyText=(address.match(/\(([^)]+)\)/)||[])[1]||address;
+  const wa=/^0[5-7]\d{8}$/.test(phone)?`https://wa.me/213${phone.slice(1)}?text=${encodeURIComponent('السلام عليكم '+name+'، بخصوص طلبك #'+code+' من TACOVA')}`:'';
+  const time=o.timestamp?new Date(Number(o.timestamp)).toLocaleTimeString('fr-FR',{timeZone:'Africa/Algiers',hour:'2-digit',minute:'2-digit'}):'';
+  const list=Array.isArray(o.items)?o.items:Object.values(o.items||{});
+  const summary=list.filter(i=>i&&(i.name||i.title)).map(i=>(i.qty||i.quantity||1)+'× '+(i.name||i.title)).join('، ') || String(o.cartItems||o.order||o.dishes||o.products||'');
+  const next=NEXT_STEP[st];
+  return `<article class="ord-card st-${escapeHtml(st)}" data-key="${key}">
+    <button type="button" class="ord-head" data-act="toggle" aria-expanded="${openOrders.has(o.firebaseKey)}">
+      <span class="ord-time">${escapeHtml(time)}</span>
+      <span class="ord-who"><b>${escapeHtml(name)}</b><small>#${escapeHtml(code)}</small></span>
+      <span class="ord-pill">${escapeHtml(ORDER_STATUS[st]||st)}</span>
+      <span class="ord-total">${escapeHtml(fmtDZ(o.total||o.price||''))}</span>
+      <span class="ord-summary">${escapeHtml(summary)}</span>
+      ${o.notes?`<span class="ord-note">📝 ${escapeHtml(o.notes)}</span>`:''}
+    </button>
+    ${next?`<button type="button" class="ord-next" data-act="next" data-next="${next[0]}">${next[1]}</button>`:''}
+    <div class="ord-body" ${openOrders.has(o.firebaseKey)?'':'hidden'}>
+      ${orderItemsHtml(o)}
+      <div class="ord-row"><span class="lbl">الهاتف</span><span dir="ltr">${escapeHtml(phone||'غير متوفر')}</span>
+        ${phone?`<a class="ord-btn" href="tel:${escapeHtml(phone)}">اتصال</a>`:''}${wa?`<a class="ord-btn" target="_blank" rel="noopener" href="${wa}">واتساب</a>`:''}</div>
+      <div class="ord-row"><span class="lbl">العنوان</span><span>${escapeHtml(address)}</span>
+        <button type="button" class="ord-btn" data-act="copy" data-text="${escapeHtml(copyText)}">نسخ</button>
+        ${mc?`<a class="ord-btn" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${escapeHtml(mc[1])},${escapeHtml(mc[2])}">الخريطة</a>`:''}</div>
+      <div class="ord-foot">
+        <label class="lbl">الحالة <select class="ord-status" data-act="status">${Object.keys(ORDER_STATUS).map(k=>`<option value="${k}" ${k===st?'selected':''}>${ORDER_STATUS[k]}</option>`).join('')}</select></label>
+        <button type="button" class="ord-btn danger" data-act="del">حذف</button>
+      </div>
+    </div>
+  </article>`;
+}
+
 function renderOrders(){
   renderOrdersStats();
   const list=document.getElementById('ordersList'); if(!list) return;
   const q=orderSearch.trim().toLowerCase();
-  const shown=orders.filter(o=>{
-    const st=o.status||'new';
-    if(orderFilter!=='all' && st!==orderFilter) return false;
-    if(!q) return true;
-    return [o.name,o.customer,o.phone,o.phoneNumber,o.code].some(v=>String(v||'').toLowerCase().includes(q));
+  const now=Date.now(), today=workDay(now), yesterday=workDay(now-86400e3), weekStart=workDay(now-6*86400e3);
+  // الفترة والبحث أولاً، حتى تعكس عدادات الحالات ما هو معروض
+  const base=orders.filter(o=>{
+    const d=workDay(o.timestamp);
+    if(orderPeriod==='today' && d!==today) return false;
+    if(orderPeriod==='yesterday' && d!==yesterday) return false;
+    if(orderPeriod==='week' && d<weekStart) return false;
+    return !q || [o.name,o.customer,o.phone,o.phoneNumber,o.code].some(v=>String(v||'').toLowerCase().includes(q));
   });
+  document.querySelectorAll('.ord-chip').forEach(c=>{
+    const f=c.dataset.filter, n=f==='all'?base.length:base.filter(o=>(o.status||'new')===f).length;
+    c.querySelector('i').textContent=n;
+  });
+  const shown=base.filter(o=>orderFilter==='all' || (o.status||'new')===orderFilter);
   if(!shown.length){ list.innerHTML='<div class="empty-state">'+(orders.length?'لا توجد نتائج مطابقة':'لا توجد طلبات حتى الآن')+'</div>'; return; }
-  list.innerHTML=shown.map(o=>{
-    const st=o.status||'new', key=escapeHtml(o.firebaseKey);
-    const name=o.customer||o.name||'غير معروف', phone=String(o.phone||o.phoneNumber||'').replace(/\s/g,'');
-    const address=String(o.address||o.location||'غير محدد');
-    const code=o.code||String(o.firebaseKey).slice(-5).toUpperCase();
-    const mc=address.match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
-    const copyText=(address.match(/\(([^)]+)\)/)||[])[1]||address;
-    const wa=/^0[5-7]\d{8}$/.test(phone)?`https://wa.me/213${phone.slice(1)}?text=${encodeURIComponent('السلام عليكم '+name+'، بخصوص طلبك #'+code+' من TACOVA')}`:'';
-    return `<div class="ord-card ${st==='new'?'is-new':''}" data-key="${key}">
-      <div class="ord-top">
-        <div><span class="ord-code">#${escapeHtml(code)}</span> <span class="ord-time">${escapeHtml(fmtTime(o.timestamp))}</span></div>
-        <select class="ord-status" data-act="status" aria-label="حالة الطلب">${Object.keys(ORDER_STATUS).map(k=>`<option value="${k}" ${k===st?'selected':''}>${ORDER_STATUS[k]}</option>`).join('')}</select>
-      </div>
-      <div class="ord-row"><span class="lbl">الزبون</span>${escapeHtml(name)}</div>
-      <div class="ord-row"><span class="lbl">الهاتف</span><span dir="ltr">${escapeHtml(phone||'غير متوفر')}</span>
-        ${phone?`<a class="ord-btn" href="tel:${escapeHtml(phone)}">اتصال</a>`:''}${wa?`<a class="ord-btn" target="_blank" rel="noopener" href="${wa}">واتساب</a>`:''}</div>
-      <div class="ord-row"><span class="lbl">العنوان</span>${escapeHtml(address)}
-        <button type="button" class="ord-btn" data-act="copy" data-text="${escapeHtml(copyText)}">نسخ</button>
-        ${mc?`<a class="ord-btn" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${escapeHtml(mc[1])},${escapeHtml(mc[2])}">الخريطة</a>`:''}</div>
-      ${orderItemsHtml(o)}
-      ${o.notes?`<div class="ord-note">📝 ${escapeHtml(o.notes)}</div>`:''}
-      <div class="ord-foot"><div class="ord-total">${escapeHtml(fmtDZ(o.total||o.price||''))}</div>
-        <div class="ord-actions"><button type="button" class="ord-btn danger" data-act="del">حذف</button></div></div>
-    </div>`;
+  const days=new Map();
+  shown.forEach(o=>{ const d=workDay(o.timestamp); if(!days.has(d)) days.set(d,[]); days.get(d).push(o); });
+  list.innerHTML=[...days].map(([d,items])=>{
+    const sum=items.filter(o=>o.status!=='cancelled').reduce((t,o)=>t+(Number(o.total)||0),0);
+    return `<section class="ord-day"><h3>${escapeHtml(dayLabel(d))}<span>${items.length} طلب · ${escapeHtml(fmtDZ(sum))}</span></h3>${items.map(orderCardHtml).join('')}</section>`;
   }).join('');
 }
 
@@ -1824,7 +1896,14 @@ function renderOrders(){
   });
   list.addEventListener('click',e=>{
     const b=e.target.closest('[data-act]'); if(!b) return;
-    if(b.dataset.act==='copy'){
+    if(b.dataset.act==='toggle'){
+      const card=b.closest('.ord-card'), key=card.dataset.key, open=!openOrders.has(key);
+      open?openOrders.add(key):openOrders.delete(key);
+      b.setAttribute('aria-expanded',open); card.querySelector('.ord-body').hidden=!open;
+    } else if(b.dataset.act==='next'){
+      const key=b.closest('.ord-card').dataset.key; b.disabled=true;
+      db.ref('orders/'+key+'/status').set(b.dataset.next).then(()=>showToast('تم تحديث حالة الطلب','success')).catch(()=>{ b.disabled=false; showToast('تعذر تحديث الحالة','error'); });
+    } else if(b.dataset.act==='copy'){
       navigator.clipboard.writeText(b.dataset.text||'').then(()=>showToast('تم نسخ العنوان','success')).catch(()=>showToast('فشل النسخ','error'));
     } else if(b.dataset.act==='del'){
       const key=b.closest('.ord-card').dataset.key;
@@ -1834,6 +1913,7 @@ function renderOrders(){
     }
   });
   document.getElementById('ordersSearch').addEventListener('input',e=>{ orderSearch=e.target.value; renderOrders(); });
+  document.getElementById('ordersPeriod').addEventListener('change',e=>{ orderPeriod=e.target.value; renderOrders(); });
   document.querySelectorAll('.ord-chip').forEach(c=>c.addEventListener('click',()=>{
     orderFilter=c.dataset.filter; document.querySelectorAll('.ord-chip').forEach(x=>x.classList.toggle('active',x===c)); renderOrders();
   }));

@@ -2750,7 +2750,7 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
         </div>
     </section>
     <section class="section book-page" id="features"><div class="section-inner"><div class="section-header reveal"><span class="section-tag">علاش حنا</span><h2 class="section-title">جودة وثقة</h2><div class="section-divider"></div></div><div class="features-grid"><div class="feature-card reveal reveal-delay-1"><div class="feature-icon"><i class="fas fa-leaf"></i></div><h3>مكونات طازجة</h3><p>من خيرة المنتجين في سطيف</p></div><div class="feature-card reveal reveal-delay-2"><div class="feature-icon"><i class="fas fa-truck-fast"></i></div><h3>توصيل سريع</h3><p>في حدود 20-30 دقيقة</p></div><div class="feature-card reveal reveal-delay-3"><div class="feature-icon"><i class="fas fa-medal"></i></div><h3>طهاة محترفون</h3><p>فريق ذو خبرة</p></div><div class="feature-card reveal reveal-delay-4"><div class="feature-icon"><i class="fas fa-gem"></i></div><h3>تغليف ممتاز</h3><p>عبوات صحية تحافظ على الجودة</p></div></div></div></section>
-    <section class="section book-page" id="menu" style="background:var(--bg-primary)"><div class="section-inner"><div class="section-header reveal"><span class="section-tag">قائمتنا</span><h2 class="section-title">أطباق منتقاة</h2><div class="section-divider"></div></div><div class="menu-tabs reveal" id="menuTabs"></div><div class="menu-grid reveal" id="menuGrid"></div></div></section>
+    <section class="section book-page" id="menu" style="background:var(--bg-primary)"><div class="section-inner"><div class="section-header reveal"><span class="section-tag">قائمتنا</span><h2 class="section-title">أطباق منتقاة</h2><div class="section-divider"></div></div><div class="tm-bar"><div class="tm-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="tmSearch" placeholder="ابحث عن طبق" aria-label="ابحث عن طبق" autocomplete="off" enterkeyhint="search"><button type="button" id="tmClear" aria-label="مسح البحث" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="tm-suggest" id="tmSuggest" hidden></div><p class="tm-count" id="tmCount" aria-live="polite" hidden></p><nav class="tm-tabs" id="menuTabs"></nav></div><div class="tm-groups" id="menuGrid"></div></div></section>
     <section class="section delivery-section book-page" id="delivery"><div class="section-inner"><div class="section-header reveal"><span class="section-tag">التوصيل</span><h2 class="section-title">وين راك ساكن؟</h2><div class="section-divider"></div></div><div class="delivery-grid"><div class="delivery-form-card reveal reveal-delay-1"><h3 style="text-align:center;margin-bottom:22px;font-size:1.4rem;font-weight:800;">📝 أكمل بياناتك</h3><form id="deliveryForm"><input type="text" id="hpField" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0"><div class="form-group"><label for="customerName">الاسم الكامل</label><input type="text" id="customerName" required placeholder="اسمك الكامل"></div><div class="form-group"><label for="customerPhone">رقم الهاتف</label><input type="tel" id="customerPhone" required placeholder="07XX XXX XXX"></div><div class="form-group"><label for="deliveryAddress">العنوان من الخريطة</label><input type="text" id="deliveryAddress" readonly placeholder="حدد موقعك من الخريطة"></div><div class="form-group"><label for="deliveryNotes">ملاحظات</label><textarea id="deliveryNotes" placeholder="ملاحظات إضافية..."></textarea></div>
                 <button type="submit" class="btn-submit-delivery"><i class="fas fa-paper-plane"></i> تأكيد الطلب</button>
             </form></div><div class="reveal reveal-delay-2"><div class="map-search-box"><button class="btn-locate btn-gps" id="btnLocate" type="button" aria-label="تحديد موقعي"><i class="fas fa-location-crosshairs"></i></button><div class="autocomplete-wrapper"><input type="text" class="map-search-input" id="mapSearchInput" placeholder="ابحث عن حي أو شارع في سطيف..." autocomplete="off"><button class="btn-search-inline" id="btnSearch" type="button" aria-label="بحث"><i class="fas fa-search"></i></button><ul class="suggestions-list" id="suggestionsList"></ul></div></div><div class="zone-warning" id="zoneWarning"><i class="fas fa-exclamation-triangle"></i><span>هذا الموقع خارج نطاق التوصيل (سطيف فقط)</span></div><div style="position:relative"><div id="mapContainer"></div><div class="map-badge"><i class="fas fa-map-pin"></i> سطيف</div></div><div class="selected-location"><i class="fas fa-map-pin"></i><div><div id="locationText">سطيف</div><div class="location-coords" id="locationCoords">ولاية سطيف، الجزائر</div></div></div></div></div></div></section>
@@ -2853,12 +2853,12 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
             document.getElementById('cartItems').innerHTML='<div style="text-align:center;color:var(--text-muted);padding:40px 20px;font-size:1.1rem;font-weight:700">🛒<br>السلة فارغة</div>'; 
             document.getElementById('cartTotal').textContent='0 دج'; document.getElementById('btnCheckout').disabled=true; document.getElementById('btnCheckout').setAttribute('aria-disabled','true'); 
         } else { 
-            document.getElementById('cartItems').innerHTML = cart.map((i,idx)=>`<div class="cart-item-anim" style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--border-subtle);animation-delay:${idx*0.06}s"><span style="font-size:2.2rem">${sanitize(i.emoji||'🍽️')}</span><div style="flex:1"><div class="cart-item-name">${sanitize(i.name)}</div><span class="cart-item-price">${formatPrice(i.price)} دج</span></div><div style="display:flex;gap:8px;align-items:center"><button class="qty-btn" data-id="${sanitize(i.id)}" data-delta="-1">−</button><span style="min-width:24px;text-align:center;font-weight:800;font-size:1.1rem">${i.quantity}</span><button class="qty-btn" data-id="${sanitize(i.id)}" data-delta="1">+</button></div><button class="remove-item" aria-label="حذف" data-id="${sanitize(i.id)}" style="background:none;border:none;color:#ff1a1a;cursor:pointer;margin-right:10px;font-size:1.1rem"><i class="fas fa-trash-alt"></i></button></div>`).join(''); 
+            document.getElementById('cartItems').innerHTML = cart.map((i,idx)=>`<div class="cart-item-anim" style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--border-subtle);animation-delay:${idx*0.06}s"><span style="font-size:2.2rem">${sanitize(i.emoji||'🍽️')}</span><div style="flex:1"><div class="cart-item-name">${sanitize(i.name)}</div><span class="cart-item-price">${formatPrice(i.price)} دج</span></div><b class="cart-qty" dir="ltr">×${i.quantity}</b><button class="remove-item" aria-label="حذف" data-id="${sanitize(i.id)}" style="background:none;border:none;color:#ff1a1a;cursor:pointer;margin-right:10px;font-size:1.1rem"><i class="fas fa-trash-alt"></i></button></div>`).join(''); 
             document.getElementById('cartTotal').textContent = formatPrice(totalPrice) + ' دج'; document.getElementById('btnCheckout').disabled = false; document.getElementById('btnCheckout').setAttribute('aria-disabled','false'); 
-            document.querySelectorAll('.qty-btn').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation(); const id=String(btn.dataset.id), delta=parseInt(btn.dataset.delta); const item = cart.find(i=>String(i.id)===id); if(item){ item.quantity+=delta; if(item.quantity<=0) cart=cart.filter(i=>String(i.id)!==id); updateCartUI(); } })); 
             document.querySelectorAll('.remove-item').forEach(btn=>btn.addEventListener('click',e=>{ const id=String(btn.dataset.id); cart=cart.filter(i=>String(i.id)!==id); updateCartUI(); })); 
         } 
         updateOrderSummary();
+        if (typeof tmSyncQty === 'function') tmSyncQty();
     }
 
     function updateOrderSummary() {
@@ -2893,18 +2893,7 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
         } else {
             cart.push({...item, quantity:1});
         }
-        if(btnEl){ 
-            btnEl.classList.add('added'); 
-            btnEl.disabled = true;
-            btnEl.innerHTML='<i class="fas fa-check"></i> تم'; 
-            setTimeout(()=>{ 
-                btnEl.classList.remove('added'); 
-                btnEl.disabled = false;
-                btnEl.innerHTML='<i class="fas fa-plus"></i> أضف'; 
-            },1500); 
-        } 
         updateCartUI(); 
-        showToast(`تمت إضافة "${item.name}"`); 
     };
     
     window.removeFromCart = function(index) {
@@ -2998,54 +2987,212 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
         });
     }
     
-    function buildTabs(){ const c=document.getElementById('menuTabs'); c.innerHTML=''; categoriesList.forEach(cat=>{ const btn=document.createElement('button'); btn.className='menu-tab'+(cat===activeCategory?' active':''); btn.textContent=cat; btn.addEventListener('click',()=>{ document.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active')); btn.classList.add('active'); activeCategory=cat; renderMenu(cat); }); c.appendChild(btn); }); }
-    
-    function renderMenu(category){ 
-        const container = document.getElementById('menuGrid'); 
-        container.innerHTML = ''; 
-        const items = menuData.filter(i => i.category === category); 
-        if(!items.length){ 
-            container.innerHTML = '<p style="color:var(--text-muted);text-align:center;padding:40px;font-size:1.1rem;font-weight:700">لا توجد أطباق</p>'; 
-            return; 
-        } 
-        
-        items.forEach(item => { 
-            const div = document.createElement('div'); 
-            div.className = 'menu-item'; 
-            
-            const imageContent = (item.imageUrl || item.image) ? 
-                `<img src="${item.imageUrl || item.image}" alt="${item.name}" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="font-size:4.5rem;display:none">${item.emoji||'🍽️'}</span>` : 
-                `<span style="font-size:4.5rem">${item.emoji||'🍽️'}</span>`;
-                
-            const badgeContent = item.badge ? `<span class="menu-item-badge">${item.badge}</span>` : '';
-            
-            div.innerHTML = `
-                <div class="menu-item-image">
-                    ${imageContent}
-                    ${badgeContent}
-                </div>
-                <div class="menu-item-body">
-                    <h4>${sanitize(item.name)}</h4>
-                    <p class="desc">${sanitize(item.desc||'')}</p>
-                    <div class="menu-item-footer">
-                        <span class="menu-item-price">${formatPrice(item.price)} دج</span>
-                        <button class="btn-add-cart" data-id="${sanitize(item.id)}"><i class="fas fa-plus"></i> أضف</button>
-                    </div>
-                </div>
-            `; 
-            
-            container.appendChild(div); 
-        }); 
-        
-        container.querySelectorAll('.btn-add-cart').forEach(btn => { 
-            btn.addEventListener('click', function(e) { 
-                e.stopPropagation(); 
-                const itemId = this.getAttribute('data-id');
-                window.addToCart(itemId, this); 
-            }); 
-        }); 
+    /* ===== القائمة: كل الأقسام في صفحة واحدة + شريط أقسام ثابت + بحث ===== */
+    const tmPage = () => document.getElementById('menu');
+    let tmQuery = '', tmLockUntil = 0;
+    function tmNorm(v) { return String(v || '').toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+    function tmAttr(v) { return sanitize(v).replace(/"/g, '&quot;'); }
+
+    function buildTabs() {
+        const c = document.getElementById('menuTabs'); c.innerHTML = '';
+        categoriesList.forEach((cat, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button'; btn.className = 'tm-tab' + (cat === activeCategory ? ' active' : '');
+            const first = menuData.find(m => m.category === cat), ico = document.createElement('span');
+            ico.setAttribute('aria-hidden', 'true'); ico.textContent = (first && first.emoji) || '🍽️';
+            btn.append(ico, document.createTextNode(cat)); btn.dataset.index = i;
+            btn.addEventListener('click', () => tmGoTo(i));
+            c.appendChild(btn);
+        });
     }
-    
+
+    // خطأ حرف واحد (ناقص أو زائد أو مبدّل)
+    function tmNear(a, b) {
+        if (Math.abs(a.length - b.length) > 1) return false;
+        let i = 0; while (i < a.length && a[i] === b[i]) i++;
+        return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+    }
+    // كل كلمة يجب أن توجد في الاسم أو القسم أو الوصف، والأقرب للاسم يظهر أولاً
+    function tmSearch(words) {
+        return menuData.map(m => {
+            const fields = [tmNorm(m.name), tmNorm(m.category), tmNorm(m.desc)];
+            let score = 0;
+            for (const w of words) {
+                const at = fields.findIndex(f => f.includes(w));
+                if (at > -1) score += [6, 4, 2][at];
+                else if (w.length > 3 && fields.join(' ').split(/\s+/).some(t => tmNear(w, t) || tmNear(w, t.slice(0, w.length)))) score += 1;
+                else return null;
+            }
+            return { m, score };
+        }).filter(Boolean).sort((a, b) => b.score - a.score).map(r => r.m);
+    }
+    // تظليل الجزء المطابق داخل النص الأصلي
+    function tmMark(text, words) {
+        const chars = Array.from(String(text || '')); let norm = ''; const map = [];
+        chars.forEach((ch, i) => { for (const n of tmNorm(ch)) { norm += n; map.push(i); } });
+        const hit = new Set();
+        words.forEach(w => { for (let at = norm.indexOf(w); at > -1; at = norm.indexOf(w, at + w.length)) for (let k = map[at]; k <= map[at + w.length - 1]; k++) hit.add(k); });
+        let out = '', run = '', on = false;
+        const flush = () => { if (run) out += on ? `<mark>${sanitize(run)}</mark>` : sanitize(run); run = ''; };
+        chars.forEach((ch, i) => { if (hit.has(i) !== on) { flush(); on = !on; } run += ch; });
+        flush(); return out;
+    }
+
+    function renderMenu() {
+        const box = document.getElementById('menuGrid');
+        const words = tmNorm(tmQuery).split(/\s+/).filter(Boolean);
+        const count = document.getElementById('tmCount');
+        let html = '';
+        if (words.length) {
+            const found = tmSearch(words);
+            count.innerHTML = found.length ? `<b>${found.length}</b> <span>نتيجة</span>` : '';
+            count.hidden = !found.length;
+            html = found.length ? `<section class="tm-group"><div class="tm-list">${found.map(m => tmItem(m, words)).join('')}</div></section>`
+                : '<div class="tm-empty"><p>لا توجد نتائج مطابقة</p><button type="button" class="tm-reset">عرض كل الأطباق</button></div>';
+        } else {
+            count.hidden = true;
+            html = categoriesList.map((cat, i) => {
+                const items = menuData.filter(m => m.category === cat || categoriesList.length === 1);
+                if (!items.length) return '';
+                return `<section class="tm-group" data-index="${i}"><h3 class="tm-title" data-no-i18n>${sanitize(cat)}<span>${items.length}</span></h3><div class="tm-list">${items.map(m => tmItem(m, words)).join('')}</div></section>`;
+            }).join('') || '<p class="tm-empty">لا توجد أطباق</p>';
+        }
+        document.getElementById('menuTabs').hidden = words.length > 0;
+        box.innerHTML = html;
+        box.querySelectorAll('.tm-thumb img').forEach(img => img.addEventListener('error', () => img.remove(), { once: true }));
+        tmSyncQty();
+    }
+
+    function tmItem(item, words) {
+        const url = item.imageUrl || item.image;
+        return `<article class="tm-item" data-id="${tmAttr(item.id)}">
+            <div class="tm-thumb"><span>${sanitize(item.emoji || '🍽️')}</span>${url ? `<img src="${tmAttr(url)}" alt="" loading="lazy" decoding="async">` : ''}${item.badge ? `<em class="tm-badge">${sanitize(item.badge)}</em>` : ''}</div>
+            <div class="tm-info">
+                <h4 data-no-i18n>${tmMark(item.name, words)}</h4>
+                ${item.desc ? `<p data-no-i18n>${tmMark(item.desc, words)}</p>` : ''}
+                <span class="tm-price">${formatPrice(item.price)} دج</span>
+            </div>
+            <div class="tm-action">
+                <button type="button" class="tm-add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>أضف</span></button>
+                <div class="tm-step">
+                    <button type="button" class="tm-minus" aria-label="إنقاص"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                    <b aria-live="polite">0</b>
+                    <button type="button" class="tm-plus" aria-label="أضف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                </div>
+            </div>
+        </article>`;
+    }
+
+    // الأزرار تبقى في مكانها (لا نعيد بناءها) حتى تنطلق حركة السلة من الموضع الصحيح
+    function tmSyncQty() {
+        document.querySelectorAll('#menuGrid .tm-item').forEach(el => {
+            const line = cart.find(c => String(c.id) === el.dataset.id), qty = line ? line.quantity : 0;
+            el.classList.toggle('in-cart', qty > 0);
+            const b = el.querySelector('.tm-step b');
+            if (b.textContent !== String(qty)) b.textContent = qty;
+        });
+    }
+
+    document.getElementById('menuGrid').addEventListener('click', e => {
+        const el = e.target.closest('.tm-item'); if (!el) return;
+        const add = e.target.closest('.tm-add, .tm-plus'), minus = e.target.closest('.tm-minus');
+        if (add) window.addToCart(el.dataset.id, add);
+        else if (minus) {
+            const line = cart.find(c => String(c.id) === el.dataset.id); if (!line) return;
+            if (--line.quantity <= 0) cart = cart.filter(c => c !== line);
+            updateCartUI();
+        }
+    });
+
+    const tmInput = document.getElementById('tmSearch'), tmClear = document.getElementById('tmClear');
+    const tmSuggest = document.getElementById('tmSuggest');
+    function tmRecent() { try { const r = JSON.parse(localStorage.getItem('tmRecent') || '[]'); return Array.isArray(r) ? r.filter(x => typeof x === 'string') : []; } catch (e) { return []; } }
+    function tmStore(list) { try { localStorage.setItem('tmRecent', JSON.stringify(list)); } catch (e) {} }
+    function tmRemember() {
+        const q = tmQuery.trim();
+        if (q.length > 1 && document.querySelector('#menuGrid .tm-item')) tmStore([q, ...tmRecent().filter(x => x !== q)].slice(0, 5));
+    }
+    // عند فتح الحقل وهو فارغ: آخر عمليات البحث + اقتراحات بأسماء الأقسام
+    function tmShowSuggest() {
+        const recent = tmRecent(), cats = categoriesList.slice(0, 6);
+        const chip = (t, icon) => `<button type="button" class="tm-chip" data-q="${tmAttr(t)}">${icon}<span data-no-i18n>${sanitize(t)}</span></button>`;
+        const clock = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>';
+        tmSuggest.innerHTML = (recent.length ? `<div class="tm-sg-head"><span>آخر ما بحثت عنه</span><button type="button" class="tm-forget">مسح</button></div><div class="tm-chips">${recent.map(r => chip(r, clock)).join('')}</div>` : '')
+            + (cats.length ? `<div class="tm-sg-head"><span>جرّب البحث عن</span></div><div class="tm-chips">${cats.map(c => chip(c, '')).join('')}</div>` : '');
+        tmSuggest.hidden = !!tmInput.value || !(recent.length || cats.length);
+        document.getElementById('menuTabs').hidden = !tmSuggest.hidden || !!tmQuery.trim();
+    }
+    function tmHideSuggest() { tmSuggest.hidden = true; document.getElementById('menuTabs').hidden = !!tmQuery.trim(); }
+    // عند البحث من أسفل الصفحة نعود إلى أول النتائج
+    function tmToTop() {
+        const sc = tmScroller(), base = sc === window ? 0 : sc.getBoundingClientRect().top;
+        const delta = document.getElementById('menuGrid').getBoundingClientRect().top - base - tmOffset();
+        if (delta < 0) sc.scrollBy({ top: delta, behavior: 'instant' });
+    }
+    function tmSearchChanged() {
+        tmQuery = tmInput.value; tmClear.hidden = !tmQuery;
+        if (tmQuery) tmSuggest.hidden = true;
+        renderMenu();
+        if (!tmQuery && document.activeElement === tmInput) tmShowSuggest();
+        tmToTop();
+    }
+    tmInput.addEventListener('input', tmSearchChanged);
+    tmInput.addEventListener('focus', tmShowSuggest);
+    tmInput.addEventListener('blur', () => { tmRemember(); tmHideSuggest(); });
+    tmInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') tmInput.blur();
+        if (e.key === 'Escape') { tmInput.value = ''; tmSearchChanged(); tmInput.blur(); }
+    });
+    // منع فقدان التركيز قبل وصول الضغطة إلى الاقتراح
+    [tmSuggest, tmClear].forEach(el => el.addEventListener('mousedown', e => e.preventDefault()));
+    tmClear.addEventListener('click', () => { tmInput.value = ''; tmSearchChanged(); tmInput.focus(); });
+    tmSuggest.addEventListener('click', e => {
+        if (e.target.closest('.tm-forget')) { tmStore([]); tmShowSuggest(); return; }
+        const chip = e.target.closest('.tm-chip'); if (!chip) return;
+        tmInput.value = chip.dataset.q; tmSearchChanged(); tmInput.blur();
+    });
+    document.getElementById('menuGrid').addEventListener('click', e => {
+        if (e.target.closest('.tm-reset')) { tmInput.value = ''; tmSearchChanged(); }
+        else if (e.target.closest('.tm-add')) tmRemember();
+    });
+
+    // موضع بداية القسم تحت الشريط الثابت
+    function tmOffset() { const bar = document.querySelector('.tm-bar'); const sc = tmScroller(), pad = sc === window ? 0 : parseFloat(getComputedStyle(sc).paddingTop) || 0; return pad + (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight + 8; }
+    function tmScroller() { const p = tmPage(); return window.matchMedia('(max-width: 768px)').matches ? p : window; }
+
+    function tmSetActive(i) {
+        const tabs = document.getElementById('menuTabs'), tab = tabs.querySelector(`.tm-tab[data-index="${i}"]`);
+        if (!tab || tab.classList.contains('active')) return;
+        tabs.querySelectorAll('.tm-tab').forEach(t => t.classList.toggle('active', t === tab));
+        activeCategory = categoriesList[i];
+        const a = tab.getBoundingClientRect(), b = tabs.getBoundingClientRect();
+        tabs.scrollBy({ left: (a.left + a.width / 2) - (b.left + b.width / 2), behavior: 'smooth' });
+    }
+
+    function tmGoTo(i) {
+        if (tmQuery) { tmQuery = ''; document.getElementById('tmSearch').value = ''; document.getElementById('tmClear').hidden = true; renderMenu(); }
+        tmSuggest.hidden = true; document.getElementById('menuTabs').hidden = false;
+        const group = document.querySelector(`.tm-group[data-index="${i}"]`); if (!group) return;
+        tmLockUntil = Date.now() + 900; tmSetActive(i);
+        const sc = tmScroller(), base = sc === window ? 0 : sc.getBoundingClientRect().top;
+        sc.scrollBy({ top: group.getBoundingClientRect().top - base - tmOffset(), behavior: 'smooth' });
+    }
+
+    let tmTick = false;
+    document.addEventListener('scroll', () => {
+        if (tmTick) return; tmTick = true;
+        requestAnimationFrame(() => {
+            tmTick = false;
+            if (Date.now() < tmLockUntil) return;
+            const groups = document.querySelectorAll('#menuGrid .tm-group'), bar = document.querySelector('.tm-bar');
+            if (!groups.length) return;
+            const line = bar.getBoundingClientRect().bottom + 40;
+            let current = groups[0];
+            groups.forEach(g => { if (g.getBoundingClientRect().top <= line) current = g; });
+            tmSetActive(Number(current.dataset.index));
+        });
+    }, { capture: true, passive: true });
+
     function openCart(){ document.getElementById('cartSidebar').classList.add('active'); document.getElementById('cartOverlay').classList.add('active'); document.body.classList.add('no-scroll'); }
     function closeCart(){ document.getElementById('cartSidebar').classList.remove('active'); document.getElementById('cartOverlay').classList.remove('active'); document.body.classList.remove('no-scroll'); if (typeof setActiveMobileNav === 'function') setActiveMobileNav(currentBookSection || 'hero'); }
     document.getElementById('cartFab').addEventListener('click',openCart); 
@@ -4109,6 +4256,15 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
 
   /* ===== Dictionary: Arabic source text -> [English, French] ===== */
   var D = {
+    'نتيجة': ['results', 'résultats'],
+    'آخر ما بحثت عنه': ['Recent searches', 'Recherches récentes'],
+    'جرّب البحث عن': ['Try searching for', 'Essayez de chercher'],
+    'مسح': ['Clear', 'Effacer'],
+    'عرض كل الأطباق': ['Show all dishes', 'Voir tous les plats'],
+    'مسح البحث': ['Clear search', 'Effacer la recherche'],
+    'ابحث عن طبق': ['Search a dish', 'Rechercher un plat'],
+    'لا توجد نتائج مطابقة': ['No matching results', 'Aucun résultat'],
+    'إنقاص': ['Decrease', 'Diminuer'],
     'الإعدادات': ['Settings', 'Paramètres'],
     'إغلاق': ['Close', 'Fermer'],
     'تطبيق': ['Apply', 'Appliquer'],
@@ -4963,42 +5119,54 @@ html body #orderConfirmationCard.active > * { opacity: 1; transition: opacity .3
     function bumpTarget() {
         return isMobile() ? $('#mobileCartBtn i') : $('#cartFab i');
     }
-    function fly(card, btn) {
-        var t = cartTarget();
-        if (!t || !btn.getBoundingClientRect || !card.querySelector) return;
-        var br = btn.getBoundingClientRect(), tr = t.getBoundingClientRect();
-        var x0 = br.left + br.width / 2, y0 = br.top + br.height / 2, x1, y1;
-        if (tr.width < 8 || tr.height < 8) { x1 = isMobile() ? innerWidth / 2 : 60; y1 = innerHeight - 60; }
-        else { x1 = tr.left + tr.width / 2; y1 = tr.top + tr.height / 2; }
-
+    function flyGoal() {
+        var bar = $('#tpCartBar');
+        if (isMobile() && bar && bar.classList.contains('show')) return $('#tpCartBar .tp-cb-count');
+        return isMobile() ? ($('#mobileCartBtn i') || $('#mobileCartBtn')) : $('#cartFab');
+    }
+    function fly(card, from) {
         var el = document.createElement('div');
-        el.className = 'tp-fly';
-        el.setAttribute('aria-hidden', 'true');
-        var img = card.querySelector('.menu-item-image img');
-        if (img && img.complete && img.naturalWidth && img.style.display !== 'none' && img.currentSrc) {
-            el.style.backgroundImage = 'url("' + img.currentSrc.replace(/"/g, '%22') + '")';
-        } else {
-            var em = card.querySelector('.menu-item-image span:not(.menu-item-badge)');
-            el.textContent = em ? em.textContent : '🍽️';
-        }
+        el.className = 'tp-fly'; el.setAttribute('aria-hidden', 'true');
+        var img = card.querySelector('.tm-thumb img');
+        if (img && img.complete && img.naturalWidth) el.style.backgroundImage = 'url("' + (img.currentSrc || img.src).replace(/"/g, '%22') + '")';
+        else el.textContent = (card.querySelector('.tm-thumb span') || {}).textContent || '🍽️';
+        var one = document.createElement('i'); one.textContent = '+1'; el.appendChild(one);
         body.appendChild(el);
-        var mx = (x0 + x1) / 2, my = Math.min(y0, y1) - 90;
-        var anim = el.animate([
-            { transform: 'translate(' + x0 + 'px,' + y0 + 'px) scale(1)', opacity: 1 },
-            { transform: 'translate(' + mx + 'px,' + my + 'px) scale(.8)', opacity: 1, offset: .45 },
-            { transform: 'translate(' + x1 + 'px,' + y1 + 'px) scale(.2)', opacity: .35 }
-        ], { duration: 720, easing: 'cubic-bezier(.45,.05,.55,.95)' });
-        anim.onfinish = function () { el.remove(); bump(bumpTarget()); };
-        anim.oncancel = function () { el.remove(); };
+        var x0 = from.left + from.width / 2, y0 = from.top + from.height / 2, start = null, DUR = 820;
+        var last = { x: innerWidth / 2, y: innerHeight - 70 };
+        function frame(now) {
+            if (start === null) start = now;
+            var p = Math.min(1, (now - start) / DUR);
+            // نقرأ موضع السلة في كل إطار لأن شريطها قد يكون ما زال ينزلق للظهور
+            var goal = flyGoal(), r = goal && goal.getBoundingClientRect();
+            if (r && r.width > 4) last = { x: r.left + r.width / 2, y: Math.min(r.top + r.height / 2, innerHeight - 20) };
+            var t = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, u = 1 - t;
+            var cx = x0 + (last.x - x0) * .3, cy = Math.max(40, Math.min(y0, last.y) - 140);
+            var x = u * u * x0 + 2 * u * t * cx + t * t * last.x, y = u * u * y0 + 2 * u * t * cy + t * t * last.y;
+            var pop = p < .18 ? .4 + (p / .18) * .75 : 1.15 - ((p - .18) / .82) * .8;
+            el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + pop + ')';
+            el.style.opacity = p > .92 ? (1 - p) / .08 : 1;
+            if (p < 1) requestAnimationFrame(frame);
+            else { el.remove(); landed(last); }
+        }
+        requestAnimationFrame(frame);
+    }
+    function landed(at) {
+        var ring = document.createElement('div');
+        ring.className = 'tp-ring'; ring.style.left = at.x + 'px'; ring.style.top = at.y + 'px';
+        body.appendChild(ring); setTimeout(function () { ring.remove(); }, 600);
+        var bar = $('#tpCartBar');
+        bump(isMobile() && bar && bar.classList.contains('show') ? $('#tpCartBar .tp-cb-count') : bumpTarget());
     }
 
     var origAdd = window.addToCart;
     if (typeof origAdd === 'function') {
         window.addToCart = function (id, btn) {
-            var card = btn && btn.closest ? btn.closest('.menu-item') : null;
+            var card = btn && btn.closest ? btn.closest('.tm-item') : null;
+            var from = card ? btn.getBoundingClientRect() : null;   // قبل أن يتغير الزر
             var res = origAdd.apply(this, arguments);
-            if (btn) btn.disabled = false;               // يسمح بإضافة طبق ثانٍ بسرعة دون انتظار 1.5 ثانية
-            if (card && btn && !reduce) { try { fly(card, btn); } catch (e) {} }
+            if (btn) btn.disabled = false;
+            if (card && !reduce) { try { fly(card, from); } catch (e) {} }
             return res;
         };
     }
@@ -5144,5 +5312,82 @@ html body #orderConfirmationCard.active > * { opacity: 1; transition: opacity .3
 })();
 </script>
 
+<style id="tacova-menu-v6">
+#menu .section-inner { max-width: 1100px; width: 100%; }
+#menu svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+html body .tm-bar { position: sticky; top: calc(var(--header-height, 70px) + 6px); z-index: 20; display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; padding: 10px; margin-bottom: 20px; width: 100%; background: var(--bg-card-solid); border: 1px solid var(--border-subtle); border-radius: 24px; box-shadow: 0 14px 30px -22px rgba(0,0,0,.45); }
+.tm-search { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 16px; border-radius: 999px; background: var(--bg-secondary); border: 2px solid transparent; transition: border-color .2s, box-shadow .2s, background .2s; }
+.tm-search:focus-within { background: var(--bg-card-solid); border-color: #005B56; box-shadow: 0 0 0 4px rgba(0,91,86,.14); }
+.tm-search > svg { flex: 0 0 20px; width: 20px; height: 20px; color: var(--accent); }
+.tm-search input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: 0; box-shadow: none; -webkit-appearance: none; appearance: none; font: 700 16px var(--font-body); color: var(--text-primary); user-select: text; -webkit-user-select: text; }
+html body .tm-bar .tm-search input, html body .tm-bar .tm-search input:focus, html body .tm-bar .tm-search input:focus-visible { outline: 0 !important; border: 0 !important; box-shadow: none !important; background: transparent !important; transform: none !important; }
+.tm-search input::-webkit-search-cancel-button { display: none; }
+html body #tmClear { flex: 0 0 30px; width: 30px; height: 30px; margin-inline-end: -8px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--border-subtle); color: var(--text-primary); cursor: pointer; }
+html body #tmClear[hidden] { display: none; }
+#tmClear svg { width: 14px; height: 14px; }
+.tm-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.tm-tabs::-webkit-scrollbar { display: none; }
+html body .tm-tab { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 6px 16px; border: 1px solid var(--border-subtle); border-radius: 999px; background: transparent; color: var(--text-secondary); font: 800 14px var(--font-body); white-space: nowrap; cursor: pointer; transition: background .2s, color .2s; }
+.tm-tab span { font-size: 1.15rem; }
+html body .tm-tab.active { background: #005B56; border-color: #005B56; color: #FFFCF6; }
+.tm-groups { width: 100%; display: grid; grid-template-columns: minmax(0,1fr); gap: 30px; }
+.tm-title { display: flex; align-items: center; gap: 10px; margin: 0 2px 12px; font: 900 1.35rem var(--font-heading); color: var(--text-primary); }
+.tm-title span { font-size: .75rem; padding: 1px 10px; border-radius: 999px; background: var(--bg-secondary); color: var(--text-muted); }
+.tm-title::after { content: ''; flex: 1; height: 1px; background: var(--border-subtle); }
+.tm-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.tm-item { display: flex; flex-direction: column; min-width: 0; padding: 8px; background: var(--bg-card-solid); border: 1px solid var(--border-subtle); border-radius: 22px; box-shadow: 0 10px 24px -20px rgba(0,0,0,.4); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.tm-item.in-cart { border-color: #005B56; box-shadow: 0 0 0 2px rgba(0,91,86,.18); }
+@media (hover: hover) { .tm-item:hover { transform: translateY(-3px); box-shadow: 0 18px 32px -22px rgba(0,0,0,.45); } }
+.tm-thumb { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; display: grid; place-items: center; font-size: 3.6rem; background: radial-gradient(circle at 50% 40%, rgba(243,154,29,.16), transparent 70%), var(--bg-secondary); }
+.tm-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tm-badge { position: absolute; top: 8px; inset-inline-start: 8px; font: 800 .68rem var(--font-body); padding: 2px 9px; border-radius: 999px; background: #005B56; color: #fff; }
+.tm-info { flex: 1; display: flex; flex-direction: column; gap: 3px; padding: 10px 4px; text-align: start; }
+.tm-info h4 { font: 800 1.02rem/1.5 var(--font-heading); color: var(--text-primary); overflow-wrap: anywhere; }
+.tm-info p { font-size: .8rem; line-height: 1.6; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tm-price { margin-top: auto; padding-top: 4px; font-weight: 900; font-size: 1.08rem; color: var(--accent); }
+.tm-action svg { width: 18px; height: 18px; flex: 0 0 18px; }
+.tm-action button { cursor: pointer; font-family: var(--font-body); transition: transform .12s; }
+.tm-action button:active { transform: scale(.93); }
+html body .tm-add { width: 100%; height: 44px; display: flex; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 14px; background: #F39A1D; color: #1d1405; font-weight: 900; font-size: .95rem; box-shadow: 0 10px 18px -12px rgba(243,154,29,.95); }
+.tm-step { display: none; height: 44px; padding: 4px; border-radius: 14px; background: #005B56; color: #fff; align-items: center; justify-content: space-between; }
+.in-cart .tm-add { display: none !important; }
+.in-cart .tm-step { display: flex; }
+html body .tm-step button { width: 36px; height: 36px; border: 0; border-radius: 11px; display: grid; place-items: center; background: rgba(255,255,255,.16); color: #fff; }
+html body .tm-step .tm-plus { background: #F39A1D; color: #1d1405; }
+.tm-step b { font-size: 1.1rem; font-weight: 900; }
+.tm-empty { text-align: center; padding: 40px; font-weight: 700; color: var(--text-muted); }
+body.dark-mode .tm-price, body.dark-mode .tm-search > svg, html[data-theme="dark"] .tm-price, html[data-theme="dark"] .tm-search > svg { color: var(--accent-light); }
+
+html body .tp-fly { position: fixed; left: 0; top: 0; z-index: 3000; pointer-events: none; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%; border: 3px solid #fff; display: grid; place-items: center; overflow: visible; font-size: 2rem; background: #FFF3DF center / cover no-repeat; box-shadow: 0 14px 28px -8px rgba(0,0,0,.45); will-change: transform, opacity; }
+.tp-fly i { position: absolute; top: -6px; right: -8px; min-width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; background: #005B56; color: #fff; border: 2px solid #fff; font: 900 .75rem var(--font-body); font-style: normal; direction: ltr; }
+.tp-ring { position: fixed; z-index: 2999; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 3px solid #F39A1D; pointer-events: none; animation: tp-ring .55s ease-out forwards; }
+@keyframes tp-ring { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+
+.tm-tabs[hidden], .tm-suggest[hidden], .tm-count[hidden] { display: none; }
+.tm-suggest { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; padding: 2px 4px 4px; }
+.tm-sg-head { display: flex; justify-content: space-between; align-items: center; font-size: .78rem; font-weight: 800; color: var(--text-muted); }
+html body .tm-forget { border: 0; background: none; color: var(--accent); font: 800 .78rem var(--font-body); cursor: pointer; padding: 6px; }
+.tm-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+html body .tm-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 14px; border: 0; border-radius: 999px; background: var(--bg-secondary); color: var(--text-primary); font: 700 .85rem var(--font-body); cursor: pointer; }
+.tm-chip svg { width: 15px; height: 15px; color: var(--text-muted); }
+.tm-count { padding: 0 6px 2px; font-size: .82rem; font-weight: 700; color: var(--text-muted); text-align: start; }
+.tm-count b { color: var(--accent); }
+.tm-item mark { background: rgba(243,154,29,.35); color: inherit; border-radius: 4px; }
+.tm-empty p { margin-bottom: 14px; }
+html body .tm-reset { min-height: 42px; padding: 6px 20px; border: 0; border-radius: 999px; background: #005B56; color: #fff; font: 800 .9rem var(--font-body); cursor: pointer; }
+.cart-qty { min-width: 34px; padding: 2px 8px; border-radius: 999px; background: var(--bg-secondary); color: var(--text-primary); text-align: center; font-weight: 900; }
+@media (max-width: 768px) {
+  html body .tm-bar { top: -6px; margin-bottom: 16px; }
+  #menu.book-page.section { padding-bottom: 170px; }
+  #menu .section-header { margin-bottom: 12px; }
+  .tm-list { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .tm-item { padding: 6px; border-radius: 18px; }
+  .tm-thumb { aspect-ratio: 1 / .9; border-radius: 13px; }
+  .tm-info { padding: 8px 4px; }
+  .tm-info h4 { font-size: .92rem; }
+  .tm-info p { font-size: .74rem; }
+  .tm-title { font-size: 1.2rem; }
+}
+</style>
 </body>
 </html>
