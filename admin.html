@@ -1276,6 +1276,295 @@ body.dark-mode ::selection { background:#E0A636; color:#071B19; }
   border:1px solid rgba(255,255,255,.65);box-shadow:0 24px 60px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.7);animation:modalIn .25s cubic-bezier(.16,1,.3,1)}
 #modalOverlay.section-modal-open .modal-field input{background:rgba(255,255,255,.65)}
 </style>
+<style id="menu-redesign-v2">
+/* ═══════════════════════════════════════════════════════════
+   TACOVA — إعداد المنيو: أقسام أفقية + أطباق عمودية + نوافذ عائمة
+   ═══════════════════════════════════════════════════════════ */
+:root{
+  --tc-deep:#064E49; --tc-night:#042F2C; --tc-teal:#087568; --tc-teal2:#0B8D7D;
+  --tc-gold:#D99A2B; --tc-gold-soft:#F6C453; --tc-cream:#F7F5EC; --tc-ink:#123D37; --tc-mute:#617A72;
+  --tc-ease:cubic-bezier(.16,1,.3,1);
+}
+html.modal-lock, html.modal-lock body{overflow:hidden}
+
+/* ── رأس الصفحة والإحصائيات ── */
+.dash-header h1{
+  background:linear-gradient(110deg,#064E49 0%,#0B8D7D 60%,#D99A2B 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+}
+.add-sec-btn{
+  background:linear-gradient(120deg,#075E56,#0B8D7D)!important;border:1px solid var(--tc-gold)!important;
+  box-shadow:0 8px 22px rgba(8,117,104,.25),inset 0 1px 0 rgba(255,255,255,.22)!important;
+}
+.add-sec-btn:hover{box-shadow:0 12px 28px rgba(8,117,104,.38),inset 0 1px 0 rgba(255,255,255,.22)!important}
+.stat-card{box-shadow:0 8px 24px rgba(18,61,55,.07)!important;border-color:rgba(8,117,104,.14)!important}
+.stat-card:hover{box-shadow:0 14px 30px rgba(18,61,55,.12)!important;border-color:rgba(217,154,43,.5)!important}
+.stat-icon{background:rgba(8,117,104,.07)!important;border-color:rgba(8,117,104,.2)!important}
+
+/* ── شريط الأقسام الأفقي (إطار داكن) ── */
+.sections-grid{display:block}
+.mn-tabs-frame{
+  position:relative;margin-bottom:18px;padding:9px;border-radius:24px;overflow:hidden;
+  background:radial-gradient(120% 160% at 100% 0%,rgba(11,141,125,.35),transparent 55%),linear-gradient(135deg,#042F2C 0%,#064E49 55%,#053B37 100%);
+  border:1px solid rgba(217,154,43,.45);
+  box-shadow:0 16px 36px rgba(4,47,44,.30),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.mn-tabs{
+  position:relative;display:flex;gap:8px;padding:2px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+}
+.mn-tabs::-webkit-scrollbar{display:none}
+.mn-tab{
+  flex:0 0 auto;scroll-snap-align:center;display:inline-flex;align-items:center;gap:10px;
+  padding:11px 16px 11px 12px;border-radius:17px;border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.06);color:#E6F1ED;font-family:inherit;font-size:14.5px;font-weight:800;
+  white-space:nowrap;cursor:pointer;
+  transition:background .25s ease,color .25s ease,transform .25s var(--tc-ease),box-shadow .25s ease,border-color .25s ease;
+}
+.mn-tab:hover{background:rgba(255,255,255,.13);transform:translateY(-1px)}
+.mn-tab:active{transform:scale(.97)}
+.mn-tab .mt-emoji{font-size:20px;line-height:1}
+.mn-tab .mt-count{
+  min-width:23px;height:23px;padding:0 7px;border-radius:999px;display:grid;place-items:center;
+  background:rgba(255,255,255,.14);font-size:11.5px;font-weight:900;transition:background .25s ease;
+}
+.mn-tab.active{
+  background:linear-gradient(135deg,#F8CF6A 0%,#D99A2B 100%);color:#2B1C00;border-color:transparent;
+  box-shadow:0 10px 22px rgba(217,154,43,.38),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.mn-tab.active .mt-count{background:rgba(43,28,0,.15)}
+.mn-tab.add{
+  background:transparent;border:1.5px dashed rgba(246,196,83,.55);color:var(--tc-gold-soft);padding:11px 16px;
+}
+.mn-tab.add:hover{background:rgba(246,196,83,.12);border-color:var(--tc-gold-soft)}
+.mn-tab.add svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round}
+.mn-arrow{
+  position:absolute;top:50%;z-index:3;width:34px;height:34px;margin-top:-17px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;color:var(--tc-gold-soft);
+  background:rgba(4,47,44,.92);border:1px solid rgba(246,196,83,.5);box-shadow:0 6px 16px rgba(0,0,0,.3);
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+}
+.mn-arrow.show{opacity:1;pointer-events:auto}
+.mn-arrow:hover{transform:scale(1.08)}
+.mn-arrow.l{left:12px}.mn-arrow.r{right:12px}
+.mn-arrow svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:none){.mn-arrow{display:none}}
+
+/* ── لوحة الأطباق (عمودية) ── */
+.mn-panel{
+  background:linear-gradient(180deg,#FFFEFA,#F8F6EC);border:1px solid rgba(8,117,104,.14);border-radius:26px;
+  box-shadow:0 14px 38px rgba(18,61,55,.08);overflow:hidden;
+}
+.mn-panel.swap{animation:mnSwap .38s var(--tc-ease) both}
+@keyframes mnSwap{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.mn-panel-head{
+  display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid rgba(8,117,104,.10);
+  background:linear-gradient(90deg,rgba(8,117,104,.07),transparent 70%);
+}
+.mn-ph-icon{
+  width:54px;height:54px;flex:none;border-radius:17px;display:grid;place-items:center;font-size:27px;background:#fff;
+  border:1.5px solid rgba(217,154,43,.55);box-shadow:0 8px 18px rgba(217,154,43,.18);
+}
+.mn-ph-text{min-width:0}
+.mn-ph-text h2{margin:0;font-size:clamp(17px,3.4vw,21px);font-weight:900;color:var(--tc-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mn-ph-text span{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:var(--tc-mute)}
+.mn-ph-actions{margin-inline-start:auto;display:flex;align-items:center;gap:8px;flex:none}
+.mn-panel .icon-btn{
+  width:40px;height:40px;border-radius:13px;background:#fff;border:1px solid rgba(8,117,104,.16);color:var(--tc-teal);
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .15s ease,box-shadow .2s ease;
+}
+.mn-panel .icon-btn:hover{box-shadow:0 6px 14px rgba(8,117,104,.14);transform:translateY(-1px)}
+.mn-panel .icon-btn.edit:hover{background:var(--tc-teal);border-color:var(--tc-teal);color:#fff}
+.mn-panel .icon-btn.del{color:#b4382c}
+.mn-panel .icon-btn.del:hover{background:#c0392b;border-color:#c0392b;color:#fff}
+.mn-btn-add{
+  display:inline-flex;align-items:center;gap:8px;padding:0 18px;height:40px;border-radius:13px;border:1px solid var(--tc-gold);cursor:pointer;
+  background:linear-gradient(120deg,#075E56,#0B8D7D);color:#FFFCF5;font-family:inherit;font-size:13.5px;font-weight:800;white-space:nowrap;
+  box-shadow:0 8px 20px rgba(8,117,104,.24),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .15s ease,box-shadow .2s ease;
+}
+.mn-btn-add:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(8,117,104,.34),inset 0 1px 0 rgba(255,255,255,.2)}
+.mn-btn-add:active{transform:scale(.97)}
+.mn-btn-add svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round}
+
+.mn-dishes{display:flex;flex-direction:column;gap:11px;padding:16px 18px 20px}
+.mn-dish{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"img info price actions";
+  align-items:center;gap:6px 16px;padding:12px 16px 12px 14px;border-radius:20px;background:#fff;
+  border:1px solid rgba(8,117,104,.10);box-shadow:0 2px 8px rgba(18,61,55,.04);
+  animation:fadeUp .4s var(--tc-ease) both;
+  transition:transform .25s var(--tc-ease),box-shadow .25s ease,border-color .25s ease;
+}
+.mn-dish:hover{transform:translateY(-2px);border-color:rgba(217,154,43,.6);box-shadow:0 14px 30px rgba(8,117,104,.11)}
+.mn-dish-img{
+  grid-area:img;width:72px;height:72px;border-radius:18px;overflow:hidden;display:grid;place-items:center;font-size:30px;
+  background:linear-gradient(135deg,rgba(8,117,104,.08),rgba(217,154,43,.12));border:1px solid rgba(8,117,104,.14);
+}
+.mn-dish-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--tc-ease)}
+.mn-dish:hover .mn-dish-img img{transform:scale(1.07)}
+.mn-dish-info{grid-area:info;min-width:0}
+.mn-dish-name{font-size:16px;font-weight:900;color:var(--tc-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mn-dish-desc{margin-top:4px;font-size:12.5px;line-height:1.7;font-weight:600;color:var(--tc-mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mn-dish-price{
+  grid-area:price;padding:7px 14px;border-radius:999px;white-space:nowrap;font-size:14px;font-weight:900;
+  background:linear-gradient(135deg,rgba(246,196,83,.28),rgba(217,154,43,.18));color:#8A5A06;border:1px solid rgba(217,154,43,.45);
+}
+.mn-dish-actions{grid-area:actions;display:flex;gap:7px}
+.mn-add-row{
+  display:flex;align-items:center;justify-content:center;gap:9px;margin-top:2px;padding:15px;border-radius:20px;cursor:pointer;
+  border:1.5px dashed rgba(8,117,104,.35);background:rgba(8,117,104,.04);color:var(--tc-teal);
+  font-family:inherit;font-size:14px;font-weight:800;transition:background .2s ease,border-color .2s ease,transform .15s ease;
+}
+.mn-add-row:hover{background:rgba(8,117,104,.09);border-color:var(--tc-teal)}
+.mn-add-row:active{transform:scale(.99)}
+.mn-add-row svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round}
+.mn-empty{padding:54px 22px 58px;text-align:center;color:var(--tc-mute)}
+.mn-empty .mn-empty-ic{
+  width:76px;height:76px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font-size:34px;
+  background:linear-gradient(135deg,rgba(8,117,104,.10),rgba(217,154,43,.16));border:1.5px dashed rgba(217,154,43,.6);
+}
+.mn-empty h3{margin:0 0 6px;font-size:18px;font-weight:900;color:var(--tc-ink)}
+.mn-empty p{margin:0 0 20px;font-size:13.5px;font-weight:600}
+.mn-empty-wrap{border:1.5px dashed rgba(8,117,104,.25);border-radius:26px;background:rgba(255,255,255,.6)}
+
+@media (max-width:600px){
+  .mn-tabs-frame{padding:7px;border-radius:20px}
+  .mn-tab{padding:10px 13px 10px 10px;font-size:14px}
+  .mn-panel{border-radius:22px}
+  .mn-panel-head{padding:14px 14px;gap:11px;flex-wrap:wrap}
+  .mn-ph-icon{width:46px;height:46px;font-size:23px;border-radius:14px}
+  .mn-ph-actions{width:100%;margin:0}
+  .mn-btn-add{flex:1;justify-content:center}
+  .mn-dishes{padding:12px 12px 16px;gap:10px}
+  .mn-dish{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"img info actions" "img price actions";gap:4px 12px;padding:11px 12px}
+  .mn-dish-img{width:64px;height:64px;border-radius:16px}
+  .mn-dish-price{justify-self:start;padding:5px 11px;font-size:13px}
+  .mn-dish-actions{flex-direction:column}
+  .mn-panel .icon-btn{width:38px;height:38px}
+}
+
+/* ═══════════════ النوافذ العائمة: وسط الشاشة + حجم ثابت ═══════════════ */
+.modal-overlay,.confirm-overlay{
+  position:fixed;inset:0;display:none;align-items:center!important;justify-content:center!important;padding:16px!important;overflow:hidden!important;
+  background:radial-gradient(90% 90% at 50% 40%,rgba(8,117,104,.28),rgba(3,28,26,.66))!important;
+  -webkit-backdrop-filter:blur(10px) saturate(1.15)!important;backdrop-filter:blur(10px) saturate(1.15)!important;
+}
+.modal-overlay.open,.confirm-overlay.open{display:flex!important;animation:tcOvIn .24s ease both}
+.modal-overlay.closing,.confirm-overlay.closing{animation:tcOvOut .19s ease both!important}
+@keyframes tcOvIn{from{opacity:0}to{opacity:1}}
+@keyframes tcOvOut{from{opacity:1}to{opacity:0}}
+@keyframes tcModalIn{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes tcModalOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.96)}}
+
+#modalOverlay .modal{
+  position:relative;display:flex;flex-direction:column;box-sizing:border-box;
+  width:min(420px,calc(100vw - 32px))!important;
+  height:min(420px,calc(100vh - 32px))!important;height:min(420px,calc(100dvh - 32px))!important;
+  max-height:none!important;padding:0!important;margin:0!important;overflow:hidden!important;border-radius:30px!important;
+  background:linear-gradient(180deg,#FFFEFA,#F8F6EC)!important;color:var(--tc-ink)!important;
+  border:1px solid rgba(217,154,43,.5)!important;
+  box-shadow:0 44px 90px rgba(3,28,26,.45),0 0 0 6px rgba(255,255,255,.10),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  animation:tcModalIn .36s var(--tc-ease) both!important;
+}
+#modalOverlay.closing .modal{animation:tcModalOut .19s ease both!important}
+#modalOverlay .modal::before{content:"";flex:none;height:6px;background:linear-gradient(90deg,#064E49,#0B8D7D 55%,#D99A2B)}
+#modalOverlay.section-modal-open .modal{width:min(400px,calc(100vw - 32px))!important;height:min(390px,calc(100vh - 32px))!important;height:min(390px,calc(100dvh - 32px))!important}
+#modalOverlay.cred-modal-open .modal{width:min(420px,calc(100vw - 32px))!important;height:min(410px,calc(100vh - 32px))!important;height:min(410px,calc(100dvh - 32px))!important}
+#modalOverlay.dish-modal-open .modal{width:min(460px,calc(100vw - 32px))!important;height:min(720px,calc(100vh - 32px))!important;height:min(720px,calc(100dvh - 32px))!important}
+
+.modal-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px 12px}
+#modalOverlay .modal h3{
+  margin:0!important;display:flex;align-items:center;gap:13px;font-size:19px!important;font-weight:900!important;
+  color:var(--tc-ink)!important;background:none!important;-webkit-text-fill-color:var(--tc-ink)!important;
+}
+#modalOverlay .modal h3 svg{
+  width:42px!important;height:42px!important;padding:11px;flex:none;border-radius:14px;stroke:#fff!important;
+  background:linear-gradient(135deg,#075E56,#0B8D7D);box-shadow:0 8px 18px rgba(8,117,104,.30),inset 0 0 0 1px rgba(217,154,43,.7);
+}
+.modal-x{
+  width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--tc-mute);
+  background:#fff;border:1px solid rgba(8,117,104,.14);transition:background .2s ease,color .2s ease,transform .15s ease;
+}
+.modal-x:hover{background:#fdeceb;color:#c0392b;border-color:rgba(192,57,43,.35)}
+.modal-x:active{transform:scale(.92)}
+.modal-x svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+
+#modalOverlay #modalContent{
+  flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:6px 22px 16px!important;
+  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(8,117,104,.35) transparent;
+}
+#modalOverlay #modalContent::-webkit-scrollbar{width:5px}
+#modalOverlay #modalContent::-webkit-scrollbar-thumb{background:rgba(8,117,104,.35);border-radius:99px}
+#modalOverlay .modal-field{margin-bottom:15px!important}
+#modalOverlay .modal-field label{
+  display:block;margin-bottom:7px!important;font-size:12.5px!important;letter-spacing:0!important;text-transform:none!important;
+  font-weight:800!important;color:var(--tc-teal)!important;
+}
+#modalOverlay .modal-field input,#modalOverlay .modal-field textarea{
+  width:100%;min-height:50px!important;padding:12px 15px!important;font-size:15px!important;font-weight:700!important;font-family:inherit;
+  border-radius:15px!important;border:1.5px solid rgba(8,117,104,.18)!important;background:#fff!important;color:var(--tc-ink)!important;
+  box-shadow:0 1px 2px rgba(18,61,55,.04)!important;transition:border-color .2s ease,box-shadow .2s ease!important;
+}
+#modalOverlay .modal-field textarea{min-height:84px!important;line-height:1.7;resize:none}
+#modalOverlay .modal-field input::placeholder,#modalOverlay .modal-field textarea::placeholder{color:#9db3ab!important;font-weight:600}
+#modalOverlay .modal-field input:focus,#modalOverlay .modal-field textarea:focus{
+  border-color:var(--tc-teal2)!important;box-shadow:0 0 0 4px rgba(11,141,125,.15)!important;
+}
+#modalOverlay .modal-btns{
+  position:static!important;flex:none;display:flex;gap:10px;margin:0!important;padding:14px 22px 20px!important;
+  background:rgba(255,255,255,.75)!important;border-top:1px solid rgba(8,117,104,.10);
+}
+#modalOverlay .btn-primary{
+  flex:1;height:50px;padding:0 16px!important;border-radius:16px!important;font-size:15px!important;font-weight:900!important;letter-spacing:.2px;
+  border:1px solid var(--tc-gold)!important;
+}
+#modalOverlay .btn-cancel{
+  height:50px;padding:0 22px!important;border-radius:16px!important;font-size:15px!important;font-weight:800!important;color:var(--tc-mute);
+  background:#fff;border:1px solid rgba(8,117,104,.18);
+}
+#modalOverlay .btn-cancel:hover{border-color:var(--tc-teal);color:var(--tc-teal)}
+
+/* محرر صورة الطبق داخل النافذة */
+#modalOverlay .image-editor{padding:12px;border-radius:18px;background:rgba(217,154,43,.06);border:1.5px dashed rgba(217,154,43,.5)}
+#modalOverlay .image-crop-stage{width:min(100%,190px);border-radius:18px;border:1.5px dashed rgba(8,117,104,.4);background:#fff}
+#modalOverlay .image-crop-stage.has-image{border-style:solid;border-color:rgba(217,154,43,.7)}
+#modalOverlay .image-add-trigger{color:var(--tc-teal)}
+#modalOverlay .image-add-trigger .plus{background:linear-gradient(135deg,rgba(8,117,104,.12),rgba(217,154,43,.2))}
+#modalOverlay .image-tool-btn.danger{color:#b4382c;border-radius:12px}
+
+/* نافذة التأكيد: وسط الشاشة وحجم ثابت */
+body.light-mode .confirm-overlay .confirm-box,.confirm-overlay .confirm-box{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;
+  width:min(360px,calc(100vw - 32px))!important;height:min(310px,calc(100vh - 32px))!important;padding:26px 26px 24px!important;
+  border-radius:30px!important;text-align:center;
+  background:linear-gradient(180deg,#FFFEFA,#FBF3EE)!important;border:1px solid rgba(192,57,43,.3)!important;
+  box-shadow:0 44px 90px rgba(3,28,26,.45),0 0 0 6px rgba(255,255,255,.10)!important;
+  animation:tcModalIn .36s var(--tc-ease) both!important;
+}
+.confirm-overlay.closing .confirm-box{animation:tcModalOut .19s ease both!important}
+.confirm-box .warn-icon{margin:0 auto 14px!important;width:62px!important;height:62px!important;flex:none;background:rgba(192,57,43,.10)!important;border-color:rgba(192,57,43,.3)!important}
+.confirm-box .warn-icon svg{stroke:#c0392b!important}
+.confirm-box h4{margin:0 0 8px;font-size:19px!important;color:#b4382c!important}
+.confirm-box p{flex:1 1 auto;min-height:0;overflow-y:auto;margin:0;font-size:13.5px!important;line-height:1.8!important;color:var(--tc-mute)!important}
+.confirm-box .confirm-btns{width:100%;flex:none;margin-top:16px!important}
+.confirm-box .confirm-btns button{height:48px;padding:0!important;border-radius:15px!important;font-size:14.5px!important}
+.btn-confirm-del{background:linear-gradient(135deg,#d6452f,#a82a1d)!important;box-shadow:0 10px 22px rgba(192,57,43,.32)!important}
+.btn-confirm-cancel{background:#fff!important;border:1px solid rgba(8,117,104,.18)!important}
+.btn-confirm-cancel:hover{border-color:var(--tc-teal)!important;color:var(--tc-teal)!important}
+
+@media (max-width:600px){
+  .modal-overlay,.confirm-overlay{padding:16px!important;align-items:center!important}
+  #modalOverlay .modal{border-radius:26px!important}
+  #modalOverlay .modal-field input,#modalOverlay .modal-field textarea{font-size:16px!important;padding:12px 14px!important}
+  .modal-head{padding:18px 18px 10px}
+  #modalOverlay #modalContent{padding:6px 18px 14px!important}
+  #modalOverlay .modal-btns{padding:12px 18px 18px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .mn-panel.swap,.mn-dish,.modal-overlay.open,.confirm-overlay.open,#modalOverlay .modal,.confirm-box{animation-duration:.01s!important}
+}
+</style>
+
 </head>
 <body>
 
@@ -1426,8 +1715,11 @@ body.dark-mode ::selection { background:#E0A636; color:#071B19; }
 
 <!-- ══ MODAL ══ -->
 <div class="modal-overlay" id="modalOverlay">
-  <div class="modal" id="modalBox">
-    <h3 id="modalTitle"></h3>
+  <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <button type="button" class="modal-x" onclick="closeModal()" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
     <div id="modalContent"></div>
     <div class="modal-btns">
       <button class="btn-primary" onclick="handleSave()">حفظ</button>
@@ -2013,66 +2305,150 @@ const SVG_DEL =`<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path 
 const SVG_ADD =`<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`;
 const SVG_CHEV=`<svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>`;
 
-function renderSections(){
-  const grid=document.getElementById('sectionsGrid');
-  grid.innerHTML='';
-  menu.forEach((sec,idx)=>{
-    const dishes = Array.isArray(sec.dishes) ? sec.dishes : sec.dishes ? Object.values(sec.dishes) : [];
-    const card=document.createElement('div');
-    card.className='section-card';
-    card.style.animationDelay=(idx*.07)+'s';
-    card.innerHTML=`
-      <div class="section-header" id="hdr-${sec.id}" onclick="toggleSection(${sec.id})">
-        <div class="sec-left">
-          <div class="sec-icon">${sec.emoji}</div>
-          <div><div class="sec-name">${sec.name}</div><div class="sec-count">${dishes.length} طبق</div></div>
-        </div>
-        <div class="sec-actions" onclick="event.stopPropagation()">
-          <button class="icon-btn edit" onclick="openEditSectionModal(${sec.id})" title="تعديل">${SVG_EDIT}</button>
-          <button class="icon-btn del"  onclick="confirmDeleteSection(${sec.id})" title="حذف">${SVG_DEL}</button>
-          <span class="chev" id="chev-${sec.id}">${SVG_CHEV}</span>
-        </div>
-      </div>
-      <div class="section-body" id="body-${sec.id}">
-        <div class="dishes-grid" id="dishes-${sec.id}">
-          ${dishes.map(d=>dishCardHTML(d,sec.id)).join('')}
-        </div>
-        <div class="add-dish-row">
-          <button class="add-dish-btn" onclick="openAddDishModal(${sec.id})">${SVG_ADD} إضافة طبق</button>
-        </div>
-      </div>`;
-    grid.appendChild(card);
-  });
+let activeSecId=null, mnCenterNext=false;
+const SVG_PLUS=`<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`;
+const SVG_CH_L=`<svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>`;
+const SVG_CH_R=`<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>`;
+
+function secDishes(sec){
+  return Array.isArray(sec.dishes) ? sec.dishes : sec.dishes ? Object.values(sec.dishes) : [];
 }
 
-function dishCardHTML(d,secId){
-  const imageHtml=d.image
-    ?`<img src="${d.image}" alt="${d.name}" onerror="this.style.display='none';this.parentElement.textContent='${d.emoji}';" />`
-    :d.emoji;
-  return `<div class="dish-card" id="dish-${d.id}">
-    <div class="dish-icon">${imageHtml}</div>
-    <div class="dish-info">
-      <div class="dish-name">${d.name}</div>
-      <div class="dish-price">${d.price}</div>
-      <div class="dish-desc">${d.desc}</div>
+function renderSections(){
+  const grid=document.getElementById('sectionsGrid');
+  const prevTabs=document.getElementById('mnTabs');
+  const keepScroll=prevTabs ? prevTabs.scrollLeft : null;
+
+  if(!menu.length){
+    activeSecId=null;
+    grid.innerHTML=`<div class="mn-empty-wrap"><div class="mn-empty">
+      <div class="mn-empty-ic">🍽️</div>
+      <h3>المينيو فارغ</h3>
+      <p>ابدأ بإضافة أول قسم ثم أضف أطباقك بداخله</p>
+      <button type="button" class="mn-btn-add" onclick="openSectionModal()">${SVG_PLUS} إضافة قسم جديد</button>
+    </div></div>`;
+    return;
+  }
+  if(!menu.some(s=>s.id===activeSecId)) activeSecId=menu[0].id;
+
+  const tabs=menu.map(sec=>`
+    <button type="button" class="mn-tab${sec.id===activeSecId?' active':''}" role="tab" aria-selected="${sec.id===activeSecId}" data-sec="${sec.id}" onclick="selectSection(${sec.id})">
+      <span class="mt-emoji">${escapeHtml(sec.emoji||'🍽️')}</span>
+      <span class="mt-name">${escapeHtml(sec.name)}</span>
+      <span class="mt-count">${secDishes(sec).length}</span>
+    </button>`).join('');
+
+  grid.innerHTML=`
+    <div class="mn-tabs-frame" id="mnFrame">
+      <button type="button" class="mn-arrow r" id="mnArrowR" aria-label="السابق">${SVG_CH_R}</button>
+      <div class="mn-tabs" id="mnTabs" role="tablist" aria-label="أقسام المينيو">
+        ${tabs}
+        <button type="button" class="mn-tab add" onclick="openSectionModal()">${SVG_PLUS} قسم جديد</button>
+      </div>
+      <button type="button" class="mn-arrow l" id="mnArrowL" aria-label="التالي">${SVG_CH_L}</button>
     </div>
-    <div class="dish-actions">
-      <button class="icon-btn edit" onclick="openEditDishModal(${secId},${d.id})" title="تعديل">${SVG_EDIT}</button>
-      <button class="icon-btn del"  onclick="confirmDeleteDish(${secId},${d.id})"  title="حذف">${SVG_DEL}</button>
+    <div class="mn-panel" id="mnPanel"></div>`;
+
+  renderPanel(false);
+  setupTabs();
+  const tabsEl=document.getElementById('mnTabs');
+  if(keepScroll!==null && tabsEl) tabsEl.scrollLeft=keepScroll;
+  if(mnCenterNext){ mnCenterNext=false; requestAnimationFrame(()=>centerTab(activeSecId,true)); }
+  updateTabArrows();
+}
+
+function renderPanel(animate=true){
+  const sec=menu.find(s=>s.id===activeSecId);
+  const panel=document.getElementById('mnPanel');
+  if(!sec||!panel) return;
+  const dishes=secDishes(sec);
+  const list=dishes.length
+    ? `<div class="mn-dishes">${dishes.map((d,i)=>dishCardHTML(d,sec.id,i)).join('')}
+         <button type="button" class="mn-add-row" onclick="openAddDishModal(${sec.id})">${SVG_PLUS} إضافة طبق جديد</button></div>`
+    : `<div class="mn-empty">
+         <div class="mn-empty-ic">${escapeHtml(sec.emoji||'🍽️')}</div>
+         <h3>لا توجد أطباق في هذا القسم</h3>
+         <p>أضف أول طبق ليظهر في المينيو</p>
+         <button type="button" class="mn-btn-add" onclick="openAddDishModal(${sec.id})">${SVG_PLUS} إضافة طبق</button>
+       </div>`;
+  panel.innerHTML=`
+    <div class="mn-panel-head">
+      <div class="mn-ph-icon">${escapeHtml(sec.emoji||'🍽️')}</div>
+      <div class="mn-ph-text"><h2>${escapeHtml(sec.name)}</h2><span>${dishes.length} طبق</span></div>
+      <div class="mn-ph-actions">
+        <button type="button" class="icon-btn edit" onclick="openEditSectionModal(${sec.id})" title="تعديل القسم" aria-label="تعديل القسم">${SVG_EDIT}</button>
+        <button type="button" class="icon-btn del" onclick="confirmDeleteSection(${sec.id})" title="حذف القسم" aria-label="حذف القسم">${SVG_DEL}</button>
+        <button type="button" class="mn-btn-add" onclick="openAddDishModal(${sec.id})">${SVG_PLUS} إضافة طبق</button>
+      </div>
+    </div>
+    ${list}`;
+  if(animate){ panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
+}
+
+function dishCardHTML(d,secId,i=0){
+  const emoji=escapeHtml(d.emoji||'🍽️');
+  const imageHtml=d.image
+    ?`<img src="${escapeHtml(d.image)}" alt="${escapeHtml(d.name)}" loading="lazy" decoding="async" data-e="${emoji}" onerror="this.parentElement.textContent=this.dataset.e;" />`
+    :emoji;
+  const price=String(d.price||'').trim();
+  return `<div class="mn-dish" id="dish-${d.id}" style="animation-delay:${Math.min(i,10)*.045}s">
+    <div class="mn-dish-img">${imageHtml}</div>
+    <div class="mn-dish-info">
+      <div class="mn-dish-name">${escapeHtml(d.name)}</div>
+      ${d.desc?`<div class="mn-dish-desc">${escapeHtml(d.desc)}</div>`:''}
+    </div>
+    <div class="mn-dish-price">${escapeHtml(price&&price!=='-'?price:'—')}</div>
+    <div class="mn-dish-actions">
+      <button type="button" class="icon-btn edit" onclick="openEditDishModal(${secId},${d.id})" title="تعديل" aria-label="تعديل الطبق">${SVG_EDIT}</button>
+      <button type="button" class="icon-btn del"  onclick="confirmDeleteDish(${secId},${d.id})"  title="حذف" aria-label="حذف الطبق">${SVG_DEL}</button>
     </div>
   </div>`;
 }
 
-function toggleSection(id){
-  const body=document.getElementById(`body-${id}`);
-  const chev=document.getElementById(`chev-${id}`);
-  const hdr =document.getElementById(`hdr-${id}`);
-  const card=hdr.closest('.section-card');
-  const open=body.classList.toggle('open');
-  chev.classList.toggle('open',open);
-  hdr.classList.toggle('active',open);
-  if(card)card.classList.toggle('expanded',open);
+function selectSection(id){
+  if(id===activeSecId) { centerTab(id,true); return; }
+  activeSecId=id;
+  document.querySelectorAll('#mnTabs .mn-tab[data-sec]').forEach(t=>{
+    const on=Number(t.dataset.sec)===id;
+    t.classList.toggle('active',on); t.setAttribute('aria-selected',String(on));
+  });
+  renderPanel(true);
+  centerTab(id,true);
 }
+function toggleSection(id){ selectSection(id); }
+
+function centerTab(id,smooth){
+  const tabs=document.getElementById('mnTabs');
+  const tab=tabs && tabs.querySelector('[data-sec="'+id+'"]');
+  if(!tab || tabs.scrollWidth<=tabs.clientWidth) return;
+  const tr=tab.getBoundingClientRect(), cr=tabs.getBoundingClientRect();
+  const delta=(tr.left+tr.width/2)-(cr.left+cr.width/2);
+  tabs.scrollBy({left:delta,behavior:smooth?'smooth':'auto'});
+}
+
+function updateTabArrows(){
+  const tabs=document.getElementById('mnTabs'); if(!tabs) return;
+  const L=document.getElementById('mnArrowL'), R=document.getElementById('mnArrowR');
+  const max=tabs.scrollWidth-tabs.clientWidth;
+  if(max<=2){ L&&L.classList.remove('show'); R&&R.classList.remove('show'); return; }
+  const rtl=getComputedStyle(tabs).direction==='rtl';
+  const pos=rtl ? -tabs.scrollLeft : tabs.scrollLeft;   // المسافة من بداية الشريط
+  const canStart=pos>2, canEnd=pos<max-2;
+  if(R) R.classList.toggle('show', rtl ? canStart : canEnd);
+  if(L) L.classList.toggle('show', rtl ? canEnd : canStart);
+}
+
+function setupTabs(){
+  const tabs=document.getElementById('mnTabs'); if(!tabs) return;
+  tabs.addEventListener('scroll',updateTabArrows,{passive:true});
+  tabs.addEventListener('wheel',e=>{
+    if(tabs.scrollWidth<=tabs.clientWidth) return;
+    if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ tabs.scrollLeft+=e.deltaY; e.preventDefault(); }
+  },{passive:false});
+  document.getElementById('mnArrowL')?.addEventListener('click',()=>tabs.scrollBy({left:-260,behavior:'smooth'}));
+  document.getElementById('mnArrowR')?.addEventListener('click',()=>tabs.scrollBy({left:260,behavior:'smooth'}));
+}
+window.addEventListener('resize',()=>updateTabArrows());
 
 function getDishImageMetrics(state,size){
   const img=state.img;
@@ -2489,27 +2865,54 @@ function initDishImageEditor(){
 }
 
 /* MODAL */
+let modalCloseTimer=null, confirmCloseTimer=null;
 function openModal(title,svgIcon,content,mode){
+  clearTimeout(modalCloseTimer);
   currentModal=mode;
-  const modalOverlay=document.getElementById('modalOverlay');
-  modalOverlay.classList.toggle('dish-modal-open',mode==='addDish'||mode==='editDish');
-  const isSecModal=(mode==='addSection'||mode==='editSection');
-  modalOverlay.classList.toggle('section-modal-open',isSecModal);
-  if(isSecModal && document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  const ov=document.getElementById('modalOverlay');
+  ov.classList.remove('closing');
+  ov.classList.toggle('dish-modal-open',mode==='addDish'||mode==='editDish');
+  ov.classList.toggle('section-modal-open',mode==='addSection'||mode==='editSection');
+  ov.classList.toggle('cred-modal-open',mode==='editCredentials');
+  // لا نترك أي حقل مفعّلاً بعد الضغط على الزر (يمنع ظهور الكيبورد تلقائياً)
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
   document.getElementById('modalTitle').innerHTML=svgIcon+title;
-  document.getElementById('modalContent').innerHTML=content;
+  const mc=document.getElementById('modalContent');
+  mc.innerHTML=content; mc.scrollTop=0;
   if(document.getElementById('dishImageCanvas')) initDishImageEditor();
-  document.getElementById('modalOverlay').classList.add('open');
-  if(mode!=='addDish' && !isSecModal) setTimeout(()=>{const f=document.querySelector('#modalContent input');if(f)f.focus();},100);
+  ov.classList.add('open');
+  document.documentElement.classList.add('modal-lock');
+  // التركيز التلقائي فقط لنافذة كلمة المرور؛ الأطباق والأقسام بدون تركيز
+  if(mode==='editCredentials') setTimeout(()=>{const f=document.querySelector('#modalContent input');if(f)f.focus();},150);
 }
 function closeModal(){
   closeDishImagePreview();
-  document.getElementById('modalOverlay').classList.remove('open','dish-modal-open');
+  const ov=document.getElementById('modalOverlay');
   dishImageEditor=null;
   currentModal=null;editTarget=null;
+  if(!ov.classList.contains('open')) return;
+  ov.classList.add('closing');
+  clearTimeout(modalCloseTimer);
+  modalCloseTimer=setTimeout(()=>{
+    ov.classList.remove('open','closing','dish-modal-open','section-modal-open','cred-modal-open');
+    document.documentElement.classList.remove('modal-lock');
+  },200);
 }
 document.getElementById('modalOverlay').addEventListener('click',e=>{
   if(e.target===document.getElementById('modalOverlay'))closeModal();
+});
+document.addEventListener('keydown',e=>{
+  const prev=document.getElementById('dishImagePreviewOverlay');
+  if(prev && prev.classList.contains('open')) return;
+  const conf=document.getElementById('confirmOverlay');
+  const ov=document.getElementById('modalOverlay');
+  if(e.key==='Escape'){
+    if(conf.classList.contains('open')&&!conf.classList.contains('closing')) closeConfirm();
+    else if(ov.classList.contains('open')&&!ov.classList.contains('closing')) closeModal();
+  } else if(e.key==='Enter' && e.target && e.target.tagName==='INPUT' && ov.classList.contains('open') &&
+            ['addSection','editSection','editCredentials'].includes(currentModal)){
+    e.preventDefault(); handleSave();
+  }
 });
 
 const ICON_SEC =`<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>`;
@@ -2581,6 +2984,7 @@ function handleSave(){
     const emoji=document.getElementById('f_secEmoji').value.trim()||'🍽️';
     if(!name){showToast('أدخل اسم القسم','error');return;}
     menu.push({id:++nextSecId,name,emoji,dishes:[]});
+    activeSecId=nextSecId; mnCenterNext=true;
     showToast('تمت إضافة القسم بنجاح','success');
   } else if(currentModal==='editSection'){
     const sec=menu.find(s=>s.id===editTarget);
@@ -2626,9 +3030,18 @@ function showConfirm(title,msg,onConfirm){
   document.getElementById('confirmTitle').textContent=title;
   document.getElementById('confirmMsg').textContent=msg;
   document.getElementById('confirmOkBtn').onclick=()=>{closeConfirm();onConfirm();};
-  document.getElementById('confirmOverlay').classList.add('open');
+  clearTimeout(confirmCloseTimer);
+  const ov=document.getElementById('confirmOverlay');
+  ov.classList.remove('closing'); ov.classList.add('open');
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
 }
-function closeConfirm(){document.getElementById('confirmOverlay').classList.remove('open');}
+function closeConfirm(){
+  const ov=document.getElementById('confirmOverlay');
+  if(!ov.classList.contains('open')) return;
+  ov.classList.add('closing');
+  clearTimeout(confirmCloseTimer);
+  confirmCloseTimer=setTimeout(()=>ov.classList.remove('open','closing'),200);
+}
 
 function confirmDeleteSection(id){
   const sec=menu.find(s=>s.id===id);
