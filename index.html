@@ -3984,7 +3984,7 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
                         if (normalized === 'delivery') refreshDeliveryMap();
                         // pushState يفشل عند فتح الملف مباشرة (file://) أو داخل معاينة معزولة؛ لا يجوز أن يوقف التنقل
                         try {
-                            if (options.updateHash !== false && location.hash !== `#${normalized}`) history.pushState(null, '', `#${normalized}`);
+                            if (options.updateHash !== false && location.hash !== `#${normalized}`) history.pushState(null, '', location.pathname + location.search + `#${normalized}`);
                         } catch (err) {}
                     } finally {
                         setTimeout(() => { isTransitioning = false; }, 350);
@@ -5405,7 +5405,7 @@ html body #orderConfirmationCard.active > * { opacity: 1; transition: opacity .3
                 else {
                     var m = document.getElementById('menu');
                     if (m) m.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-                    try { history.replaceState(null, '', '#menu'); } catch (err) {}
+                    try { history.replaceState(null, '', location.pathname + location.search + '#menu'); } catch (err) {}
                 }
             };
             if (reduce) go(); else setTimeout(go, 170);   // وقت كافٍ لرؤية الضغطة
