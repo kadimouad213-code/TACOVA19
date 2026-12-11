@@ -1,6 +1,6 @@
 /* TACOVA service worker: network-first, so the menu/prices are never stale.
    Falls back to the last cached copy only when the phone is offline. */
-const CACHE = 'tacova-v1';
+const CACHE = 'tacova-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 
@@ -30,7 +30,7 @@ self.addEventListener('fetch', (event) => {
       .catch(() =>
         caches.match(req, { ignoreSearch: true }).then((hit) => {
           if (hit) return hit;
-          if (req.mode === 'navigate') return caches.match(new URL('indexpro.html', self.registration.scope).href);
+          if (req.mode === 'navigate') return caches.match(new URL('index.html', self.registration.scope).href);
           return Response.error();
         })
       )

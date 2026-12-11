@@ -1,9 +1,9 @@
 {
-  "id": "./indexpro.html",
+  "id": "./index.html",
   "name": "TACOVA 19",
   "short_name": "TACOVA",
   "description": "بيتزا، طاكوس وبرغر مع توصيل سريع في سطيف",
-  "start_url": "./indexpro.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "lang": "ar",
