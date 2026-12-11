@@ -1944,6 +1944,7 @@ function syncToSite(){
         emoji: d.emoji || '🍽️', 
         imageUrl: d.image || '', 
         category: sec.name, 
+        catEmoji: sec.emoji || '🍽️', 
         badge: '' 
       });
     });
@@ -2502,12 +2503,10 @@ function openCredentialsModal(){
 
 function dishForm(d={}){
   const imageValue=String(d.image||'');
-  const visibleImageUrl=imageValue.startsWith('data:image') ? '' : imageValue;
   return `
     <div class="modal-field"><label>اسم الطبق</label><input type="text" id="f_name" value="${escapeHtml(d.name||'')}" placeholder="مثال: دجاج مشوي"></div>
     <div class="modal-field"><label>السعر</label><input type="text" id="f_price" value="${escapeHtml(d.price||'')}" placeholder="مثال: 800 دج"></div>
     <div class="modal-field"><label>الوصف</label><textarea id="f_desc" rows="2" placeholder="وصف مختصر">${escapeHtml(d.desc||'')}</textarea></div>
-    <div class="modal-field"><label>الإيموجي</label><input type="text" id="f_emoji" value="${escapeHtml(d.emoji||'🍽️')}" maxlength="2"></div>
     <div class="modal-field">
       <label>صورة الطبق</label>
       <div class="image-editor" id="dishImageEditorBox">
@@ -2521,7 +2520,6 @@ function dishForm(d={}){
         <div class="image-actions" id="f_imageActions">
           <button type="button" class="image-tool-btn danger" id="f_imageClear">حذف الصورة</button>
         </div>
-        <input class="image-url-input" type="text" id="f_imageUrl" value="${escapeHtml(visibleImageUrl)}" placeholder="أو ضع رابط صورة">
         <input type="hidden" id="f_image" value="${escapeHtml(imageValue)}">
       </div>
     </div>`;
@@ -2547,7 +2545,7 @@ function handleSave(){
     sec.dishes.push({id:++nextDishId,name,
       price:document.getElementById('f_price').value.trim()||'-',
       desc :document.getElementById('f_desc').value.trim(),
-      emoji:document.getElementById('f_emoji').value.trim()||'🍽️',
+      emoji:'🍽️',
       image});
     showToast('تمت إضافة الطبق بنجاح','success');
   } else if(currentModal==='editDish'){
@@ -2556,7 +2554,6 @@ function handleSave(){
     dish.name =document.getElementById('f_name').value.trim() ||dish.name;
     dish.price=document.getElementById('f_price').value.trim();
     dish.desc =document.getElementById('f_desc').value.trim();
-    dish.emoji=document.getElementById('f_emoji').value.trim()||dish.emoji;
     dish.image=getDishImageValue();
     showToast('تم تعديل الطبق بنجاح','success');
   } else if(currentModal==='editCredentials'){
