@@ -1222,8 +1222,13 @@ body.dark-mode ::selection { background:#E0A636; color:#071B19; }
 .ord-state.off::before,.ord-state.paused::before{animation:none}
 @keyframes ordLive{0%{box-shadow:0 0 0 0 rgba(22,145,90,.5)}100%{box-shadow:0 0 0 8px rgba(22,145,90,0)}}
 .ord2-tools{display:flex;gap:10px;margin-bottom:16px}
-#pauseOrdersBtn{flex:1;padding:14px;border-radius:14px;border:1.5px solid var(--accent-light);background:transparent;color:var(--accent-light);font:800 14.5px inherit;font-family:inherit;cursor:pointer}
-#pauseOrdersBtn.pause-on{background:#c0392b;border-color:#c0392b;color:#fff}
+#pauseOrdersBtn{position:relative;overflow:hidden;flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 14px;border-radius:16px;border:0;color:#fff;font:900 15.5px inherit;font-family:inherit;cursor:pointer;background:linear-gradient(135deg,#e5513f,#a82a1d);box-shadow:0 10px 24px rgba(192,57,43,.35),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .15s,box-shadow .2s}
+#pauseOrdersBtn svg{width:20px;height:20px;fill:currentColor;stroke:none}
+#pauseOrdersBtn:active{transform:scale(.97)}
+#pauseOrdersBtn::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:ordSheen 4s ease-in-out infinite}
+@keyframes ordSheen{0%,60%{left:-80px}100%{left:120%}}
+#pauseOrdersBtn.is-paused{background:linear-gradient(135deg,#22b88c,#087568);box-shadow:0 10px 24px rgba(8,117,104,.4),inset 0 1px 0 rgba(255,255,255,.3);animation:ordGo 2s ease-in-out infinite}
+@keyframes ordGo{50%{box-shadow:0 10px 24px rgba(8,117,104,.4),0 0 0 6px rgba(34,184,140,.22)}}
 .ord-icon-btn{flex:0 0 52px;height:52px;border-radius:14px;border:1px solid var(--border);background:var(--bg-card);color:var(--accent-light);display:grid;place-items:center;cursor:pointer}
 .ord-icon-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ord-icon-btn.spin svg{animation:ordSpin .6s linear}
@@ -1259,7 +1264,17 @@ body.dark-mode ::selection { background:#E0A636; color:#071B19; }
 .ord-body{padding:14px 16px 16px;background:rgba(0,0,0,.025)}
 .empty-state{padding:36px 18px;border-radius:20px}
 .ord-reset{display:block;margin:28px auto 8px;background:none;border:0;color:#c0392b;font:700 13px inherit;font-family:inherit;opacity:.75;cursor:pointer;text-decoration:underline}
-@media (prefers-reduced-motion:reduce){.ord-card.st-new,.ord-stat.hot,.ord-state::before,.ord-icon-btn.spin svg{animation:none}}
+/* رسائل متراكبة: الأحدث في الأمام والأقدم خلفها بإزاحة بسيطة */
+.toast-container{top:88px;left:50%;transform:none;display:block;width:0;height:0}
+.toast{position:absolute;top:0;left:0;transform-origin:top center;transition:opacity .28s,transform .28s}
+@media (prefers-reduced-motion:reduce){#pauseOrdersBtn::after,#pauseOrdersBtn.is-paused,.ord-card.st-new,.ord-stat.hot,.ord-state::before,.ord-icon-btn.spin svg{animation:none}}
+<style id="section-modal-v1">
+/* نافذة القسم: عائمة في الوسط وشفافة قليلا */
+#modalOverlay.section-modal-open{align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#modalOverlay.section-modal-open .modal{width:min(380px,100%);max-height:none;border-radius:24px;padding:24px 22px;
+  background:rgba(255,255,255,.80);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);
+  border:1px solid rgba(255,255,255,.65);box-shadow:0 24px 60px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.7);animation:modalIn .25s cubic-bezier(.16,1,.3,1)}
+#modalOverlay.section-modal-open .modal-field input{background:rgba(255,255,255,.65)}
 </style>
 </head>
 <body>
@@ -1386,7 +1401,7 @@ body.dark-mode ::selection { background:#E0A636; color:#071B19; }
           <div class="ord2-title"><h2>الطلبات</h2><span class="ord-state" id="ordersState">…</span></div>
         </div>
         <div class="ord2-tools">
-          <button class="ord-btn" id="pauseOrdersBtn" type="button" onclick="toggleOrdersPaused()">⏸ إيقاف الطلبات مؤقتاً</button>
+          <button class="ord-btn" id="pauseOrdersBtn" type="button" onclick="toggleOrdersPaused()"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><span>إيقاف الطلبات مؤقتاً</span></button>
           <button class="ord-icon-btn" type="button" aria-label="تحديث" onclick="this.classList.add('spin');setTimeout(()=>this.classList.remove('spin'),700);loadOrders()">
             <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           </button>
@@ -1490,10 +1505,11 @@ const db = firebase.database();
 
 /* AUTH (Firebase Authentication) — لا توجد كلمات مرور مخزّنة في قاعدة البيانات */
 const auth = firebase.auth();
-let ordersPaused = false;
+let ordersPaused = false, everConnected = false, quietUntil = 0;
 let adminEntered = false;
 
 function enterAdmin(){
+  quietUntil = Date.now() + 4000; // لا رسائل تلقائية أثناء الدخول
   document.getElementById('loginPage').style.display='none';
   document.getElementById('adminPage').style.display='block';
   document.getElementById('errorMsg').style.display='none';
@@ -1581,7 +1597,7 @@ function doLogin(){
 document.getElementById('passwordInput').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
 document.getElementById('usernameInput').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
 
-function doLogout(){ auth.signOut().catch(()=>{}).then(()=>{ window.location.href='/'; }); }
+function doLogout(){ auth.signOut().catch(()=>{}).then(()=>{ window.location.href='index.html'; }); }
 
 function applySavedTheme(){
   applyTheme('light');
@@ -1785,16 +1801,19 @@ document.addEventListener('click',()=>{ try{ if(ordersAudioCtx && ordersAudioCtx
 
 function loadSettings(){
   db.ref('settings/ordersPaused').on('value', snap=>{ ordersPaused=!!snap.val(); syncPauseBtn(); renderOrdersStats(); });
-  db.ref('.info/connected').on('value', snap=>{ const on=!!snap.val(); if(!on && dbConnected) showToast('انقطع الاتصال بقاعدة البيانات، سيُعاد تلقائياً','error'); dbConnected=on; renderOrdersStats(); });
+  db.ref('.info/connected').on('value', snap=>{ const on=!!snap.val(); if(on) everConnected=true; if(!on && everConnected && dbConnected && Date.now()>quietUntil) showToast('انقطع الاتصال بقاعدة البيانات، سيُعاد تلقائياً','error'); if(on||everConnected) dbConnected=on; renderOrdersStats(); });
 }
 function syncPauseBtn(){
   const b=document.getElementById('pauseOrdersBtn'); if(!b) return;
-  b.classList.toggle('pause-on',ordersPaused);
-  b.textContent = ordersPaused ? '▶ استئناف الطلبات' : '⏸ إيقاف الطلبات مؤقتاً';
+  b.classList.toggle('is-paused',ordersPaused);
+  b.innerHTML = ordersPaused
+    ? '<svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>تفعيل الطلبات</span>'
+    : '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><span>إيقاف الطلبات مؤقتاً</span>';
 }
 function toggleOrdersPaused(){
-  db.ref('settings/ordersPaused').set(!ordersPaused)
-    .then(()=>showToast(!ordersPaused?'تم إيقاف استقبال الطلبات':'تم استئناف استقبال الطلبات','info'))
+  const goingPaused=!ordersPaused;
+  db.ref('settings/ordersPaused').set(goingPaused)
+    .then(()=>showToast(goingPaused?'تم إيقاف استقبال الطلبات':'تم تفعيل استقبال الطلبات','info'))
     .catch(()=>showToast('تعذر تغيير الحالة، تحقق من الصلاحيات','error'));
 }
 
@@ -1806,7 +1825,7 @@ function loadOrders(){
     orders.sort((a,b)=>(Number(b.timestamp)||0)-(Number(a.timestamp)||0));
     if(knownOrderKeys){
       const fresh=orders.filter(o=>!knownOrderKeys.has(o.firebaseKey));
-      if(fresh.length){ beep(); showToast('🔔 وصل طلب جديد'+(fresh.length>1?' ('+fresh.length+')':''),'success'); }
+      if(fresh.length && Date.now()>quietUntil){ beep(); showToast('🔔 وصل طلب جديد'+(fresh.length>1?' ('+fresh.length+')':''),'success'); }
     }
     knownOrderKeys=new Set(orders.map(o=>o.firebaseKey));
     renderOrders(); updateOrderBadges();
@@ -2474,11 +2493,14 @@ function openModal(title,svgIcon,content,mode){
   currentModal=mode;
   const modalOverlay=document.getElementById('modalOverlay');
   modalOverlay.classList.toggle('dish-modal-open',mode==='addDish'||mode==='editDish');
+  const isSecModal=(mode==='addSection'||mode==='editSection');
+  modalOverlay.classList.toggle('section-modal-open',isSecModal);
+  if(isSecModal && document.activeElement && document.activeElement.blur) document.activeElement.blur();
   document.getElementById('modalTitle').innerHTML=svgIcon+title;
   document.getElementById('modalContent').innerHTML=content;
   if(document.getElementById('dishImageCanvas')) initDishImageEditor();
   document.getElementById('modalOverlay').classList.add('open');
-  if(mode!=='addDish' && mode!=='addSection') setTimeout(()=>{const f=document.querySelector('#modalContent input');if(f)f.focus();},100);
+  if(mode!=='addDish' && !isSecModal) setTimeout(()=>{const f=document.querySelector('#modalContent input');if(f)f.focus();},100);
 }
 function closeModal(){
   closeDishImagePreview();
@@ -2646,15 +2668,32 @@ const TICK =`<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`
 const CROSS=`<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
 const INFO =`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
 
+const toastStack=[];
+function layoutToasts(){
+  toastStack.forEach((t,i)=>{            // i = 0 هي الأحدث (في الأمام)
+    const hidden=i>2;
+    t.style.zIndex=String(100-i);
+    t.style.transform='translateX(-50%) translateY('+(i*9)+'px) scale('+(1-i*0.06)+')';
+    t.style.opacity=hidden?'0':String(1-i*0.2);
+  });
+}
 function showToast(msg,type='success'){
   const container=document.getElementById('toastContainer');
   const t=document.createElement('div');
   t.className=`toast ${type}`;
   const icon=type==='success'?TICK:type==='error'?CROSS:INFO;
   t.innerHTML=icon+msg;
+  t.style.transform='translateX(-50%) translateY(-18px) scale(.92)';
   container.appendChild(t);
-  requestAnimationFrame(()=>{requestAnimationFrame(()=>{t.classList.add('show');});});
-  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),320);},2800);
+  toastStack.unshift(t);
+  while(toastStack.length>5){ const old=toastStack.pop(); old.remove(); }
+  requestAnimationFrame(()=>{requestAnimationFrame(()=>{t.classList.add('show');layoutToasts();});});
+  setTimeout(()=>{
+    const k=toastStack.indexOf(t); if(k>-1) toastStack.splice(k,1);
+    t.style.opacity='0'; t.style.transform='translateX(-50%) translateY(-14px) scale(.94)';
+    layoutToasts();
+    setTimeout(()=>t.remove(),320);
+  },2800);
 }
 
 // Initialize
