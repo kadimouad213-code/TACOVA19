@@ -6856,18 +6856,25 @@ body.dark-mode .footer .footer-tt i { color: #fff; }
 
   /* ---------- ردود بسيطة (قبل التفعيل أو عند تعذّر الاتصال) ---------- */
   function norm(s) { return String(s).toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي'); }
+  // أسماء الأقسام الشائعة بكل طرق كتابتها
+  var SYN = [['بيتزا', 'بيتزه', 'pizza'], ['طاكوس', 'تاكوس', 'طاكو', 'tacos', 'taco'], ['برغر', 'برقر', 'بورغر', 'همبرغر', 'burger'], ['مشروب', 'مشروبات', 'عصير', 'boisson', 'drink', 'jus']];
   function basic(q) {
     var t = norm(q), list = menu();
-    if (/وقت|ساع|مفتوح|تفتح|تغلق|مغلق|عطل|horaire|ouvert/.test(t)) return { reply: status() + '.\nنعمل من 10:00 صباحاً إلى 02:00 فجراً، وعطلتنا يوم الاثنين.' };
-    if (/عنوان|وين|اين|موقع|مكان|adresse/.test(t)) return { reply: 'تجدنا في: ' + INFO.address };
-    if (/هاتف|تلفون|رقم|اتصل|tel|phone/.test(t)) return { reply: 'رقم المطعم: ' + INFO.phone };
+    // نطابق كلمات كاملة حتى لا تُفهم «كاينة» على أنها «اين»
+    var words = t.split(/[^a-z0-9\u00c0-\u024f\u0621-\u064a]+/).filter(Boolean).map(function (w) { return w.replace(/^(و|ب)?ال/, ''); });
+    var has = function (keys) { return words.some(function (w) { return keys.indexOf(w) > -1; }); };
+    if (has(['وقت', 'اوقات', 'ساعه', 'ساعات', 'مفتوح', 'مفتوحين', 'محلول', 'تفتح', 'تفتحو', 'تحلو', 'تغلق', 'تغلقو', 'مغلق', 'عطله', 'horaire', 'horaires', 'ouvert'])) return { fact: words.length < 6, reply: status() + '.\nنعمل من 10:00 صباحاً إلى 02:00 فجراً، وعطلتنا يوم الاثنين.' };
+    if (has(['عنوان', 'عنوانكم', 'وين', 'فين', 'اين', 'موقع', 'موقعكم', 'مكان', 'بلاصه', 'adresse'])) return { fact: words.length < 6, reply: 'تجدنا في: ' + INFO.address };
+    if (has(['هاتف', 'تلفون', 'تيليفون', 'رقم', 'رقمكم', 'نتصل', 'اتصال', 'tel', 'telephone', 'phone', 'numero'])) return { fact: words.length < 6, reply: 'رقم المطعم: ' + INFO.phone };
     if (!list.length) return { reply: 'القائمة غير متاحة الآن. اتصل بنا: ' + INFO.phone };
-    if (/سلام|مرحبا|صباح|مساء|bonjour|salut|hello/.test(t) && t.length < 25) return { reply: 'وعليكم السلام 👋 واش تحب تاكل اليوم؟ قل لي الميزانية أو النوع.' };
-    if (/توصيل|دليفر|livraison|كيف نطلب|كيفاش نطلب/.test(t)) return { reply: 'أضف الأطباق للسلة، ثم من صفحة التوصيل حدد موقعك واكتب اسمك وهاتفك وأكد الطلب. التوصيل داخل سطيف.' };
+    if (has(['سلام', 'السلام', 'سلامو', 'مرحبا', 'صباح', 'مساء', 'bonjour', 'salut', 'hello']) && words.length < 5) return { reply: 'وعليكم السلام 👋 واش تحب تاكل اليوم؟ قل لي الميزانية أو النوع.' };
+    if (has(['توصيل', 'توصلو', 'دليفري', 'livraison'])) return { reply: 'أضف الأطباق للسلة، ثم من صفحة التوصيل حدد موقعك واكتب اسمك وهاتفك وأكد الطلب. التوصيل داخل سطيف.' };
     var budget = (t.match(/\d{3,5}/) || [])[0];
     var found = list.filter(function (m) {
       var hay = norm(m.name + ' ' + m.category + ' ' + (m.desc || ''));
-      return t.split(/\s+/).some(function (w) { w = w.replace(/^ال/, ''); return w.length > 2 && hay.indexOf(w) > -1; });
+      var keys = words.filter(function (w) { return w.length > 2 && ['كاين', 'كاينه', 'عندكم', 'نحب', 'حاب'].indexOf(w) < 0; });
+      SYN.forEach(function (g) { if (has(g)) keys = keys.concat(g); });
+      return keys.some(function (w) { return hay.indexOf(w) > -1; });
     });
     if (budget) {
       var pool = (found.length ? found : list).filter(function (m) { return m.price <= Number(budget); }).sort(function (a, b) { return b.price - a.price; });
@@ -6926,7 +6933,15 @@ body.dark-mode .footer .footer-tt i { color: #fff; }
       lines.join('\n') || 'غير متاحة الآن'
     ].join('\n');
   }
-  function smart(q) {
+  // لا ننتظر الاتصال إلى ما لا نهاية
+  function limit(p, ms) {
+    return new Promise(function (ok, no) {
+      var t = setTimeout(function () { no(new Error('انتهت مهلة الاتصال بالذكاء الاصطناعي')); }, ms);
+      p.then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); no(e); });
+    });
+  }
+  function smart(q) { return limit(callModel(q), 20000); }
+  function callModel(q) {
     return loadSdk().then(function (f) {
       var S = f.sdk.Schema;
       var model = f.sdk.getGenerativeModel(f.ai, {
@@ -6947,16 +6962,24 @@ body.dark-mode .footer .footer-tt i { color: #fff; }
   function ask(q) {
     q = q.trim();
     if (!q || busy) return;
-    say(q, true); input.value = ''; busy = send.disabled = true;
+    say(q, true); input.value = '';
+    if (q === 'تشخيص') { // لصاحب الموقع: يُظهر هل الذكاء الاصطناعي متصل
+      var box = say('أفحص الاتصال...');
+      smart('سلام').then(function () { box.textContent = 'الذكاء الاصطناعي يعمل ✅'; })
+        .catch(function (e) { box.textContent = 'خطأ: ' + (e && e.code || '') + ' ' + (e && e.message || e); });
+      return;
+    }
+    busy = send.disabled = true;
     var wait = say('...');
-    var useAi = enabled() && asked < MAX_QUESTIONS;
+    var local = basic(q); // أوقات العمل والعنوان والهاتف تُجاب فوراً
+    var useAi = !local.fact && enabled() && asked < MAX_QUESTIONS;
     if (useAi) asked++;
-    (useAi ? smart(q) : Promise.resolve(basic(q)))
+    (useAi ? smart(q) : Promise.resolve(local))
       .catch(function (e) {
         console.warn('المساعد:', e);
         // أضف ?taidebug إلى عنوان الموقع لرؤية سبب الخطأ على الهاتف
         if (/taidebug/.test(location.search)) say('خطأ: ' + (e && e.message || e));
-        return basic(q);
+        return local;
       })
       .then(function (r) {
         wait.textContent = r.reply;
