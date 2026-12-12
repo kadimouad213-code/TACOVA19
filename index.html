@@ -2592,8 +2592,6 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
 }
 </style>
 <style id="open-status-chip">
-#openStatusChip.is-open { color:#0a7a3d; border-color:rgba(10,122,61,.35); }
-#openStatusChip.is-closed { color:#c0392b; border-color:rgba(192,57,43,.4); }
 </style>
 <style id="tacova-a11y">:focus-visible{outline:3px solid #F39A1D;outline-offset:2px}</style>
 <style id="tacova-lock-window-scroll">
@@ -2644,16 +2642,15 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
     <div class="desktop-nav-overlay" id="desktopNavOverlay"></div>
     <div class="desktop-nav-links" id="desktopNavLinks">
         <a href="#hero"><i class="fas fa-home"></i> الرئيسية</a>
-        <a href="#features"><i class="fas fa-gem"></i> الجودة</a>
         <a href="#menu"><i class="fas fa-utensils"></i> القائمة</a>
         <a href="#delivery"><i class="fas fa-truck-fast"></i> التوصيل</a>
     </div>
     
     <!-- Mobile Bottom Navigation -->
     <nav class="mobile-bottom-nav" id="mobileBottomNav">
-        <a class="mobile-nav-item" href="#features" data-section="features">
-            <i class="fas fa-gem"></i>
-            <span>الجودة</span>
+        <a class="mobile-nav-item mobile-settings-item" id="mobileSettingsBtn" href="#settings" data-section="settings" aria-label="الإعدادات">
+            <i class="fas fa-cog"></i>
+            <span>الإعدادات</span>
         </a>
         <a class="mobile-nav-item" href="#menu" data-section="menu">
             <i class="fas fa-utensils"></i>
@@ -2698,7 +2695,6 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
     <div class="nav-overlay" id="navOverlay"></div>
     <div class="nav-links" id="navLinks">
         <a href="#hero"><i class="fas fa-home"></i> الرئيسية</a>
-        <a href="#features"><i class="fas fa-gem"></i> الجودة</a>
         <a href="#menu"><i class="fas fa-utensils"></i> القائمة</a>
         <a href="#delivery"><i class="fas fa-truck-fast"></i> التوصيل</a>
     </div>
@@ -2713,22 +2709,16 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
             <div class="tsm-body">
             <div class="tsm-group">
                 <div class="tsm-label">المظهر</div>
-                <div class="tsm-seg">
-                    <button type="button" class="tsm-opt" data-theme="light"><i class="fas fa-sun"></i> <span>فاتح</span></button>
-                    <button type="button" class="tsm-opt" data-theme="dark"><i class="fas fa-moon"></i> <span>داكن</span></button>
-                </div>
+                <button type="button" class="tsm-toggle" data-theme-toggle><i class="fas fa-moon" aria-hidden="true"></i><span class="tsm-toggle-lab">غيّر إلى الوضع الداكن</span></button>
             </div>
             <div class="tsm-group">
                 <div class="tsm-label">اللغة</div>
-                <div class="tsm-langs">
-                    <button type="button" class="tsm-opt" data-lang="ar" data-no-i18n>العربية</button>
-                    <button type="button" class="tsm-opt" data-lang="en" data-no-i18n>English</button>
-                    <button type="button" class="tsm-opt" data-lang="fr" data-no-i18n>Français</button>
+                <div class="tsm-chips">
+                    <button type="button" class="tsm-chip" data-lang="ar" data-no-i18n aria-label="العربية">AR</button>
+                    <button type="button" class="tsm-chip" data-lang="en" data-no-i18n aria-label="English">EN</button>
+                    <button type="button" class="tsm-chip" data-lang="fr" data-no-i18n aria-label="Français">FR</button>
                 </div>
             </div>
-            </div>
-            <div class="tsm-footer">
-                <button type="button" class="btn btn-primary" style="width:100%;justify-content:center" id="tsmApply"><i class="fas fa-check"></i> <span>تطبيق</span></button>
             </div>
         </div>
     </div>
@@ -2740,12 +2730,12 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
 <section class="hero book-page book-page-active" id="hero">
         <div class="hero-particles"></div>
         <div class="hero-content">
+            <h1 class="hero-title">تجربة <span class="accent-text">مش نورمال</span></h1>
             <div class="carousel-wrapper" id="heroCarousel">
                 <div class="carousel-track" id="carouselTrack"></div>
                 <div class="carousel-dots-container" id="carouselDotsContainer"></div>
             </div>
 
-                <h1 class="hero-title">تجربة <span class="accent-text">مش نورمال</span></h1>
             <p class="hero-subtitle">مرحباً بكم في TACOVA! 🍔🍕 حيث يلتقي المذاق الرائع بالجودة التي تحبونها! استمتعوا بأشهى البيتزا، ألذ الطاكوس وأروع البرغر، محضّرة بكل حب لتمنحكم تجربة لا تُنسى</p>
             <div class="hero-stars">
                 <span class="hero-star">★</span>
@@ -2763,7 +2753,6 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
         </div>
             <div class="tv-home" id="tvHome">
             <div class="tv-status" id="tvStatus">
-                <span class="tv-eta" id="tvEta"><i class="fas fa-stopwatch" aria-hidden="true"></i> <span>التوصيل <span id="tvEtaText">20–30 دقيقة</span></span></span>
             </div>
 
             <section class="tv-sec tv-reveal" id="tvCatsSec" aria-labelledby="tvCatsH" hidden>
@@ -2807,6 +2796,16 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
                 </div>
             </section>
 
+            <section class="tv-sec tv-reveal" id="features" aria-labelledby="tvQualityH">
+                <div class="tv-h"><h2 id="tvQualityH">جودة وثقة</h2><span>علاش حنا</span></div>
+                <div class="tv-feats">
+                    <div class="tv-feat"><i class="fas fa-leaf" aria-hidden="true"></i><b>مكونات طازجة</b><span>من خيرة المنتجين في سطيف</span></div>
+                    <div class="tv-feat"><i class="fas fa-truck-fast" aria-hidden="true"></i><b>توصيل سريع</b><span>إلى باب بيتك في سطيف</span></div>
+                    <div class="tv-feat"><i class="fas fa-medal" aria-hidden="true"></i><b>طهاة محترفون</b><span>فريق ذو خبرة</span></div>
+                    <div class="tv-feat"><i class="fas fa-gem" aria-hidden="true"></i><b>تغليف ممتاز</b><span>عبوات صحية تحافظ على الجودة</span></div>
+                </div>
+            </section>
+
             <section class="tv-sec tv-reveal" aria-labelledby="tvInfoH">
                 <div class="tv-h"><h2 id="tvInfoH">تجدنا هنا</h2></div>
                 <div class="tv-info">
@@ -2816,11 +2815,26 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
             </section>
         </div>
     </section>
-    <section class="section book-page" id="features"><div class="section-inner"><div class="section-header reveal"><span class="section-tag">علاش حنا</span><h2 class="section-title">جودة وثقة</h2><div class="section-divider"></div></div><div class="features-grid"><div class="feature-card reveal reveal-delay-1"><div class="feature-icon"><i class="fas fa-leaf"></i></div><h3>مكونات طازجة</h3><p>من خيرة المنتجين في سطيف</p></div><div class="feature-card reveal reveal-delay-2"><div class="feature-icon"><i class="fas fa-truck-fast"></i></div><h3>توصيل سريع</h3><p>في حدود 20-30 دقيقة</p></div><div class="feature-card reveal reveal-delay-3"><div class="feature-icon"><i class="fas fa-medal"></i></div><h3>طهاة محترفون</h3><p>فريق ذو خبرة</p></div><div class="feature-card reveal reveal-delay-4"><div class="feature-icon"><i class="fas fa-gem"></i></div><h3>تغليف ممتاز</h3><p>عبوات صحية تحافظ على الجودة</p></div></div></div></section>
-    <section class="section book-page" id="menu" style="background:var(--bg-primary)"><div class="section-inner"><div class="section-header reveal"><span class="section-tag">قائمتنا</span><h2 class="section-title">أطباق منتقاة</h2><div class="section-divider"></div></div><div class="tm-bar"><div class="tm-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="tmSearch" placeholder="ابحث عن طبق" aria-label="ابحث عن طبق" autocomplete="off" enterkeyhint="search"><button type="button" id="tmClear" aria-label="مسح البحث" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="tm-suggest" id="tmSuggest" hidden></div><p class="tm-count" id="tmCount" aria-live="polite" hidden></p><nav class="tm-tabs" id="menuTabs"></nav></div><div class="tm-groups" id="menuGrid"></div></div></section>
+    <section class="section book-page" id="menu" style="background:var(--bg-primary)"><div class="section-inner"><div class="section-header reveal"><span class="section-tag">قائمتنا</span><h2 class="section-title">أطباق منتقاة</h2><div class="section-divider"></div></div><div class="tm-bar tm-bar-tabs"><nav class="tm-tabs" id="menuTabs"></nav></div><div class="tm-groups" id="menuGrid"></div></div></section>
     <section class="section delivery-section book-page" id="delivery"><div class="section-inner"><div class="section-header reveal"><span class="section-tag">التوصيل</span><h2 class="section-title">وين راك ساكن؟</h2><div class="section-divider"></div></div><div class="delivery-grid"><div class="delivery-form-card reveal reveal-delay-1"><h3 style="text-align:center;margin-bottom:22px;font-size:1.4rem;font-weight:800;">📝 أكمل بياناتك</h3><form id="deliveryForm"><input type="text" id="hpField" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0"><div class="form-group"><label for="customerName">الاسم الكامل</label><input type="text" id="customerName" required placeholder="اسمك الكامل"></div><div class="form-group"><label for="customerPhone">رقم الهاتف</label><input type="tel" id="customerPhone" required placeholder="07XX XXX XXX"></div><div class="form-group"><label for="deliveryAddress">العنوان من الخريطة</label><input type="text" id="deliveryAddress" readonly placeholder="حدد موقعك من الخريطة"></div><div class="form-group"><label for="deliveryNotes">ملاحظات</label><textarea id="deliveryNotes" placeholder="ملاحظات إضافية..."></textarea></div>
                 <button type="submit" class="btn-submit-delivery"><i class="fas fa-paper-plane"></i> تأكيد الطلب</button>
             </form></div><div class="reveal reveal-delay-2"><div class="map-search-box"><button class="btn-locate btn-gps" id="btnLocate" type="button" aria-label="تحديد موقعي"><i class="fas fa-location-crosshairs"></i></button><div class="autocomplete-wrapper"><input type="text" class="map-search-input" id="mapSearchInput" placeholder="ابحث عن حي أو شارع في سطيف..." autocomplete="off"><button class="btn-search-inline" id="btnSearch" type="button" aria-label="بحث"><i class="fas fa-search"></i></button><ul class="suggestions-list" id="suggestionsList"></ul></div></div><div class="zone-warning" id="zoneWarning"><i class="fas fa-exclamation-triangle"></i><span>هذا الموقع خارج نطاق التوصيل (سطيف فقط)</span></div><div style="position:relative"><div id="mapContainer"></div><div class="map-badge"><i class="fas fa-map-pin"></i> سطيف</div></div><div class="selected-location"><i class="fas fa-map-pin"></i><div><div id="locationText">سطيف</div><div class="location-coords" id="locationCoords">ولاية سطيف، الجزائر</div></div></div></div></div></div></section>
+    <section class="section book-page" id="settings" aria-labelledby="spTitle"><div class="section-inner"><div class="section-header"><span class="section-tag">خصّص تجربتك</span><h2 class="section-title" id="spTitle">الإعدادات</h2><div class="section-divider"></div></div>
+        <div class="delivery-form-card settings-page-card" id="settingsPage">
+            <div class="tsm-group">
+                <div class="tsm-label">المظهر</div>
+                <button type="button" class="tsm-toggle" data-theme-toggle><i class="fas fa-moon" aria-hidden="true"></i><span class="tsm-toggle-lab">غيّر إلى الوضع الداكن</span></button>
+            </div>
+            <div class="tsm-group">
+                <div class="tsm-label">اللغة</div>
+                <div class="tsm-chips">
+                    <button type="button" class="tsm-chip" data-lang="ar" data-no-i18n aria-label="العربية">AR</button>
+                    <button type="button" class="tsm-chip" data-lang="en" data-no-i18n aria-label="English">EN</button>
+                    <button type="button" class="tsm-chip" data-lang="fr" data-no-i18n aria-label="Français">FR</button>
+                </div>
+            </div>
+        </div>
+    </div></section>
     <footer class="footer">
         <!-- شعار الـ Footer مع احتياطي -->
         <div style="position:relative; width:50px; height:50px; margin:0 auto 10px;">
@@ -2830,7 +2844,8 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
         </div>
         <span class="footer-logo">SEVEN DAYS PIZZA</span>
         <div class="footer-divider"></div>
-        <p style="color:var(--text-secondary);margin-bottom:6px;font-weight:600;font-size:1.05rem">سطيف | هاتف: 0555 55 55 55</p>
+        <p style="color:var(--text-secondary);margin-bottom:6px;font-weight:600;font-size:1.05rem">سطيف، طانجة (بالقرب من برج القرآن)<br>هاتف: <a href="tel:0552106947" dir="ltr" style="color:inherit">0552 10 69 47</a></p>
+        <p class="footer-social"><a class="footer-ig" href="https://www.instagram.com/tacova.19/" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام"><i class="fa-brands fa-instagram" aria-hidden="true"></i> <span data-no-i18n>@tacova.19</span></a><a class="footer-ig footer-tt" href="https://www.tiktok.com/@tacova.19" target="_blank" rel="noopener noreferrer" aria-label="تيك توك"><i class="fa-brands fa-tiktok" aria-hidden="true"></i> <span data-no-i18n>@tacova.19</span></a></p>
         <div class="admin-link"><a href="admin.html">🔐 دخول المشرف</a></div>
     </footer>
 
@@ -2885,15 +2900,55 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
             return (parseInt(parts.find(x => x.type === 'hour').value, 10) % 24) * 60 + parseInt(parts.find(x => x.type === 'minute').value, 10);
         } catch (e) { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
     }
-    function isOpenNow() { const t = algiersMinutes(); return t >= OPEN_MIN || t < CLOSE_MIN; }
+    function algiersDay() {
+        try { const w = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Algiers', weekday: 'short' }).format(new Date()); return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(w); }
+        catch (e) { return new Date().getDay(); }
+    }
+    // يوم العطلة: الاثنين (1). بعد منتصف الليل (قبل 02:00) نحسب «يوم العمل» السابق.
+    const CLOSED_DAY = 1;
+    function isOpenNow() {
+        const t = algiersMinutes();
+        if (!(t >= OPEN_MIN || t < CLOSE_MIN)) return false;
+        const bizDay = t < CLOSE_MIN ? (algiersDay() + 6) % 7 : algiersDay();
+        return bizDay !== CLOSED_DAY;
+    }
     function updateOpenStatus() {
         const chip = document.getElementById('openStatusChip'); if (!chip) return;
         const open = isOpenNow() && !ordersPaused;
         chip.classList.toggle('is-open', open); chip.classList.toggle('is-closed', !open);
-        chip.innerHTML = open ? '<i class="fas fa-clock"></i> مفتوح الآن · حتى 02:00' : (ordersPaused && isOpenNow() ? '<i class="fas fa-pause"></i> الطلبات متوقفة مؤقتاً' : '<i class="fas fa-clock"></i> مغلق الآن · نفتح 10:00 صباحاً');
+        const paused = ordersPaused && isOpenNow();
+        const mondayOff = algiersDay() === CLOSED_DAY;
+        const st = open ? ['مفتوح الآن', 'نستقبل طلباتك حتى 02:00']
+                 : paused ? ['الطلبات متوقفة مؤقتاً', 'نعود إليكم بعد قليل']
+                 : mondayOff ? ['مغلق اليوم · عطلة الاثنين', null]
+                 : ['مغلق الآن', null];
+        chip.classList.toggle('is-paused', paused);
+        const key = st[0] + '|' + st[1];
+        if (chip.dataset.k !== key) {
+            chip.dataset.k = key;
+            const sub = st[1] === null ? '<span>نفتح بعد</span> <span class="os-count" dir="ltr">--:--:--</span>' : st[1];
+            chip.innerHTML = '<span class="os-dot" aria-hidden="true"></span><span class="os-txt"><b>' + st[0] + '</b><small>' + sub + '</small></span>';
+        }
+        const c = chip.querySelector('.os-count'); if (c) c.textContent = fmtClock(secondsToOpen());
+    }
+    // الثواني المتبقية للفتح القادم (توقيت الجزائر ثابت UTC+1)
+    function secondsToOpen() {
+        const a = new Date(Date.now() + 3600e3), d = a.getUTCDay();
+        const secs = a.getUTCHours() * 3600 + a.getUTCMinutes() * 60 + a.getUTCSeconds();
+        for (let k = 0; k <= 7; k++) {
+            if ((d + k) % 7 === CLOSED_DAY) continue;
+            const target = k * 86400 + OPEN_MIN * 60;
+            if (target > secs) return target - secs;
+        }
+        return 0;
+    }
+    function fmtClock(sec) {
+        sec = Math.max(0, sec | 0);
+        const z = n => String(n).padStart(2, '0');
+        return z(Math.floor(sec / 3600)) + ':' + z(Math.floor(sec % 3600 / 60)) + ':' + z(sec % 60);
     }
     document.addEventListener('DOMContentLoaded', updateOpenStatus);
-    updateOpenStatus(); setInterval(updateOpenStatus, 60000);
+    updateOpenStatus(); setInterval(updateOpenStatus, 1000);
     
     function showToast(msg) {
         const t = document.getElementById('toast'), text = String(msg == null ? '' : msg);
@@ -3081,78 +3136,46 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
     
     /* ===== القائمة: كل الأقسام في صفحة واحدة + شريط أقسام ثابت + بحث ===== */
     const tmPage = () => document.getElementById('menu');
-    let tmQuery = '', tmLockUntil = 0;
+    let tmLockUntil = 0;
+    const TM_FAV = '__fav__';
+    let tmSel = null;
+    const tmFavs = (() => { try { const r = JSON.parse(localStorage.getItem('tmFavs') || '[]'); return new Set(Array.isArray(r) ? r.map(String) : []); } catch (e) { return new Set(); } })();
+    function tmSaveFavs() { try { localStorage.setItem('tmFavs', JSON.stringify([...tmFavs])); } catch (e) {} }
+    let tmMode = 'grid', tmSort = 'def';
+    try { tmMode = localStorage.getItem('tmMode') === 'list' ? 'list' : 'grid'; const sv = localStorage.getItem('tmSort'); tmSort = sv === 'asc' || sv === 'desc' ? sv : 'def'; } catch (e) {}
+    const tmPrefs = () => { try { localStorage.setItem('tmMode', tmMode); localStorage.setItem('tmSort', tmSort); } catch (e) {} };
+    function tmFavCount() { return menuData.filter(m => tmFavs.has(String(m.id))).length; }
+    function tmFavBadge() { const n = document.querySelector('.tm-tab[data-index="fav"] .tm-n'); if (n) { const c = tmFavCount(); n.textContent = c; n.hidden = !c; } }
+    function tmEnter() { const g = document.querySelector('#menuGrid .tm-group'); if (g) { g.classList.remove('tm-enter'); void g.offsetWidth; g.classList.add('tm-enter'); } }
     function tmNorm(v) { return String(v || '').toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').normalize('NFD').replace(/[̀-ͯ]/g, ''); }
     function tmAttr(v) { return sanitize(v).replace(/"/g, '&quot;'); }
 
     function buildTabs() {
         const c = document.getElementById('menuTabs'); c.innerHTML = '';
+        { const f = document.createElement('button'), fi = document.createElement('span');
+          f.type = 'button'; f.className = 'tm-tab' + (activeCategory === TM_FAV ? ' active' : ''); f.dataset.index = 'fav';
+          fi.setAttribute('aria-hidden', 'true'); fi.textContent = '❤️';
+          const fn = document.createElement('small'); fn.className = 'tm-n'; fn.textContent = tmFavCount(); fn.hidden = !tmFavCount();
+          f.append(fi, document.createTextNode('المفضلة'), fn); f.addEventListener('click', () => tmGoTo('fav')); c.appendChild(f); }
         categoriesList.forEach((cat, i) => {
             const btn = document.createElement('button');
             btn.type = 'button'; btn.className = 'tm-tab' + (cat === activeCategory ? ' active' : '');
             const first = menuData.find(m => m.category === cat), ico = document.createElement('span');
             ico.setAttribute('aria-hidden', 'true'); ico.textContent = (first && (first.catEmoji || first.emoji)) || '🍽️';
-            btn.append(ico, document.createTextNode(cat)); btn.dataset.index = i;
+            const n = document.createElement('small'); n.className = 'tm-n'; n.textContent = menuData.filter(m => m.category === cat).length;
+            btn.append(ico, document.createTextNode(cat), n); btn.dataset.index = i;
             btn.addEventListener('click', () => tmGoTo(i));
             c.appendChild(btn);
         });
     }
 
-    // خطأ حرف واحد (ناقص أو زائد أو مبدّل)
-    function tmNear(a, b) {
-        if (Math.abs(a.length - b.length) > 1) return false;
-        let i = 0; while (i < a.length && a[i] === b[i]) i++;
-        return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
-    }
-    // كل كلمة يجب أن توجد في الاسم أو القسم أو الوصف، والأقرب للاسم يظهر أولاً
-    function tmSearch(words) {
-        return menuData.map(m => {
-            const fields = [tmNorm(m.name), tmNorm(m.category), tmNorm(m.desc)];
-            let score = 0;
-            for (const w of words) {
-                const at = fields.findIndex(f => f.includes(w));
-                if (at > -1) score += [6, 4, 2][at];
-                else if (w.length > 3 && fields.join(' ').split(/\s+/).some(t => tmNear(w, t) || tmNear(w, t.slice(0, w.length)))) score += 1;
-                else return null;
-            }
-            return { m, score };
-        }).filter(Boolean).sort((a, b) => b.score - a.score).map(r => r.m);
-    }
-    // تظليل الجزء المطابق داخل النص الأصلي
-    function tmMark(text, words) {
-        const chars = Array.from(String(text || '')); let norm = ''; const map = [];
-        chars.forEach((ch, i) => { for (const n of tmNorm(ch)) { norm += n; map.push(i); } });
-        const hit = new Set();
-        words.forEach(w => { for (let at = norm.indexOf(w); at > -1; at = norm.indexOf(w, at + w.length)) for (let k = map[at]; k <= map[at + w.length - 1]; k++) hit.add(k); });
-        let out = '', run = '', on = false;
-        const flush = () => { if (run) out += on ? `<mark>${sanitize(run)}</mark>` : sanitize(run); run = ''; };
-        chars.forEach((ch, i) => { if (hit.has(i) !== on) { flush(); on = !on; } run += ch; });
-        flush(); return out;
-    }
-
     function renderMenu() {
         const box = document.getElementById('menuGrid');
-        const words = tmNorm(tmQuery).split(/\s+/).filter(Boolean);
-        const count = document.getElementById('tmCount');
-        let html = '';
-        if (words.length) {
-            const found = tmSearch(words);
-            count.innerHTML = found.length ? `<b>${found.length}</b> <span>نتيجة</span>` : '';
-            count.hidden = !found.length;
-            html = found.length ? `<section class="tm-group"><div class="tm-list">${found.map(m => tmItem(m, words)).join('')}</div></section>`
-                : '<div class="tm-empty"><p>لا توجد نتائج مطابقة</p><button type="button" class="tm-reset">عرض كل الأطباق</button></div>';
-        } else {
-            count.hidden = true;
-            html = categoriesList.map((cat, i) => {
-                const items = menuData.filter(m => m.category === cat || categoriesList.length === 1);
-                if (!items.length) return '';
-                return `<section class="tm-group" data-index="${i}"><h3 class="tm-title"><em data-no-i18n>${sanitize(cat)}</em><span>${items.length}</span><div class="tm-arrows" hidden><button type="button" data-dir="-1" aria-label="السابق">›</button><button type="button" data-dir="1" aria-label="التالي">‹</button></div></h3><div class="tm-list">${items.map(m => tmItem(m, words)).join('')}</div></section>`;
-            }).join('') || '<p class="tm-empty">لا توجد أطباق</p>';
-        }
-        document.getElementById('menuTabs').hidden = words.length > 0;
+        const html = tmView();
         const kept = {};
         box.querySelectorAll('.tm-group[data-index] .tm-list').forEach(l => { kept[l.parentElement.dataset.index] = l.scrollLeft; });
         box.innerHTML = html;
+        box.classList.toggle('tm-view-list', tmMode === 'list');
         box.querySelectorAll('.tm-group[data-index] .tm-list').forEach(l => { l.scrollLeft = kept[l.parentElement.dataset.index] || 0; });
         requestAnimationFrame(tmArrows);
         box.querySelectorAll('.tm-thumb img').forEach(img => img.addEventListener('error', () => img.remove(), { once: true }));
@@ -3175,13 +3198,13 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
         list.scrollBy({ left: Number(arrow.dataset.dir) * rtl * list.clientWidth * .85, behavior: 'smooth' });
     });
 
-    function tmItem(item, words) {
+    function tmItem(item) {
         const url = item.imageUrl || item.image;
-        return `<article class="tm-item" data-id="${tmAttr(item.id)}">
-            <div class="tm-thumb"><span>${sanitize(item.emoji || '🍽️')}</span>${url ? `<img src="${tmAttr(url)}" alt="" loading="lazy" decoding="async">` : ''}${item.badge ? `<em class="tm-badge">${sanitize(item.badge)}</em>` : ''}</div>
+        return `<article class="tm-item${tmFavs.has(String(item.id)) ? ' is-fav' : ''}${String(item.id) === tmSel ? ' is-selected' : ''}" data-id="${tmAttr(item.id)}">
+            <div class="tm-thumb">${tmHeart(item)}<span>${sanitize(item.emoji || '🍽️')}</span>${url ? `<img src="${tmAttr(url)}" alt="" loading="lazy" decoding="async">` : ''}${item.badge ? `<em class="tm-badge">${sanitize(item.badge)}</em>` : ''}</div>
             <div class="tm-info">
-                <h4 data-no-i18n>${tmMark(item.name, words)}</h4>
-                ${item.desc ? `<p data-no-i18n>${tmMark(item.desc, words)}</p>` : ''}
+                <h4 data-no-i18n>${sanitize(item.name)}</h4>
+                ${item.desc ? `<p data-no-i18n>${sanitize(item.desc)}</p>` : ''}
                 <span class="tm-price">${formatPrice(item.price)} دج</span>
             </div>
             <div class="tm-action">
@@ -3216,94 +3239,90 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
         }
     });
 
-    const tmInput = document.getElementById('tmSearch'), tmClear = document.getElementById('tmClear');
-    const tmSuggest = document.getElementById('tmSuggest');
-    function tmRecent() { try { const r = JSON.parse(localStorage.getItem('tmRecent') || '[]'); return Array.isArray(r) ? r.filter(x => typeof x === 'string') : []; } catch (e) { return []; } }
-    function tmStore(list) { try { localStorage.setItem('tmRecent', JSON.stringify(list)); } catch (e) {} }
-    function tmRemember() {
-        const q = tmQuery.trim();
-        if (q.length > 1 && document.querySelector('#menuGrid .tm-item')) tmStore([q, ...tmRecent().filter(x => x !== q)].slice(0, 5));
+    // قسم واحد فقط في كل مرة (قسم عادي أو المفضلة)، بترتيب عمودي
+    function tmSorted(list) { return tmSort === 'def' ? list : list.slice().sort((a, b) => (tmSort === 'asc' ? 1 : -1) * (Number(a.price) - Number(b.price))); }
+    function tmTools() {
+        const label = { def: 'الافتراضي', asc: 'الأرخص أولاً', desc: 'الأغلى أولاً' }[tmSort], list = tmMode === 'list';
+        return `<div class="tm-tools"><button type="button" class="tm-sort" aria-label="ترتيب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg><span>${label}</span></button>`
+            + `<button type="button" class="tm-mode" aria-label="${list ? 'عرض شبكة' : 'عرض قائمة'}"><svg viewBox="0 0 24 24" aria-hidden="true">${list ? '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>' : '<path d="M4 6h16M4 12h16M4 18h16"/>'}</svg></button></div>`;
     }
-    // عند فتح الحقل وهو فارغ: آخر عمليات البحث + اقتراحات بأسماء الأقسام
-    function tmShowSuggest() {
-        const recent = tmRecent(), cats = categoriesList.slice(0, 6);
-        const chip = (t, icon) => `<button type="button" class="tm-chip" data-q="${tmAttr(t)}">${icon}<span data-no-i18n>${sanitize(t)}</span></button>`;
-        const clock = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>';
-        tmSuggest.innerHTML = (recent.length ? `<div class="tm-sg-head"><span>آخر ما بحثت عنه</span><button type="button" class="tm-forget">مسح</button></div><div class="tm-chips">${recent.map(r => chip(r, clock)).join('')}</div>` : '')
-            + (cats.length ? `<div class="tm-sg-head"><span>جرّب البحث عن</span></div><div class="tm-chips">${cats.map(c => chip(c, '')).join('')}</div>` : '');
-        tmSuggest.hidden = !!tmInput.value || !(recent.length || cats.length);
-        document.getElementById('menuTabs').hidden = !tmSuggest.hidden || !!tmQuery.trim();
+    function tmView() {
+        const wrap = (name, empty, items) => `<section class="tm-group"><h3 class="tm-title">${name}<span>${items.length}</span>${items.length ? tmTools() : ''}</h3>`
+            + (items.length ? `<div class="tm-list">${tmSorted(items).map(m => tmItem(m)).join('')}</div>` : empty) + '</section>';
+        if (activeCategory === TM_FAV)
+            return wrap('<em>المفضلة</em>', '<div class="tm-empty"><p>لم تضف أي طبق للمفضلة بعد</p><p class="tm-hint">اضغط على الطبق ثم على القلب</p></div>', menuData.filter(m => tmFavs.has(String(m.id))));
+        const cat = categoriesList.includes(activeCategory) ? activeCategory : categoriesList[0];
+        const items = menuData.filter(m => m.category === cat || categoriesList.length === 1);
+        return items.length ? wrap(`<em data-no-i18n>${sanitize(cat)}</em>`, '', items) : '<p class="tm-empty">لا توجد أطباق</p>';
     }
-    function tmHideSuggest() { tmSuggest.hidden = true; document.getElementById('menuTabs').hidden = !!tmQuery.trim(); }
-    // عند البحث من أسفل الصفحة نعود إلى أول النتائج
+    function tmHeart(item) {
+        const on = tmFavs.has(String(item.id));
+        return `<button type="button" class="tm-fav" aria-pressed="${on}" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>`;
+    }
+    // الضغط على الطبق يحدده فيظهر القلب، والضغط على القلب يضيفه إلى المفضلة أو يزيله
+    function tmSelect(id) {
+        tmSel = id;
+        document.querySelectorAll('#menuGrid .tm-item').forEach(el => el.classList.toggle('is-selected', el.dataset.id === id));
+    }
+    document.getElementById('menuGrid').addEventListener('click', e => {
+        const el = e.target.closest('.tm-item'); if (!el) return;
+        const heart = e.target.closest('.tm-fav');
+        if (heart) {
+            const id = el.dataset.id, on = !tmFavs.has(id);
+            if (on) tmFavs.add(id); else tmFavs.delete(id); tmFavBadge();
+            tmSaveFavs();
+            if (!on && activeCategory === TM_FAV) { tmSel = null; renderMenu(); return; }
+            el.classList.toggle('is-fav', on); heart.setAttribute('aria-pressed', String(on));
+            return;
+        }
+        if (e.target.closest('.tm-action')) return;
+        tmSelect(tmSel === el.dataset.id ? null : el.dataset.id);
+    });
+    document.addEventListener('click', e => { if (tmSel && !e.target.closest('#menuGrid .tm-item')) tmSelect(null); });
+
+    document.getElementById('menuGrid').addEventListener('click', e => {
+        if (e.target.closest('.tm-sort')) { tmSort = { def: 'asc', asc: 'desc', desc: 'def' }[tmSort]; tmPrefs(); renderMenu(); }
+        else if (e.target.closest('.tm-mode')) { tmMode = tmMode === 'list' ? 'grid' : 'list'; tmPrefs(); renderMenu(); }
+    });
+    // السحب يمينًا أو يسارًا للانتقال بين الأقسام
+    (() => {
+        const box = document.getElementById('menuGrid'); let x0 = null, y0 = 0, t0 = 0;
+        box.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); }, { passive: true });
+        box.addEventListener('touchend', e => {
+            if (x0 === null) return;
+            const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+            if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.8 || Date.now() - t0 > 600) return;
+            const tabs = [...document.querySelectorAll('#menuTabs .tm-tab')], cur = tabs.findIndex(b => b.classList.contains('active'));
+            const rtl = getComputedStyle(document.getElementById('menuTabs')).direction === 'rtl';
+            const next = tabs[cur + ((dx > 0) === rtl ? 1 : -1)];
+            if (next) tmGoTo(next.dataset.index);
+        }, { passive: true });
+    })();
+
+    // عند تبديل القسم من أسفل الصفحة نعود إلى أول القسم
     function tmToTop() {
         const sc = tmScroller(), base = sc === window ? 0 : sc.getBoundingClientRect().top;
         const delta = document.getElementById('menuGrid').getBoundingClientRect().top - base - tmOffset();
         if (delta < 0) sc.scrollBy({ top: delta, behavior: 'instant' });
     }
-    function tmSearchChanged() {
-        tmQuery = tmInput.value; tmClear.hidden = !tmQuery;
-        if (tmQuery) tmSuggest.hidden = true;
-        renderMenu();
-        if (!tmQuery && document.activeElement === tmInput) tmShowSuggest();
-        tmToTop();
-    }
-    tmInput.addEventListener('input', tmSearchChanged);
-    tmInput.addEventListener('focus', tmShowSuggest);
-    tmInput.addEventListener('blur', () => { tmRemember(); tmHideSuggest(); });
-    tmInput.addEventListener('keydown', e => {
-        if (e.key === 'Enter') tmInput.blur();
-        if (e.key === 'Escape') { tmInput.value = ''; tmSearchChanged(); tmInput.blur(); }
-    });
-    // منع فقدان التركيز قبل وصول الضغطة إلى الاقتراح
-    [tmSuggest, tmClear].forEach(el => el.addEventListener('mousedown', e => e.preventDefault()));
-    tmClear.addEventListener('click', () => { tmInput.value = ''; tmSearchChanged(); tmInput.focus(); });
-    tmSuggest.addEventListener('click', e => {
-        if (e.target.closest('.tm-forget')) { tmStore([]); tmShowSuggest(); return; }
-        const chip = e.target.closest('.tm-chip'); if (!chip) return;
-        tmInput.value = chip.dataset.q; tmSearchChanged(); tmInput.blur();
-    });
-    document.getElementById('menuGrid').addEventListener('click', e => {
-        if (e.target.closest('.tm-reset')) { tmInput.value = ''; tmSearchChanged(); }
-        else if (e.target.closest('.tm-add')) tmRemember();
-    });
 
     // موضع بداية القسم تحت الشريط الثابت
-    function tmOffset() { const bar = document.querySelector('.tm-bar'); const sc = tmScroller(), pad = sc === window ? 0 : parseFloat(getComputedStyle(sc).paddingTop) || 0; return pad + (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight + 8; }
+    function tmOffset() { const bar = document.querySelector('.tm-bar-tabs'); const sc = tmScroller(), pad = sc === window ? 0 : parseFloat(getComputedStyle(sc).paddingTop) || 0; const cs = getComputedStyle(bar), stuck = cs.position === 'sticky'; return pad + (stuck ? (parseFloat(cs.top) || 0) + bar.offsetHeight : 0) + 8; }
     function tmScroller() { const p = tmPage(); return window.matchMedia('(max-width: 768px)').matches ? p : window; }
 
     function tmSetActive(i) {
         const tabs = document.getElementById('menuTabs'), tab = tabs.querySelector(`.tm-tab[data-index="${i}"]`);
-        if (!tab || tab.classList.contains('active')) return;
+        if (!tab) return;
         tabs.querySelectorAll('.tm-tab').forEach(t => t.classList.toggle('active', t === tab));
-        activeCategory = categoriesList[i];
+        activeCategory = i === 'fav' ? TM_FAV : categoriesList[i];
         const a = tab.getBoundingClientRect(), b = tabs.getBoundingClientRect();
         tabs.scrollBy({ left: (a.left + a.width / 2) - (b.left + b.width / 2), behavior: 'smooth' });
     }
 
     function tmGoTo(i) {
-        if (tmQuery) { tmQuery = ''; document.getElementById('tmSearch').value = ''; document.getElementById('tmClear').hidden = true; renderMenu(); }
-        tmSuggest.hidden = true; document.getElementById('menuTabs').hidden = false;
-        const group = document.querySelector(`.tm-group[data-index="${i}"]`); if (!group) return;
-        tmLockUntil = Date.now() + 900; tmSetActive(i);
-        const sc = tmScroller(), base = sc === window ? 0 : sc.getBoundingClientRect().top;
-        sc.scrollBy({ top: group.getBoundingClientRect().top - base - tmOffset(), behavior: 'smooth' });
+        document.getElementById('menuTabs').hidden = false;
+        tmSetActive(i); tmSel = null; renderMenu(); tmToTop(); tmEnter();
     }
-
-    let tmTick = false;
-    document.addEventListener('scroll', () => {
-        if (tmTick) return; tmTick = true;
-        requestAnimationFrame(() => {
-            tmTick = false;
-            if (Date.now() < tmLockUntil) return;
-            const groups = document.querySelectorAll('#menuGrid .tm-group'), bar = document.querySelector('.tm-bar');
-            if (!groups.length) return;
-            const line = bar.getBoundingClientRect().bottom + 40;
-            let current = groups[0];
-            groups.forEach(g => { if (g.getBoundingClientRect().top <= line) current = g; });
-            tmSetActive(Number(current.dataset.index));
-        });
-    }, { capture: true, passive: true });
 
     function openCart(){ document.getElementById('cartSidebar').classList.add('active'); document.getElementById('cartOverlay').classList.add('active'); document.body.classList.add('no-scroll'); }
     function closeCart(){ document.getElementById('cartSidebar').classList.remove('active'); document.getElementById('cartOverlay').classList.remove('active'); document.body.classList.remove('no-scroll'); if (typeof setActiveMobileNav === 'function') setActiveMobileNav(currentBookSection || 'hero'); }
@@ -3908,8 +3927,8 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
     if (deskNavLinks) deskNavLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeDeskNav));
 
     // ===== BOOK PAGE NAVIGATION =====
-    const bookPageIds = ['hero', 'features', 'menu', 'delivery'];
-    const bookPageTitles = { hero: 'الرئيسية', features: 'الجودة', menu: 'المنيو', delivery: 'التوصيل', cart: 'السلة' };
+    const bookPageIds = ['hero', 'menu', 'delivery', 'settings'];
+    const bookPageTitles = { hero: 'الرئيسية', menu: 'المنيو', delivery: 'التوصيل', settings: 'الإعدادات', cart: 'السلة' };
     const mobileBookQuery = window.matchMedia('(max-width: 768px)');
     const mobileNavControls = document.querySelectorAll('#mobileBottomNav .mobile-nav-item');
     const mobileLogo = document.querySelector('#mobileBottomNav .mobile-home-item');
@@ -4473,20 +4492,26 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
   var D = {
     'السابق': ['Previous', 'Précédent'],
     'التالي': ['Next', 'Suivant'],
-    'نتيجة': ['results', 'résultats'],
-    'آخر ما بحثت عنه': ['Recent searches', 'Recherches récentes'],
-    'جرّب البحث عن': ['Try searching for', 'Essayez de chercher'],
-    'مسح': ['Clear', 'Effacer'],
-    'عرض كل الأطباق': ['Show all dishes', 'Voir tous les plats'],
-    'مسح البحث': ['Clear search', 'Effacer la recherche'],
-    'ابحث عن طبق': ['Search a dish', 'Rechercher un plat'],
-    'لا توجد نتائج مطابقة': ['No matching results', 'Aucun résultat'],
+    'الافتراضي': ['Default', 'Par défaut'],
+    'الأرخص أولاً': ['Lowest price', 'Prix croissant'],
+    'الأغلى أولاً': ['Highest price', 'Prix décroissant'],
+    'ترتيب': ['Sort', 'Trier'],
+    'عرض شبكة': ['Grid view', 'Vue grille'],
+    'عرض قائمة': ['List view', 'Vue liste'],
+    'المفضلة': ['Favorites', 'Favoris'],
+    'لم تضف أي طبق للمفضلة بعد': ['No favorites yet', 'Aucun favori pour le moment'],
+    'اضغط على الطبق ثم على القلب': ['Tap a dish, then the heart', 'Touchez un plat, puis le cœur'],
     'إنقاص': ['Decrease', 'Diminuer'],
     'الإعدادات': ['Settings', 'Paramètres'],
+    'خصّص تجربتك': ['Personalize your experience', 'Personnalisez votre expérience'],
+    'إنستغرام': ['Instagram', 'Instagram'],
+    'تيك توك': ['TikTok', 'TikTok'],
     'إغلاق': ['Close', 'Fermer'],
     'تطبيق': ['Apply', 'Appliquer'],
     'المظهر': ['Appearance', 'Apparence'],
     'فاتح': ['Light', 'Clair'],
+    'غيّر إلى الوضع الفاتح': ['Switch to light mode', 'Passer en mode clair'],
+    'غيّر إلى الوضع الداكن': ['Switch to dark mode', 'Passer en mode sombre'],
     'داكن': ['Dark', 'Sombre'],
     'اللغة': ['Language', 'Langue'],
     'تم تغيير اللغة': ['Language changed', 'Langue modifiée'],
@@ -4514,7 +4539,7 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
     'مكونات طازجة': ['Fresh ingredients', 'Ingrédients frais'],
     'من خيرة المنتجين في سطيف': ['From the best producers in Sétif', 'Des meilleurs producteurs de Sétif'],
     'توصيل سريع': ['Fast delivery', 'Livraison rapide'],
-    'في حدود 20-30 دقيقة': ['Within 20-30 minutes', 'En 20 à 30 minutes'],
+    'إلى باب بيتك في سطيف': ['Right to your door in Sétif', 'Jusqu’à votre porte à Sétif'],
     'طهاة محترفون': ['Professional chefs', 'Chefs professionnels'],
     'فريق ذو خبرة': ['An experienced team', 'Une équipe expérimentée'],
     'تغليف ممتاز': ['Excellent packaging', 'Emballage de qualité'],
@@ -4535,7 +4560,6 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
     'هذا الموقع خارج نطاق التوصيل (سطيف فقط)': ['This location is outside the delivery area (Sétif only)', 'Cette position est hors de la zone de livraison (Sétif uniquement)'],
     'سطيف': ['Sétif', 'Sétif'],
     'ولاية سطيف، الجزائر': ['Sétif Province, Algeria', 'Wilaya de Sétif, Algérie'],
-    'سطيف | هاتف: 0555 55 55 55': ['Sétif | Phone: 0555 55 55 55', 'Sétif | Tél : 0555 55 55 55'],
     'دخول المشرف': ['Admin login', 'Connexion administrateur'],
     'لا توجد أطباق بعد': ['No dishes yet', 'Aucun plat pour le moment'],
     'الاسم': ['Name', 'Nom'],
@@ -4544,6 +4568,7 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
     'الطلبيات': ['Order', 'Commande'],
     'خطأ: لم يتم العثور على الطبق': ['Error: dish not found', 'Erreur : plat introuvable'],
     'اطلب الآن': ['Order now', 'Commander'],
+    'نفتح بعد': ['Opens in', 'Ouverture dans'],
     'عرض السلة': ['View cart', 'Voir le panier'],
     'تم': ['Added', 'Ajouté'],
     'أضف': ['Add', 'Ajouter'],
@@ -4683,11 +4708,19 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
   /* ===== Theme + language state ===== */
   function currentTheme() { return document.body.classList.contains('dark-mode') ? 'dark' : 'light'; }
 
-  var pTheme = null, pLang = null;   /* pending choices, applied only by the Apply button */
+  /* التغيير فوري: لا حاجة لزر «تطبيق» */
   function syncUI() {
-    var th = pTheme || currentTheme(), lg = pLang || lang;
-    document.querySelectorAll('#tsmOverlay [data-theme]').forEach(function (b) { b.classList.toggle('active', b.dataset.theme === th); });
-    document.querySelectorAll('#tsmOverlay [data-lang]').forEach(function (b) { b.classList.toggle('active', b.dataset.lang === lg); });
+    var th = currentTheme(), lg = lang;
+    document.querySelectorAll('#tsmOverlay [data-theme-toggle], #settingsPage [data-theme-toggle]').forEach(function (b) {
+      var next = th === 'dark' ? 'light' : 'dark';
+      if (b.dataset.next !== next) {
+        b.dataset.next = next;
+        var ic = b.querySelector('i'), lab = b.querySelector('.tsm-toggle-lab');
+        if (ic) ic.className = 'fas ' + (next === 'light' ? 'fa-sun' : 'fa-moon');
+        if (lab) lab.textContent = next === 'light' ? 'غيّر إلى الوضع الفاتح' : 'غيّر إلى الوضع الداكن';
+      }
+    });
+    document.querySelectorAll('#tsmOverlay [data-lang], #settingsPage [data-lang]').forEach(function (b) { var on = b.dataset.lang === lg; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   }
 
   function setTheme(mode) {
@@ -4715,32 +4748,49 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
 
   /* ===== Modal ===== */
   var overlay = document.getElementById('tsmOverlay');
-  var trigger = document.getElementById('topbarSettingsBtn');
+  var triggers = [document.getElementById('topbarSettingsBtn')].filter(Boolean);
+  var lastTrigger = null;
 
   function syncSize() { var cart = document.getElementById('cartSidebar'), card = overlay.querySelector('.tsm-card'); if (!cart || !card) return; var w = cart.offsetWidth, h = cart.offsetHeight; if (w && h) { card.style.setProperty('--tsm-w', w + 'px'); card.style.setProperty('--tsm-h', h + 'px'); } }
   window.addEventListener('resize', function () { if (overlay.classList.contains('open')) syncSize(); });
   (function () { var sb = overlay.querySelector('.tsm-body'), st; if (!sb) return; sb.addEventListener('scroll', function () { sb.classList.add('is-scrolling'); clearTimeout(st); st = setTimeout(function () { sb.classList.remove('is-scrolling'); }, 700); }, { passive: true }); })();
   window.addEventListener('orientationchange', function () { if (overlay.classList.contains('open')) setTimeout(syncSize, 150); });
-  function openModal() { syncSize(); pTheme = currentTheme(); pLang = lang; syncUI(); overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false'); var c = document.getElementById('tsmClose'); if (c) setTimeout(function () { c.focus(); }, 60); }
-  function closeModal() { pTheme = null; pLang = null; overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true'); if (trigger) trigger.focus(); }
+  function openModal() { syncSize(); syncUI(); overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false'); var c = document.getElementById('tsmClose'); if (c) setTimeout(function () { c.focus(); }, 60); }
+  function closeModal() { overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true'); if (lastTrigger) lastTrigger.focus(); }
 
-  if (trigger) trigger.addEventListener('click', function (e) {
-    e.stopPropagation();
-    var icon = trigger.querySelector('.theme-icon');
-    if (icon) { icon.style.transition = 'transform .5s ease'; icon.style.transform = 'rotate(180deg)'; setTimeout(function () { icon.style.transform = ''; }, 500); }
-    openModal();
+  triggers.forEach(function (trigger) {
+    trigger.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      lastTrigger = trigger;
+      var icon = trigger.querySelector('i');
+      if (icon) { icon.style.transition = 'transform .5s ease'; icon.style.transform = 'rotate(180deg)'; setTimeout(function () { icon.style.transform = ''; icon.style.transition = ''; }, 500); }
+      openModal();
+    });
   });
   document.getElementById('tsmClose').addEventListener('click', closeModal);
   overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
-  overlay.querySelectorAll('[data-theme]').forEach(function (b) { b.addEventListener('click', function () { pTheme = b.dataset.theme; syncUI(); }); });
-  overlay.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { pLang = b.dataset.lang; syncUI(); }); });
-  document.getElementById('tsmApply').addEventListener('click', function () {
-    var th = pTheme, lg = pLang, langChanged = lg && lg !== lang;
-    if (th && th !== currentTheme()) setTheme(th);
-    if (langChanged) setLang(lg);
-    closeModal();
+  /* ===== التحكم الفوري: زر واحد للمظهر + اختصارات اللغات (في النافذة وفي صفحة الإعدادات) ===== */
+  [overlay, document.getElementById('settingsPage')].forEach(function (box) {
+    if (!box) return;
+    box.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+      b.addEventListener('click', function () { setTheme(currentTheme() === 'dark' ? 'light' : 'dark'); });
+    });
+    box.querySelectorAll('[data-lang]').forEach(function (b) {
+      b.addEventListener('click', function () { if (b.dataset.lang !== lang) setLang(b.dataset.lang); });
+    });
   });
+  (function () {
+    var page = document.getElementById('settings');
+    if (!page) return;
+    var wasActive = page.classList.contains('book-page-active');
+    new MutationObserver(function () {
+      var isActive = page.classList.contains('book-page-active');
+      if (isActive && !wasActive) syncUI();
+      wasActive = isActive;
+    }).observe(page, { attributes: true, attributeFilter: ['class'] });
+  })();
 
   /* ===== Init ===== */
   var saved = 'ar';
@@ -4982,7 +5032,7 @@ html body .menu-item-badge {
     #hero .hero-content > .hero-stars    { order: 4; }
     #hero .hero-content > .tp-hero-chips { order: 5; }
     html body .book-page.hero { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
-    /* الشارات تتكرر في صفحة "الجودة"، فنخفيها هنا كي لا تظهر مقطوعة تحت الشريط */
+    /* الشارات تتكرر في قسم "جودة وثقة" أسفل الرئيسية، فنخفيها هنا كي لا تظهر مقطوعة تحت الشريط */
     .tp-hero-chips { display: none; }
     /* ترويسة القائمة أصغر ليظهر أول طبق أبكر */
     #menu .section-header { margin-bottom: 12px; }
@@ -5037,24 +5087,24 @@ html body .menu-item-badge {
 }
 
 /* ---------- 7) زر الهيرو: إحساس ضغط حقيقي ---------- */
-#hero .hero-content > .btn {
+#hero .hero-content > .btn, #hero .tv-cta-row > .btn {
     position: relative; overflow: hidden; isolation: isolate;
     transition: transform .28s var(--tp-spring), box-shadow .2s ease, filter .2s ease;
 }
-#hero .hero-content > .btn.tp-pressed {
+#hero .hero-content > .btn.tp-pressed, #hero .tv-cta-row > .btn.tp-pressed {
     transform: scale(.93) translateY(1px) !important;
     filter: brightness(.93);
     box-shadow: 0 2px 8px rgba(0, 91, 86, .35), inset 0 3px 10px rgba(0, 0, 0, .28) !important;
     transition-duration: .09s;
 }
-#hero .hero-content > .btn .tp-ripple {
+#hero .hero-content > .btn .tp-ripple, #hero .tv-cta-row > .btn .tp-ripple {
     position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
     background: rgba(255, 255, 255, .55); transform: scale(0); opacity: 1;
     animation: tp-ripple .6s var(--tp-ease) forwards;
 }
 @keyframes tp-ripple { to { transform: scale(1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-    #hero .hero-content > .btn .tp-ripple { display: none; }
+    #hero .hero-content > .btn .tp-ripple, #hero .tv-cta-row > .btn .tp-ripple { display: none; }
 }
 
 </style>
@@ -5446,7 +5496,7 @@ html body #orderConfirmationCard.active > * { opacity: 1; transition: opacity .3
 
     /* ---------- G) زر الهيرو: ضغطة محسوسة ثم الانتقال إلى القائمة ---------- */
     (function () {
-        var cta = document.querySelector('#hero .hero-content > .btn');
+        var cta = document.querySelector('#hero .hero-content > .btn, #hero .tv-cta-row > .btn');
         if (!cta) return;
         function release() { cta.classList.remove('tp-pressed'); }
         cta.addEventListener('pointerdown', function (e) {
@@ -5550,15 +5600,6 @@ html body #orderConfirmationCard.active > * { opacity: 1; transition: opacity .3
 #menu .section-inner { max-width: 1100px; width: 100%; }
 #menu svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 html body .tm-bar { position: sticky; top: calc(var(--header-height, 70px) + 6px); z-index: 20; display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; padding: 10px; margin-bottom: 20px; width: 100%; background: var(--bg-card-solid); border: 1px solid var(--border-subtle); border-radius: 24px; box-shadow: 0 14px 30px -22px rgba(0,0,0,.45); }
-.tm-search { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 16px; border-radius: 999px; background: var(--bg-secondary); border: 2px solid transparent; transition: border-color .2s, box-shadow .2s, background .2s; }
-.tm-search:focus-within { background: var(--bg-card-solid); border-color: #005B56; box-shadow: 0 0 0 4px rgba(0,91,86,.14); }
-.tm-search > svg { flex: 0 0 20px; width: 20px; height: 20px; color: var(--accent); }
-.tm-search input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: 0; box-shadow: none; -webkit-appearance: none; appearance: none; font: 700 16px var(--font-body); color: var(--text-primary); user-select: text; -webkit-user-select: text; }
-html body .tm-bar .tm-search input, html body .tm-bar .tm-search input:focus, html body .tm-bar .tm-search input:focus-visible { outline: 0 !important; border: 0 !important; box-shadow: none !important; background: transparent !important; transform: none !important; }
-.tm-search input::-webkit-search-cancel-button { display: none; }
-html body #tmClear { flex: 0 0 30px; width: 30px; height: 30px; margin-inline-end: -8px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--border-subtle); color: var(--text-primary); cursor: pointer; }
-html body #tmClear[hidden] { display: none; }
-#tmClear svg { width: 14px; height: 14px; }
 .tm-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
 .tm-tabs::-webkit-scrollbar { display: none; }
 html body .tm-tab { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 6px 16px; border: 1px solid var(--border-subtle); border-radius: 999px; background: transparent; color: var(--text-secondary); font: 800 14px var(--font-body); white-space: nowrap; cursor: pointer; transition: background .2s, color .2s; }
@@ -5591,36 +5632,20 @@ html body .tm-step button { width: 36px; height: 36px; border: 0; border-radius:
 html body .tm-step .tm-plus { background: #F39A1D; color: #1d1405; }
 .tm-step b { font-size: 1.1rem; font-weight: 900; }
 .tm-empty { text-align: center; padding: 40px; font-weight: 700; color: var(--text-muted); }
-body.dark-mode .tm-price, body.dark-mode .tm-search > svg, html[data-theme="dark"] .tm-price, html[data-theme="dark"] .tm-search > svg { color: var(--accent-light); }
+body.dark-mode .tm-price, html[data-theme="dark"] .tm-price { color: var(--accent-light); }
 
 html body .tp-fly { position: fixed; left: 0; top: 0; z-index: 3000; pointer-events: none; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%; border: 3px solid #fff; display: grid; place-items: center; overflow: visible; font-size: 2rem; background: #FFF3DF center / cover no-repeat; box-shadow: 0 14px 28px -8px rgba(0,0,0,.45); will-change: transform, opacity; }
 .tp-fly i { position: absolute; top: -6px; right: -8px; min-width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; background: #005B56; color: #fff; border: 2px solid #fff; font: 900 .75rem var(--font-body); font-style: normal; direction: ltr; }
 .tp-ring { position: fixed; z-index: 2999; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 3px solid #F39A1D; pointer-events: none; animation: tp-ring .55s ease-out forwards; }
 @keyframes tp-ring { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
 
-.tm-tabs[hidden], .tm-suggest[hidden], .tm-count[hidden] { display: none; }
-.tm-suggest { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; padding: 2px 4px 4px; }
-.tm-sg-head { display: flex; justify-content: space-between; align-items: center; font-size: .78rem; font-weight: 800; color: var(--text-muted); }
-html body .tm-forget { border: 0; background: none; color: var(--accent); font: 800 .78rem var(--font-body); cursor: pointer; padding: 6px; }
-.tm-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-html body .tm-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 14px; border: 0; border-radius: 999px; background: var(--bg-secondary); color: var(--text-primary); font: 700 .85rem var(--font-body); cursor: pointer; }
-.tm-chip svg { width: 15px; height: 15px; color: var(--text-muted); }
+.tm-tabs[hidden] { display: none; }
 /* Glass look for the floating search/category bar: dishes stay faintly visible behind it */
 html body .tm-bar { background: rgba(255, 252, 246, .64); -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%); border-color: rgba(231, 220, 203, .7); }
-html body .tm-bar .tm-search { background: rgba(243, 235, 221, .66); }
-html body .tm-bar .tm-search:focus-within { background: rgba(255, 252, 246, .92); }
 html body .tm-bar .tm-tab:not(.active) { background: rgba(255, 252, 246, .38); }
-html body .tm-bar .tm-chip { background: rgba(243, 235, 221, .7); }
 body.dark-mode .tm-bar, html[data-theme="dark"] .tm-bar { background: rgba(18, 25, 24, .62); border-color: rgba(170, 205, 194, .2); }
-body.dark-mode .tm-bar .tm-search, html[data-theme="dark"] .tm-bar .tm-search { background: rgba(32, 48, 45, .68); }
-body.dark-mode .tm-bar .tm-search:focus-within, html[data-theme="dark"] .tm-bar .tm-search:focus-within { background: rgba(26, 43, 41, .92); }
 body.dark-mode .tm-bar .tm-tab:not(.active), html[data-theme="dark"] .tm-bar .tm-tab:not(.active) { background: rgba(26, 43, 41, .4); }
-body.dark-mode .tm-bar .tm-chip, html[data-theme="dark"] .tm-bar .tm-chip { background: rgba(32, 48, 45, .7); }
-.tm-count { padding: 0 6px 2px; font-size: .82rem; font-weight: 700; color: var(--text-muted); text-align: start; }
-.tm-count b { color: var(--accent); }
-.tm-item mark { background: rgba(243,154,29,.35); color: inherit; border-radius: 4px; }
 .tm-empty p { margin-bottom: 14px; }
-html body .tm-reset { min-height: 42px; padding: 6px 20px; border: 0; border-radius: 999px; background: #005B56; color: #fff; font: 800 .9rem var(--font-body); cursor: pointer; }
 .cart-qty { min-width: 34px; padding: 2px 8px; border-radius: 999px; background: var(--bg-secondary); color: var(--text-primary); text-align: center; font-weight: 900; }
 .tm-title em { font-style: normal; }
 .tm-group { min-width: 0; }
@@ -5738,17 +5763,63 @@ html body #hero .hero-stars { display: none !important; }
     html body #hero .hero-content > .btn { min-height: 46px; padding: 10px 20px !important; }
 }
 
-/* شريط الحالة: مفتوح/مغلق + وقت التوصيل */
-.tv-status { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 0; }
-.tv-status .tp-chip, .tv-eta {
-    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
-    font-size: .78rem; font-weight: 800; background: var(--tv-card); border: 1px solid var(--tv-line); color: var(--tv-ink);
+/* شريط الحالة: بطاقة فاخرة (زجاج داكن + إطار ذهبي) */
+.tv-status { display: flex; justify-content: center; align-items: center; margin: 6px 0 0; }
+.tv-status .tp-chip#openStatusChip {
+    --os: #2fd37c; --os-glow: rgba(47,211,124,.55);
+    position: relative; display: inline-flex; align-items: center; gap: 12px;
+    padding: 10px 22px 10px 18px; border-radius: 16px; overflow: hidden;
+    background: linear-gradient(135deg, #0b3f3b 0%, #005B56 55%, #0a4a46 100%);
+    border: 1px solid rgba(246,179,75,.55); color: #fff7e6;
+    box-shadow: 0 10px 26px -10px rgba(0,50,46,.6), inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(246,179,75,.12);
+    font-size: .8rem; font-weight: 700; text-align: start; line-height: 1.25;
 }
-.tv-eta i { color: var(--tv-orange); }
-.tv-status .tp-chip i { display: none; }
-.tv-status .tp-chip.is-open::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #1a9a5a; box-shadow: 0 0 0 0 rgba(26,154,90,.5); animation: tv-pulse 2s infinite; }
-.tv-status .tp-chip.is-closed::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #d4452f; }
-@keyframes tv-pulse { 70% { box-shadow: 0 0 0 7px rgba(26,154,90,0); } 100% { box-shadow: 0 0 0 0 rgba(26,154,90,0); } }
+.tv-status .tp-chip#openStatusChip::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.16) 50%, transparent 65%);
+    transform: translateX(-120%); animation: os-shine 5.5s ease-in-out infinite;
+}
+.tv-status .tp-chip#openStatusChip.is-closed { --os: #ff6b57; --os-glow: rgba(255,107,87,.5); background: linear-gradient(135deg, #3a1f1c 0%, #4a2a25 55%, #321b18 100%); border-color: rgba(255,150,130,.45); }
+.tv-status .tp-chip#openStatusChip.is-paused { --os: #F6B34B; --os-glow: rgba(246,179,75,.5); }
+.tv-status .tp-chip#openStatusChip.is-closed::after { animation: none; }
+.os-dot { position: relative; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--os); box-shadow: 0 0 10px 1px var(--os-glow); }
+.is-open .os-dot::before, .is-paused .os-dot::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--os); opacity: 0; animation: os-ring 2s ease-out infinite; }
+.os-txt { display: flex; flex-direction: column; gap: 2px; }
+.os-txt b { font-size: .95rem; font-weight: 900; letter-spacing: .2px; color: #fff; }
+.os-txt small { font-size: .72rem; font-weight: 600; color: #f6d9a0; opacity: .92; }
+/* عنوان «تجربة مش نورمال» فوق كاروسل الصور وبحجم أكبر */
+@media (max-width: 768px) {
+    html body #hero .hero-content > .hero-title { order: -1 !important; font-size: clamp(2.1rem, 10.5vw, 2.9rem) !important; line-height: 1.15 !important; margin: 0 0 14px !important; }
+}
+/* زر «اطلب الآن» وحالة المحل في سطر واحد */
+html body #hero .hero-content > .tv-cta-row { order: 2; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; width: min(100%, 420px); margin: 0 auto 10px; }
+html body #hero .hero-content > .tv-cta-row > .btn { order: 0; flex: 1 1 150px; width: auto; min-width: 0; margin: 0 !important; padding-inline: 14px !important; }
+html body #hero .hero-content > .tv-cta-row > .tv-status { order: 0; flex: 0 1 auto; margin: 0; }
+.tv-cta-row .tv-status .tp-chip#openStatusChip { padding: 8px 14px 8px 12px; gap: 9px; border-radius: 14px; }
+.tv-cta-row .os-txt b { font-size: .84rem; }
+.tv-cta-row .os-txt small { font-size: .68rem; }
+/* نفس الحجم والشكل للعنصرين */
+html body #hero .hero-content > .tv-cta-row { flex-wrap: nowrap; width: min(100%, 440px); gap: 10px; }
+html body #hero .hero-content > .tv-cta-row > .btn,
+html body #hero .hero-content > .tv-cta-row > .tv-status { flex: 0 0 calc(50% - 5px); width: calc(50% - 5px); max-width: calc(50% - 5px); min-width: 0; height: 58px; min-height: 58px; box-sizing: border-box; border-radius: 18px; margin: 0 !important; }
+html body #hero .hero-content > .tv-cta-row > .btn { padding: 0 10px !important; display: flex; align-items: center; justify-content: center; font-size: 1.02rem !important; }
+html body #hero .hero-content > .tv-cta-row > .tv-status { display: flex; }
+.tv-cta-row .tv-status .tp-chip#openStatusChip { width: 100%; height: 100%; box-sizing: border-box; justify-content: center; border-radius: 18px; padding: 0 10px; }
+.os-count { font-weight: 900; color: #fff; letter-spacing: .8px; font-variant-numeric: tabular-nums; }
+/* الإعدادات: زر مظهر واحد + اختصارات اللغات */
+.tsm-toggle { width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 16px; border-radius: 16px; font-family: inherit; font-size: 1.02rem; font-weight: 800; cursor: pointer;
+    color: var(--text-primary); background: rgba(0,91,86,.08); border: 1.5px solid rgba(0,91,86,.28); transition: transform .15s ease, background .2s ease; }
+.tsm-toggle i { font-size: 1.25rem; color: #F39A1D; }
+.tsm-toggle:active { transform: scale(.97); }
+.tsm-toggle:focus-visible, .tsm-chip:focus-visible { outline: 2px solid var(--accent-light, #F39A1D); outline-offset: 2px; }
+.tsm-chips { display: flex; gap: 10px; }
+.tsm-chip { flex: 1; font-family: inherit; font-size: 1rem; font-weight: 900; letter-spacing: 1px; padding: 12px 0; border-radius: 14px; cursor: pointer; color: var(--text-primary);
+    background: transparent; border: 1.5px solid rgba(0,91,86,.28); transition: transform .15s ease, background .2s ease, color .2s ease; }
+.tsm-chip:active { transform: scale(.95); }
+.tsm-chip.active { background: linear-gradient(135deg, #005B56, #007C75); color: #fff; border-color: #F39A1D; box-shadow: 0 6px 16px -8px rgba(0,91,86,.6); }
+@keyframes os-ring { 0% { transform: scale(.6); opacity: .85; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes os-shine { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { .tv-status .tp-chip#openStatusChip::after, .is-open .os-dot::before, .is-paused .os-dot::before { animation: none !important; } }
 
 /* لافتة الشريحة: اسم الصنف وسعر البداية (من بيانات القائمة الحقيقية) */
 #heroCarousel .tv-cap {
@@ -5871,7 +5942,7 @@ html.tv-js .tv-reveal.in { opacity: 1; transform: none; }
 /* ---------- 5) تقليل الحركة ---------- */
 @media (prefers-reduced-motion: reduce) {
     html.tv-js .tv-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-    .tv-bump, .tv-add.tv-added, .tv-plus1, .tv-status .tp-chip.is-open::before { animation: none !important; }
+    .tv-bump, .tv-add.tv-added, .tv-plus1 { animation: none !important; }
     #heroCarousel .tv-cap { transition: none; }
     .tv-add, .tv-act, .tv-deal-btn, .tv-cat-img { transition: none !important; }
 }
@@ -5898,12 +5969,12 @@ html.tv-js .tv-reveal.in { opacity: 1; transform: none; }
        ملاحظة: لا نخترع بيانات؛ أي حقل فارغ لا يظهر للزبون.
        --------------------------------------------------------- */
     var TV = {
-        eta: '20–30 دقيقة',   // مأخوذ من بطاقة «توصيل سريع» الموجودة أصلاً في الموقع
-        address: '',          // مثال: 'حي ... ، شارع ... ، سطيف'
-        phone: '',            // مثال: '0555123456'
+        address: 'طانجة، سطيف — بالقرب من برج القرآن',
+        phone: '0552106947',
         whatsapp: '',         // مثال: '0555123456' أو '213555123456'
-        instagram: '',        // اسم الحساب بدون @ أو الرابط الكامل
-        mapUrl: ''            // رابط Google Maps الكامل للمطعم (https://...)
+        instagram: 'https://www.instagram.com/tacova.19/',        // اسم الحساب بدون @ أو الرابط الكامل
+        tiktok: 'https://www.tiktok.com/@tacova.19',        // اسم الحساب بدون @ أو الرابط الكامل
+        mapUrl: 'https://maps.app.goo.gl/UkP5oY1Xc2DAD4NF7'            // رابط Google Maps الكامل للمطعم (https://...)
     };
 
     var root = document.documentElement;
@@ -6018,9 +6089,12 @@ html.tv-js .tv-reveal.in { opacity: 1; transform: none; }
     (function () {
         var st = $('#tvStatus'), content = $('#hero .hero-content'), chip = $('#openStatusChip');
         if (!st || !content) return;
-        $('#tvEtaText').textContent = TV.eta;
         if (chip) st.insertBefore(chip, st.firstChild);   // نفس العنصر: تحدّثه دالة updateOpenStatus الأصلية
-        content.appendChild(st);
+        var cta = $('#hero .hero-content > .btn');
+        if (cta) {
+            var row = el('div', 'tv-cta-row');
+            content.insertBefore(row, cta); row.appendChild(cta); row.appendChild(st);
+        } else content.appendChild(st);
         try { if (typeof updateOpenStatus === 'function') updateOpenStatus(); } catch (e) {}
     })();
 
@@ -6195,13 +6269,13 @@ html.tv-js .tv-reveal.in { opacity: 1; transform: none; }
         }
         function link(cls, icon, label, href) {
             var a = el('a', 'tv-act ' + cls); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
-            var i = el('i', 'fas ' + icon); i.setAttribute('aria-hidden', 'true');
-            a.appendChild(i); a.appendChild(el('span', '', label)); act.appendChild(a);
+            var i = el('i', (icon.indexOf('fa-brands') === 0 ? '' : 'fas ') + icon); i.setAttribute('aria-hidden', 'true');
+            a.setAttribute('aria-label', label); a.title = label; a.appendChild(i); a.appendChild(el('span', 'tv-act-lab', label)); act.appendChild(a);
         }
         var addr = (TV.address || '').trim(), phone = (TV.phone || '').trim();
         li('fa-location-dot', addr || 'سطيف', addr ? 'العنوان' : 'المدينة');
         var o = typeof OPEN_MIN === 'number' ? OPEN_MIN : 600, c = typeof CLOSE_MIN === 'number' ? CLOSE_MIN : 120;
-        li('fa-clock', 'كل يوم · ' + hhmm(o) + ' – ' + hhmm(c), 'أوقات العمل');
+        li('fa-clock', 'كل يوم ما عدا الاثنين · ' + hhmm(o) + ' – ' + hhmm(c), 'أوقات العمل');
         if (phone) li('fa-phone', phone, 'الهاتف');
 
         if (phone) {
@@ -6218,6 +6292,11 @@ html.tv-js .tv-reveal.in { opacity: 1; transform: none; }
         if (ig) {
             var igUrl = /^https:\/\//i.test(ig) ? ig : 'https://instagram.com/' + encodeURIComponent(ig.replace(/^@/, ''));
             link('ig', 'fa-brands fa-instagram', 'إنستغرام', igUrl);
+        }
+        var tt = String(TV.tiktok || '').trim();
+        if (tt) {
+            var ttUrl = /^https:\/\//i.test(tt) ? tt : 'https://www.tiktok.com/@' + encodeURIComponent(tt.replace(/^@/, ''));
+            link('tt', 'fa-brands fa-tiktok', 'تيك توك', ttUrl);
         }
         if (!act.children.length) act.hidden = true;
     }
@@ -6548,6 +6627,137 @@ body.dark-mode, html[data-theme="dark"] body {
 
 /* ---------- طبقة الأنيميشن العلوية ---------- */
 html body .tp-fly.tp-fly2, html body .tp-ring { z-index: var(--tc-z-top) !important; }
+</style>
+<style>
+/* المفضلة + قسم واحد عمودي + شريط بحث وأقسام ثابت */
+html body #menu .tm-bar { position: sticky; top: calc(var(--header-height, 72px) + 6px); z-index: 40; }
+/* الهاتف: العنوان («قائمتنا» + «أطباق منتقاة») أول عنصر في أعلى الصفحة، ثم شريط البحث والأقسام الذي يثبت أعلى الشاشة عند التمرير */
+@media (max-width: 768px) {
+  html body #menu.book-page.section { padding-top: 0 !important; }
+  html body #menu .section-inner { display: flex; flex-direction: column; }
+  html body #menu .section-header { order: -3; margin: 14px 0 12px; }
+  html body #menu .tm-bar-tabs { order: -1; top: 0; margin: 0 0 8px; }
+}
+/* شريط البحث منفصل عن شريط الأقسام: كلاهما يتحرك مع الصفحة ويختفي تحت الشريط العلوي عند التمرير */
+html body #menu .tm-bar-tabs { position: static; padding: 8px 10px; }
+html body #menu .tm-bar-tabs:has(> .tm-tabs[hidden]) { display: none; }
+.tm-fav { position: absolute; top: 8px; inset-inline-end: 8px; z-index: 3; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: rgba(255,252,246,.96); color: #e11d48; box-shadow: 0 6px 14px -6px rgba(0,0,0,.5); opacity: 0; visibility: hidden; transform: scale(.6); transition: opacity .18s, transform .22s cubic-bezier(.2,1.4,.4,1), visibility 0s .22s; -webkit-tap-highlight-color: transparent; }
+.tm-fav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: fill .15s; }
+.tm-item.is-selected .tm-fav { opacity: 1; visibility: visible; transform: scale(1); transition-delay: 0s; }
+html body #menu .tm-item.is-fav .tm-fav svg { fill: currentColor; stroke: currentColor; }
+/* إطار الطبق: لا يظهر إلا عند الضغط وتحديد الطبق، والقلب يظهر عند التحديد فقط */
+html body .tm-thumb img { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+html body .tm-item.is-selected { border-color: #F39A1D; transform: translateY(-3px); box-shadow: 0 0 0 3px rgba(243,154,29,.22), 0 18px 30px -16px rgba(243,154,29,.6); }
+html body .tm-item.is-selected .tm-thumb img { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) { html body .tm-thumb img { transition: none; } html body .tm-item.is-selected { transform: none; } html body .tm-item.is-selected .tm-thumb img { transform: none; } }
+
+.tm-hint { font-size: .85rem; font-weight: 600; color: var(--text-muted); }
+body.dark-mode .tm-fav, html[data-theme="dark"] .tm-fav { background: rgba(18,25,24,.92); color: #ff4d6a; }
+@media (prefers-reduced-motion: reduce) { .tm-fav { transition: none; } }
+/* تطوير القائمة: عدّاد الأقسام، الترتيب، عرض قائمة/شبكة، حركة الانتقال */
+.tm-n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; display: inline-grid; place-items: center; font: 800 .72rem var(--font-body); background: rgba(127,127,127,.2); color: inherit; }
+.tm-n[hidden] { display: none; }
+html body .tm-tab.active .tm-n { background: rgba(255,255,255,.22); }
+html body #menu .tm-tabs { margin-inline: -10px; padding-inline: 14px; scroll-padding-inline: 14px; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); }
+.tm-tools { order: 2; display: flex; gap: 6px; margin-inline-start: 4px; }
+html body .tm-tools button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; min-width: 34px; padding: 0 11px; border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--bg-card-solid); color: var(--text-secondary); font: 800 .76rem var(--font-body); cursor: pointer; }
+html body .tm-tools button:active { transform: scale(.94); }
+html body .tm-tools .tm-mode { padding: 0; width: 34px; }
+html body .tm-title .tm-tools span { padding: 0; background: none; border-radius: 0; font-size: inherit; color: inherit; }
+.tm-tools svg { width: 16px; height: 16px; flex: 0 0 16px; }
+html body #menuGrid.tm-view-list .tm-list { grid-template-columns: minmax(0,1fr); gap: 10px; }
+html body #menuGrid.tm-view-list .tm-item { display: grid; grid-template-columns: 108px minmax(0,1fr); grid-template-rows: 1fr auto; grid-template-areas: "thumb info" "thumb action"; column-gap: 12px; padding: 8px; }
+html body #menuGrid.tm-view-list .tm-thumb { grid-area: thumb; aspect-ratio: auto; min-height: 108px; align-self: stretch; font-size: 2.6rem; }
+html body #menuGrid.tm-view-list .tm-info { grid-area: info; padding: 2px 2px 4px; }
+html body #menuGrid.tm-view-list .tm-action { grid-area: action; }
+html body #menuGrid.tm-view-list .tm-add, html body #menuGrid.tm-view-list .tm-step { height: 38px; }
+html body #menuGrid.tm-view-list .tm-fav { width: 32px; height: 32px; top: 6px; inset-inline-end: 6px; }
+@keyframes tmEnter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.tm-group.tm-enter { animation: tmEnter .24s ease-out; }
+@media (prefers-reduced-motion: reduce) { .tm-group.tm-enter { animation: none; } }
+/* ===== شريط الأقسام: بطاقات بدائرة رمزية، قسم نشط بلون الهوية (أخضر + برتقالي) ===== */
+html body #menu .tm-bar.tm-bar-tabs { background: transparent !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; }
+html body #menu .tm-tabs { gap: 10px; padding-block: 12px 10px; margin-block: -4px 0; }
+html body #menu .tm-tabs .tm-tab { position: relative; flex-direction: column; justify-content: flex-start; gap: 6px; min-width: 84px; min-height: 0; padding: 10px 12px 8px; border: 1px solid var(--border-subtle); border-radius: 22px; background: var(--bg-card-solid); color: var(--text-secondary); font: 800 13px/1.25 var(--font-body); box-shadow: 0 6px 16px -12px rgba(0,0,0,.35); transition: transform .28s cubic-bezier(.34,1.56,.64,1), background .25s, color .25s, box-shadow .25s, border-color .25s; -webkit-tap-highlight-color: transparent; }
+html body #menu .tm-tabs .tm-tab > span { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; font-size: 1.55rem; line-height: 1; background: rgba(243,154,29,.13); transition: transform .3s cubic-bezier(.34,1.56,.64,1), background .25s, box-shadow .25s; }
+html body #menu .tm-tabs .tm-tab::after { content: ""; width: 18px; height: 3px; border-radius: 3px; background: transparent; transition: background .25s, width .25s; }
+html body #menu .tm-tabs .tm-tab .tm-n { position: absolute; top: -6px; inset-inline-end: -4px; min-width: 20px; height: 20px; padding: 0 5px; font-size: .7rem; background: #005B56; color: #FFFCF6; box-shadow: 0 0 0 2px var(--bg-primary); z-index: 2; }
+html body #menu .tm-tabs .tm-tab:active { transform: scale(.95); }
+@media (hover: hover) { html body #menu .tm-tabs .tm-tab:not(.active):hover { transform: translateY(-3px); border-color: rgba(243,154,29,.55); box-shadow: 0 12px 22px -14px rgba(243,154,29,.7); } }
+html body #menu .tm-tabs .tm-tab.active { background: linear-gradient(165deg, #00857E 0%, #005B56 100%); border-color: transparent; color: #FFFCF6; transform: translateY(-2px); box-shadow: 0 14px 24px -12px rgba(0,91,86,.75); }
+html body #menu .tm-tabs .tm-tab.active > span { background: linear-gradient(145deg, #FFB547, #F39A1D); transform: scale(1.1); box-shadow: 0 8px 16px -6px rgba(243,154,29,.8); animation: tmTabPop .5s cubic-bezier(.34,1.56,.64,1); }
+html body #menu .tm-tabs .tm-tab.active::after { width: 26px; background: #F39A1D; }
+html body #menu .tm-tabs .tm-tab.active .tm-n { background: #F39A1D; color: #fff; }
+html body #menu .tm-tabs .tm-tab:focus-visible { outline: 2px solid #F39A1D; outline-offset: 2px; }
+body.dark-mode #menu .tm-tabs .tm-tab:not(.active), html[data-theme="dark"] #menu .tm-tabs .tm-tab:not(.active) { background: rgba(32,48,45,.8); border-color: rgba(170,205,194,.16); color: #D7E6E1; box-shadow: none; }
+body.dark-mode #menu .tm-tabs .tm-tab:not(.active) .tm-n, html[data-theme="dark"] #menu .tm-tabs .tm-tab:not(.active) .tm-n { background: #2b7a73; color: #fff; }
+@keyframes tmTabPop { 0% { transform: scale(.7) rotate(-12deg); } 100% { transform: scale(1.1) rotate(0); } }
+@media (min-width: 769px) { html body #menu .tm-tabs .tm-tab { min-width: 96px; font-size: 14px; } html body #menu .tm-tabs .tm-tab > span { width: 52px; height: 52px; font-size: 1.75rem; } }
+@media (prefers-reduced-motion: reduce) { html body #menu .tm-tabs .tm-tab, html body #menu .tm-tabs .tm-tab > span, html body #menu .tm-tabs .tm-tab::after { transition: none; } html body #menu .tm-tabs .tm-tab.active > span { animation: none; } }
+/* ===== زر الإضافة: تصميم محسّن في وضع طبقين في سطر وفي وضع طبق في سطر ===== */
+html body #menuGrid .tm-add { height: 46px; border-radius: 16px; gap: 8px; background: linear-gradient(135deg, #FFBE5C 0%, #F39A1D 100%); color: #1d1405; font-size: .98rem; letter-spacing: .2px; box-shadow: 0 12px 20px -12px rgba(243,154,29,.95), inset 0 1px 0 rgba(255,255,255,.45); -webkit-tap-highlight-color: transparent; }
+html body #menuGrid .tm-add svg { width: 24px; height: 24px; flex: 0 0 24px; padding: 5.5px; box-sizing: border-box; border-radius: 50%; background: #1d1405; color: #FFBE5C; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+@media (hover: hover) { html body #menuGrid .tm-add:hover { filter: brightness(1.05); box-shadow: 0 16px 24px -12px rgba(243,154,29,1), inset 0 1px 0 rgba(255,255,255,.5); } html body #menuGrid .tm-add:hover svg { transform: rotate(90deg) scale(1.1); } }
+html body #menuGrid .tm-add:active svg { transform: rotate(90deg) scale(.9); }
+html body #menuGrid .tm-step { height: 46px; padding: 5px; border-radius: 16px; background: linear-gradient(135deg, #00857E 0%, #005B56 100%); box-shadow: 0 12px 20px -12px rgba(0,91,86,.9), inset 0 1px 0 rgba(255,255,255,.18); }
+html body #menuGrid .in-cart .tm-step, html body #menuGrid .tm-item.in-cart .tm-step { animation: tmStepIn .3s cubic-bezier(.34,1.56,.64,1); }
+html body #menuGrid .tm-step button { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.18); }
+html body #menuGrid .tm-step .tm-plus { background: linear-gradient(135deg, #FFBE5C, #F39A1D); color: #1d1405; box-shadow: 0 6px 12px -6px rgba(243,154,29,.9); }
+html body #menuGrid .tm-step svg { width: 16px; height: 16px; flex: 0 0 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+html body #menuGrid .tm-step b { min-width: 28px; text-align: center; font-size: 1.12rem; }
+@keyframes tmStepIn { from { opacity: .3; transform: scale(.86); } to { opacity: 1; transform: none; } }
+/* وضع طبق في سطر: الزر في ركن البطاقة بجانب السعر بدل صف كامل تحت الوصف */
+html body #menuGrid.tm-view-list .tm-item { position: relative; grid-template-rows: 1fr; grid-template-areas: "thumb info"; }
+html body #menuGrid.tm-view-list .tm-info { padding-bottom: 46px; }
+html body #menuGrid.tm-view-list .tm-price { position: absolute; bottom: 13px; inset-inline-start: 128px; margin: 0; padding: 0; }
+html body #menuGrid.tm-view-list .tm-action { position: absolute; grid-area: auto; inset-inline-end: 8px; bottom: 8px; width: auto; }
+html body #menuGrid.tm-view-list .tm-add { width: auto; min-width: 96px; height: 40px; padding-inline: 12px 14px; border-radius: 14px; font-size: .9rem; }
+html body #menuGrid.tm-view-list .tm-step { width: 108px; height: 40px; border-radius: 14px; }
+html body #menuGrid.tm-view-list .tm-step button { width: 30px; height: 30px; }
+html body #menuGrid.tm-view-list .tm-step b { min-width: 24px; font-size: 1rem; }
+@media (max-width: 345px) { html body #menuGrid.tm-view-list .tm-add { min-width: 40px; width: 40px; padding: 0; border-radius: 50%; } html body #menuGrid.tm-view-list .tm-add span { display: none; } html body #menuGrid.tm-view-list .tm-step { width: 96px; } }
+@media (prefers-reduced-motion: reduce) { html body #menuGrid .tm-item.in-cart .tm-step, html body #menuGrid .in-cart .tm-step { animation: none; } html body #menuGrid .tm-add svg { transition: none; } }
+</style>
+<style id="tacova-settings-bottom-and-home-quality">
+/* الهاتف: زر الإعدادات صار في الشريط السفلي، فلا يتكرر في الشريط العلوي.
+   (على الشاشات الكبيرة لا يوجد شريط سفلي، فيبقى الزر في الشريط العلوي) */
+@media (max-width: 768px) {
+    html body #topbarSettingsBtn { display: none !important; }
+}
+/* صفحة الإعدادات للهاتف فقط؛ على الشاشات الكبيرة تبقى نافذة الإعدادات من الشريط العلوي */
+@media (min-width: 769px) {
+    html body #settings { display: none !important; }
+}
+@media (max-width: 768px) {
+    html body #settings .section-header { margin-bottom: 18px; }
+}
+html body .settings-page-card { width: 100%; max-width: 520px; margin-inline: auto; }
+html body .settings-page-card:hover { transform: none; }
+.settings-page-card > .tsm-group:first-child { margin-top: 0; }
+
+/* زر وحيد في أسفل الرئيسية (إنستغرام) يمتد على كامل العرض */
+.tv-actions .tv-act:only-child { grid-column: 1 / -1; }
+.footer .footer-social { margin: 0 0 10px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px 24px; }
+.footer .footer-ig { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.05rem; color: #005B56; text-decoration: none; direction: ltr; }
+.footer .footer-ig i { font-size: 1.25rem; color: #d6336c; }
+.footer .footer-tt i { color: #111; }
+body.dark-mode .footer .footer-tt i { color: #fff; }
+.tv-act.tt { background: #121212; border: 1px solid rgba(255,255,255,.16); }
+/* أزرار دائرية بأيقونة فقط */
+.tv-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.tv-act { width: 54px; height: 54px; padding: 0; border-radius: 50%; box-shadow: 0 8px 18px -8px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25); }
+.tv-act i { font-size: 1.35rem; margin: 0; }
+.tv-act .tv-act-lab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tv-actions .tv-act:only-child { grid-column: auto; }
+@media (hover: hover) { .footer .footer-ig:hover { text-decoration: underline; } }
+
+/* قسم "جودة وثقة" داخل الصفحة الرئيسية */
+.tv-feats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.tv-feat { text-align: center; padding: 16px 10px 14px; background: var(--tv-card); border: 1px solid var(--tv-line); border-radius: 18px; min-width: 0; }
+.tv-feat i { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 9px; font-size: 1.1rem; color: #fff; background: linear-gradient(135deg, var(--tv-teal), #0a8077); }
+.tv-feat b { display: block; font-size: .95rem; font-weight: 900; color: var(--tv-ink); line-height: 1.35; }
+.tv-feat span { display: block; font-size: .76rem; color: var(--tv-mute); margin-top: 3px; line-height: 1.45; font-weight: 600; }
+@media (min-width: 769px) { .tv-feats { grid-template-columns: repeat(4, 1fr); } }
 </style>
 </body>
 </html>
