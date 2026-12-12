@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>فحص مساعد TACOVA</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f8f6;--fg:#183b36;--card:#fff;--ok:#0a7d4f;--bad:#c0392b;--warn:#b7791f;--mut:#6b7f78;--bd:#dce9e2;--btn:#075e57}
+@media(prefers-color-scheme:dark){:root{--bg:#10201d;--fg:#e4f1ec;--card:#172b27;--ok:#4ee39a;--bad:#ff8a7a;--warn:#f0c060;--mut:#98b0a8;--bd:#274039;--btn:#0b8176}}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+main{max-width:720px;margin:0 auto}
+h1{font-size:1.25rem;margin:4px 0 2px}
+.sub{color:var(--mut);font-size:.85rem;margin:0 0 14px}
+.step{background:var(--card);border:1px solid var(--bd);border-inline-start:5px solid var(--mut);border-radius:12px;padding:10px 12px;margin:10px 0}
+.step.ok{border-inline-start-color:var(--ok)}
+.step.bad{border-inline-start-color:var(--bad)}
+.step.warn{border-inline-start-color:var(--warn)}
+.h{display:flex;gap:8px;align-items:center;font-size:.98rem}
+pre{margin:8px 0 0;white-space:pre-wrap;word-break:break-word;unicode-bidi:plaintext;text-align:start;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;color:var(--mut)}
+.bad pre{color:var(--bad)}
+.hint{margin-top:8px;padding:8px 10px;border-radius:9px;background:#e8b65b22;font-size:.9rem}
+#sum{margin:16px 0 8px;font-weight:700;font-size:1.05rem}
+button{font:inherit;font-weight:700;color:#fff;background:var(--btn);border:0;border-radius:12px;padding:12px 18px;cursor:pointer;width:100%}
+</style>
+</head>
+<body>
+<main>
+<h1>🔎 فحص مساعد TACOVA</h1>
+<p class="sub">تُجرى كل الخطوات من نطاق موقعك الحقيقي. انتظر حتى تظهر النتيجة النهائية ثم أرسل لي لقطة الشاشة أو اضغط «نسخ التقرير».</p>
+<div id="out"></div>
+<div id="sum"></div>
+<button id="copy" hidden>نسخ التقرير</button>
+</main>
+<script type="module">
+const CFG = {"apiKey": "AIzaSyBuZ3OkXS3d-lIztLPxh-XG3GZOmMO-YaI", "projectId": "fivestars19-dc1a9", "appId": "1:274764149558:web:a4ceefd96ad2c07d60f997", "recaptchaKey": "6LdB90UuAAAAAM14PltQWzwvb7g8igt0MmL2K0zq"};
+const MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite'];
+const VERSIONS = ['13.4.0', '12.19.0'];
+const PAGE = new URLSearchParams(location.search).get('page') || 'indexpro.html';
+
+const out = document.getElementById('out');
+const report = ['TACOVA assistant check ' + new Date().toISOString(), 'url: ' + location.href];
+let nOk = 0, nBad = 0;
+
+function step(title) {
+  const d = document.createElement('div');
+  d.className = 'step';
+  d.innerHTML = '<div class="h"><span class="ic">⏳</span><b></b></div><pre></pre>';
+  d.querySelector('b').textContent = title;
+  out.append(d);
+  const done = (cls, icon, msg, hint) => {
+    d.className = 'step ' + cls;
+    d.querySelector('.ic').textContent = icon;
+    d.querySelector('pre').textContent = msg || '';
+    if (hint) { const h = document.createElement('div'); h.className = 'hint'; h.textContent = '💡 ' + hint; d.append(h); }
+    report.push((cls === 'ok' ? 'OK   ' : cls === 'bad' ? 'FAIL ' : 'WARN ') + title + (msg ? '\n     ' + msg.replace(/\n/g, '\n     ') : '') + (hint ? '\n     HINT: ' + hint : ''));
+    if (cls === 'ok') nOk++; if (cls === 'bad') nBad++;
+  };
+  return { ok: (m) => done('ok', '✅', m), bad: (m, h) => done('bad', '❌', m, h), warn: (m) => done('warn', '⚠️', m) };
+}
+
+const withTimeout = (p, ms, label) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout after ' + ms / 1000 + 's' + (label ? ' (' + label + ')' : ''))), ms))]);
+
+function errText(e) {
+  try {
+    const parts = [(e && e.name) || '', (e && e.code) || '', (e && e.message) || String(e)];
+    if (e && e.customErrorData) {
+      parts.push('status=' + e.customErrorData.status + ' ' + (e.customErrorData.statusText || ''));
+      if (e.customErrorData.errorDetails) parts.push(JSON.stringify(e.customErrorData.errorDetails).slice(0, 700));
+    }
+    return parts.filter(Boolean).join(' | ').slice(0, 1400);
+  } catch (x) { return String(e); }
+}
+
+function hintFor(text) {
+  const t = String(text);
+  if (/referer|referrer|HTTP_REFERRER/i.test(t)) return 'قيود النطاق على مفتاح API: أضف kadimouad213-code.github.io/* في Google Cloud ← APIs & Services ← Credentials ← المفتاح ← Website restrictions.';
+  if (/API_KEY_SERVICE_BLOCKED|are blocked|API restrictions/i.test(t)) return 'قيود المفتاح تستبعد Firebase AI Logic API: أضفها في Google Cloud ← Credentials ← المفتاح ← API restrictions، ثم انتظر 5 دقائق.';
+  if (/App ?Check|appcheck|recaptcha/i.test(t)) return 'مشكلة App Check: تأكد أن kadimouad213-code.github.io مضاف في نطاقات مفتاح reCAPTCHA، وأن المفتاح من نوع Enterprise، وأن Firebase Console ← App Check ← التطبيق مسجّل بنفس المفتاح.';
+  if (/genai config not found|config not found/i.test(t)) return 'لم يُفعَّل AI Logic لهذا المشروع: Firebase Console ← AI Logic ← Get started ← اختر Gemini Developer API.';
+  if (/API key not valid|API_KEY_INVALID|key.*different project|caller does not have permission/i.test(t)) return 'مفتاح API لا يخص هذا المشروع أو غير صالح: حمّل إعدادات Firebase الجديدة من Project settings وانسخ apiKey/appId.';
+  if (/429|quota|RESOURCE_EXHAUSTED|billing|Blaze/i.test(t)) return 'الحصة أو الفوترة: قد يحتاج النموذج خطة Blaze أو انتظار تجدد الحصة.';
+  if (/not found|not supported|404|does not have access/i.test(t)) return 'اسم النموذج غير متاح لهذا المشروع.';
+  if (/Failed to fetch|NetworkError|timeout/i.test(t)) return 'مشكلة شبكة أو حجب للاتصال.';
+  return '';
+}
+
+function verdict(html) {
+  if (html.includes('ta_debug')) return 'v5 (فيها وضع التشخيص) ✅';
+  if (html.includes('sdkVersions')) return 'v4 (مصلحة لكن بدون وضع التشخيص)';
+  if (html.includes('firebasejs/13.5.0')) return 'النسخة القديمة v3 ❌ (فيها رابط المكتبة الخاطئ 13.5.0)';
+  if (html.includes('tacova-assistant-v2-script')) return 'نسخة غير معروفة فيها المساعد';
+  return 'لا يوجد فيها المساعد أصلاً ❌';
+}
+
+(async () => {
+  // 1) environment
+  let s = step('البيئة');
+  const info = ['origin: ' + location.origin, 'secureContext: ' + isSecureContext, 'online: ' + navigator.onLine];
+  try { const regs = await navigator.serviceWorker.getRegistrations(); info.push('serviceWorkers: ' + (regs.length ? regs.map(r => r.scope + ' -> ' + ((r.active && r.active.scriptURL) || '?')).join(', ') : 'none')); } catch (e) { info.push('serviceWorkers: n/a'); }
+  try { info.push('caches: ' + ((await caches.keys()).join(', ') || 'none')); } catch (e) { info.push('caches: n/a'); }
+  s.ok(info.join('\n'));
+
+  // 2) which version of the page is really deployed
+  s = step('النسخة المنشورة فعلاً من ' + PAGE);
+  try {
+    const fresh = await withTimeout(fetch(PAGE + '?nc=' + Date.now(), { cache: 'no-store' }), 25000, 'page');
+    const cached = await withTimeout(fetch(PAGE), 25000, 'page');
+    if (!fresh.ok) { s.bad('HTTP ' + fresh.status + ' — الصفحة غير موجودة بهذا الاسم. افتح هذا الفحص هكذا: ai-test.html?page=اسم_صفحتك.html'); }
+    else {
+      const vf = verdict(await fresh.text()), vc = cached.ok ? verdict(await cached.text()) : 'HTTP ' + cached.status;
+      const msg = 'من الشبكة مباشرة: ' + vf + '\nكما يقدّمها المتصفح/الكاش: ' + vc;
+      if (vf !== vc) s.bad(msg, 'النسخة المخزنة تختلف عن المنشورة: الكاش أو sw.js يعرض نسخة قديمة. امسح بيانات الموقع من إعدادات المتصفح وغيّر رقم الكاش في sw.js.');
+      else if (vf.includes('❌')) s.bad(msg, 'الملف المنشور ليس النسخة المصلحة. ارفع index_tacova_assistant_v5.html باسم ' + PAGE + ' وانتظر انتهاء النشر.');
+      else s.ok(msg);
+    }
+  } catch (e) { s.bad(errText(e)); }
+
+  // 3) Firebase SDK modules
+  s = step('تحميل مكتبة Firebase من gstatic');
+  let mods = null, usedV = null; const errs = [];
+  for (const v of VERSIONS) {
+    try {
+      const base = 'https://www.gstatic.com/firebasejs/' + v + '/';
+      mods = await withTimeout(Promise.all(['firebase-app.js', 'firebase-app-check.js', 'firebase-ai.js'].map(f => import(base + f))), 25000, v);
+      usedV = v; break;
+    } catch (e) { errs.push(v + ': ' + errText(e)); }
+  }
+  if (!mods) { s.bad(errs.join('\n'), 'المكتبة لا تُحمَّل أصلاً (حجب شبكة أو إضافة حظر إعلانات أو الإصدار غير موجود).'); return finish(); }
+  s.ok('الإصدار ' + usedV + (errs.length ? '\n(فشل قبلها: ' + errs.join(' ; ') + ')' : ''));
+  const [A, C, AI] = mods;
+
+  // 4) App Check token
+  s = step('App Check (reCAPTCHA Enterprise)');
+  let app;
+  try { app = A.getApp('ai-check'); } catch (e) { app = A.initializeApp({ apiKey: CFG.apiKey, projectId: CFG.projectId, appId: CFG.appId }, 'ai-check'); }
+  try {
+    const ac = C.initializeAppCheck(app, { provider: new C.ReCaptchaEnterpriseProvider(CFG.recaptchaKey), isTokenAutoRefreshEnabled: false });
+    const r = await withTimeout(C.getToken(ac, false), 25000, 'app check token');
+    if (r && r.token && !r.error) s.ok('تم الحصول على توكن App Check.');
+    else { const t = errText((r && r.error) || 'no token'); s.bad(t, hintFor(t) || hintFor('App Check')); }
+  } catch (e) { const t = errText(e); s.bad(t, hintFor(t) || hintFor('App Check')); }
+
+  // 5) model calls
+  const ai = AI.getAI(app, { backend: new AI.GoogleAIBackend() });
+  for (const model of MODELS) {
+    s = step('النموذج ' + model + ' — سؤال بسيط');
+    try {
+      const m = AI.getGenerativeModel(ai, { model });
+      const r = await withTimeout(m.generateContent('قل مرحبا بكلمة واحدة'), 30000, model);
+      s.ok('الرد: ' + String(r.response.text()).slice(0, 200));
+    } catch (e) { const t = errText(e); s.bad(t, hintFor(t)); }
+  }
+
+  // 6) same request shape the site uses (JSON schema, long token budget)
+  s = step('نفس طلب الموقع (JSON schema) على ' + MODELS[0]);
+  try {
+    const S = AI.Schema;
+    const schema = S.object({ properties: { reply: S.string(), ids: S.array({ items: S.string() }) } });
+    const m = AI.getGenerativeModel(ai, { model: MODELS[0], systemInstruction: 'أجب بصيغة JSON فقط.', generationConfig: { temperature: .5, maxOutputTokens: 8192, responseMimeType: 'application/json', responseSchema: schema } });
+    const r = await withTimeout(m.generateContent({ contents: [{ role: 'user', parts: [{ text: 'اكتب جملة ترحيب قصيرة' }] }] }), 40000, 'schema');
+    const raw = String(r.response.text() || '');
+    JSON.parse(raw);
+    s.ok('JSON صالح: ' + raw.slice(0, 200));
+  } catch (e) { const t = errText(e); s.bad(t, hintFor(t)); }
+
+  finish();
+})().catch(e => { const s = step('خطأ غير متوقع'); s.bad(errText(e)); finish(); });
+
+function finish() {
+  document.getElementById('sum').textContent = nBad ? '❌ فشل ' + nBad + ' من الخطوات — أرسل لي لقطة الشاشة هذه كاملة.' : '✅ كل الخطوات نجحت — المساعد يجب أن يعمل على الموقع.';
+  const b = document.getElementById('copy'); b.hidden = false;
+  b.onclick = async () => {
+    const text = report.join('\n');
+    try { await navigator.clipboard.writeText(text); b.textContent = 'تم النسخ ✓'; }
+    catch (e) { const ta = document.createElement('textarea'); ta.value = text; document.body.append(ta); ta.select(); try { document.execCommand('copy'); b.textContent = 'تم النسخ ✓'; } catch (x) { b.textContent = 'تعذّر النسخ — أرسل لقطة شاشة'; } ta.remove(); }
+  };
+}
+</script>
+</body>
+</html>
