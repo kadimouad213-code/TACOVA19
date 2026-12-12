@@ -2711,6 +2711,16 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
                 <div class="tsm-label">المظهر</div>
                 <button type="button" class="tsm-toggle" data-theme-toggle><i class="fas fa-moon" aria-hidden="true"></i><span class="tsm-toggle-lab">غيّر إلى الوضع الداكن</span></button>
             </div>
+            
+            <div class="tsm-group ta-setting-group" data-no-i18n>
+                <div class="tsm-label">المساعد الذكي</div>
+                <div class="ta-setting-row">
+                    <div class="ta-setting-copy"><strong>تفعيل المساعد الذكي</strong><small>إظهار أو إخفاء زر المساعد في الموقع.</small></div>
+                    <button type="button" class="ta-switch" data-ta-toggle role="switch" aria-checked="true" aria-label="تفعيل أو تعطيل المساعد الذكي"><span></span></button>
+                </div>
+                <div class="ta-setting-state" data-ta-state>المساعد مفعّل</div>
+            </div>
+
             <div class="tsm-group">
                 <div class="tsm-label">اللغة</div>
                 <div class="tsm-chips">
@@ -2825,6 +2835,16 @@ body.dark-mode #mobileBottomNav .mobile-nav-item.active i {
                 <div class="tsm-label">المظهر</div>
                 <button type="button" class="tsm-toggle" data-theme-toggle><i class="fas fa-moon" aria-hidden="true"></i><span class="tsm-toggle-lab">غيّر إلى الوضع الداكن</span></button>
             </div>
+            
+            <div class="tsm-group ta-setting-group" data-no-i18n>
+                <div class="tsm-label">المساعد الذكي</div>
+                <div class="ta-setting-row">
+                    <div class="ta-setting-copy"><strong>تفعيل المساعد الذكي</strong><small>إظهار أو إخفاء زر المساعد في الموقع.</small></div>
+                    <button type="button" class="ta-switch" data-ta-toggle role="switch" aria-checked="true" aria-label="تفعيل أو تعطيل المساعد الذكي"><span></span></button>
+                </div>
+                <div class="ta-setting-state" data-ta-state>المساعد مفعّل</div>
+            </div>
+
             <div class="tsm-group">
                 <div class="tsm-label">اللغة</div>
                 <div class="tsm-chips">
@@ -6759,408 +6779,215 @@ body.dark-mode .footer .footer-tt i { color: #fff; }
 .tv-feat span { display: block; font-size: .76rem; color: var(--tv-mute); margin-top: 3px; line-height: 1.45; font-weight: 600; }
 @media (min-width: 769px) { .tv-feats { grid-template-columns: repeat(4, 1fr); } }
 </style>
-<!-- ===== مساعد TACOVA الذكي ===== -->
-<style>
-  .tai-fab{position:fixed;right:30px;bottom:30px;z-index:1450;width:62px;height:62px;padding:8px;border-radius:50%;border:2px solid #F39A1D;background:linear-gradient(135deg,#005B56,#007C75);cursor:pointer;box-shadow:0 10px 30px rgba(0,91,86,.35);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
-  .tai-fab:active{transform:scale(.92)}
-  .tai-bot{display:block;width:100%;height:100%;overflow:visible}
-  body.no-scroll .tai-fab{display:none}
-  .tai-veil{position:fixed;inset:0;z-index:1999990;background:rgba(5,30,28,.45);display:none}
-  .tai-panel{--line:var(--border-subtle,#E7DCCB);--card:var(--bg-card-solid,#FFFCF6);position:fixed;right:30px;bottom:106px;z-index:2000000;width:min(420px,calc(100vw - 24px));height:min(640px,calc(100dvh - 140px));display:none;flex-direction:column;overflow:hidden;border-radius:24px;background:var(--bg-primary,#FBF7EF);color:var(--text-primary,#173D39);border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.25);font-family:var(--font-body);direction:rtl}
-  .tai-panel.open{display:flex;animation:taiUp .3s cubic-bezier(.2,.9,.3,1.15)}
-  .tai-veil.open ~ .tai-fab{display:none}
-  @keyframes taiUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-  .tai-panel button,.tai-panel a{font-family:var(--font-body);cursor:pointer}
-  .tai-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#004A46,#007C75);color:#FFF8EC;border-bottom:3px solid #F39A1D}
-  .tai-head .tai-bot{flex:none;box-sizing:border-box;width:44px;height:44px;padding:5px;border-radius:50%;background:rgba(255,255,255,.14)}
-  .tai-head div{flex:1;display:flex;flex-direction:column;line-height:1.4;min-width:0}
-  .tai-head b{font-family:var(--font-heading);font-size:1.05rem;font-weight:900}
-  .tai-head small{font-size:.76rem;opacity:.9}
-  .tai-head button,.tai-head a{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:inherit;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.05rem}
-  .tai-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:10px}
-  .tai-log>*{flex:none}
-  .tai-msg{max-width:86%;padding:10px 14px;border-radius:18px;border-start-start-radius:6px;line-height:1.75;font-size:.95rem;white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start;background:var(--card);border:1px solid var(--line)}
-  .tai-msg.me{align-self:flex-end;background:linear-gradient(135deg,#005B56,#007C75);border-color:transparent;color:#FFF8EC;border-start-start-radius:18px;border-start-end-radius:6px}
-  .tai-dots{display:inline-flex;gap:5px;padding:4px 0}
-  .tai-dots i{width:8px;height:8px;border-radius:50%;background:#F39A1D;animation:taiDot 1s infinite}
-  .tai-dots i:nth-child(2){animation-delay:.15s}.tai-dots i:nth-child(3){animation-delay:.3s}
-  @keyframes taiDot{0%,100%{opacity:.3;transform:none}40%{opacity:1;transform:translateY(-4px)}}
-  .tai-start{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .tai-start button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:inherit;text-align:start;font-weight:800;font-size:.9rem}
-  .tai-start span{font-size:1.5rem}
-  .tai-item{display:flex;align-items:center;gap:10px;padding:9px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
-  .tai-pic{flex:none;width:58px;height:58px;border-radius:14px;background:rgba(0,124,117,.1);display:flex;align-items:center;justify-content:center;font-size:1.7rem;overflow:hidden}
-  .tai-pic img{width:100%;height:100%;object-fit:cover}
-  .tai-info{flex:1;min-width:0;line-height:1.5}
-  .tai-info b{display:block;font-size:.92rem}
-  .tai-info small{display:block;font-size:.76rem;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tai-info em{font-style:normal;font-weight:800;color:#F39A1D;font-size:.88rem}
-  .tai-qty{flex:none;display:flex;align-items:center;gap:8px}
-  .tai-qty button{width:32px;height:32px;border-radius:50%;border:0;background:#005B56;color:#fff;font-size:1.2rem;line-height:1}
-  .tai-qty b{min-width:14px;text-align:center}
-  .tai-qty .zero{display:none}
-  .tai-cart{display:none;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;background:#F39A1D;color:#1d1300;font-weight:800;font-size:.9rem}
-  .tai-cart.show{display:flex}
-  .tai-cart button{padding:6px 16px;border-radius:20px;border:0;background:#004A46;color:#fff;font-weight:800}
-  .tai-chips{display:flex;gap:7px;overflow-x:auto;padding:9px 12px;scrollbar-width:none;border-top:1px solid var(--line);background:var(--card)}
-  .tai-chips::-webkit-scrollbar{display:none}
-  .tai-chips button{flex:none;padding:6px 14px;border-radius:20px;font-size:.82rem;font-weight:700;background:none;color:inherit;border:1px solid var(--border-accent,rgba(0,91,86,.32))}
-  .tai-form{display:flex;gap:8px;padding:4px 12px calc(10px + env(safe-area-inset-bottom));background:var(--card)}
-  .tai-form input{flex:1;min-width:0;padding:11px 16px;border-radius:24px;border:1px solid var(--border-accent,rgba(0,91,86,.32));background:var(--bg-primary,#FBF7EF);color:inherit;font:16px var(--font-body)}
-  .tai-form button{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid #F39A1D;background:linear-gradient(135deg,#005B56,#007C75);color:#fff}
-  .tai-form button:disabled{opacity:.5}
-  @media (max-width:768px){
-    .tai-fab{right:16px;bottom:var(--tai-bottom,calc(124px + env(safe-area-inset-bottom)));width:58px;height:58px}
-    .tai-veil.open{display:block}
-    .tai-panel{right:0;left:0;bottom:var(--tai-kb,0px);width:100%;height:var(--tai-h,88dvh);border-radius:26px 26px 0 0;border-width:1px 0 0}
-  }
+
+<style id="tacova-assistant-settings-v3">
+.ta-setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0 3px}
+.ta-setting-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ta-setting-copy strong{font-size:.94rem;color:var(--text-primary)}
+.ta-setting-copy small{font-size:.75rem;line-height:1.5;color:var(--text-muted)}
+.ta-switch{position:relative;width:54px;height:31px;flex:none;border:0;border-radius:99px;padding:3px;background:#aab7b0;cursor:pointer;transition:background .2s,box-shadow .2s}
+.ta-switch span{display:block;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0002;transition:transform .2s}
+.ta-switch[aria-checked="true"]{background:#078477;box-shadow:0 0 0 3px #0784771a}
+.ta-switch[aria-checked="true"] span{transform:translateX(-23px)}
+.ta-switch:focus-visible{outline:3px solid #e8b65b;outline-offset:3px}
+.ta-setting-state{font-size:.72rem;color:var(--text-muted);margin-top:4px}
+#ta-launcher[hidden]{display:none!important}
+@media(max-width:768px){.ta-setting-row{padding:9px 0}.ta-setting-copy strong{font-size:.9rem}}
 </style>
-<div class="tai-veil" id="taiVeil"></div>
-<div class="tai-panel" id="taiPanel" role="dialog" aria-label="مساعد TACOVA" data-no-i18n>
-  <div class="tai-head"><svg class="tai-bot" viewBox="0 0 48 48" aria-hidden="true"><path d="M22 14V9" stroke="#FFF8EC" stroke-width="2.6" stroke-linecap="round"/><circle cx="22" cy="7.5" r="3" fill="#F6B34B"/><rect x="5" y="23" width="5" height="10" rx="2.5" fill="#F6B34B"/><rect x="34" y="23" width="5" height="10" rx="2.5" fill="#F6B34B"/><rect x="8" y="14" width="28" height="27" rx="11" fill="#FFF8EC"/><circle cx="16.5" cy="25.5" r="3.4" fill="#005B56"/><circle cx="27.5" cy="25.5" r="3.4" fill="#005B56"/><path d="M16 33q6 4.5 12 0" fill="none" stroke="#F39A1D" stroke-width="2.8" stroke-linecap="round"/><path d="M39 2q1.5 6.5 8 8-6.500 1.5-8 8-1.5-6.500-8-8 6.500-1.5 8-8z" fill="#F6B34B"/></svg><div><b>مساعد TACOVA</b><small id="taiStatus"></small></div>
-    <a id="taiCall" href="tel:0552106947" aria-label="اتصل بالمطعم">📞</a>
-    <button type="button" id="taiNew" aria-label="محادثة جديدة">↻</button>
-    <button type="button" id="taiClose" aria-label="إغلاق">×</button></div>
-  <div class="tai-log" id="taiLog" aria-live="polite"></div>
-  <div class="tai-cart" id="taiCart"><span id="taiCartText"></span><button type="button" id="taiGo">عرض السلة</button></div>
-  <div class="tai-chips" id="taiChips"></div>
-  <form class="tai-form" id="taiForm"><input id="taiInput" maxlength="300" autocomplete="off" placeholder="اكتب بالدارجة، العربية أو الفرنسية..."><button id="taiSend" aria-label="إرسال"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.500 3.5 3 10.800l7 2.200 2.200 7z" transform="matrix(-1 0 0 1 23.500 0)"/></svg></button></form>
-</div>
-<button type="button" class="tai-fab" id="taiFab" aria-controls="taiPanel" aria-label="مساعد TACOVA" data-no-i18n><svg class="tai-bot" viewBox="0 0 48 48" aria-hidden="true"><path d="M22 14V9" stroke="#FFF8EC" stroke-width="2.6" stroke-linecap="round"/><circle cx="22" cy="7.5" r="3" fill="#F6B34B"/><rect x="5" y="23" width="5" height="10" rx="2.5" fill="#F6B34B"/><rect x="34" y="23" width="5" height="10" rx="2.5" fill="#F6B34B"/><rect x="8" y="14" width="28" height="27" rx="11" fill="#FFF8EC"/><circle cx="16.5" cy="25.5" r="3.4" fill="#005B56"/><circle cx="27.5" cy="25.5" r="3.4" fill="#005B56"/><path d="M16 33q6 4.5 12 0" fill="none" stroke="#F39A1D" stroke-width="2.8" stroke-linecap="round"/><path d="M39 2q1.5 6.5 8 8-6.500 1.5-8 8-1.5-6.500-8-8 6.500-1.5 8-8z" fill="#F6B34B"/></svg></button>
-<script>
-(function () {
-  'use strict';
 
-  /* ============ الإعدادات ============ */
-  var CFG = {
-    apiKey: 'AIzaSyBuZ3OkXS3d-lIztLPxh-XG3GZOmMO-YaI',      // من Firebase: Project settings > Your apps
-    projectId: 'fivestars19-dc1a9',   // مثال: 'fivestars19-dc1a9'
-    appId: '1:274764149558:web:a4ceefd96ad2c07d60f997',       // من نفس الصفحة
-    recaptchaKey: '6LdB90UuAAAAAM14PltQWzwvb7g8igt0MmL2K0zq',// مفتاح reCAPTCHA Enterprise (لـ App Check)
-    model: 'gemini-3.8-flash',            // الأقوى فهماً
-    backup: 'gemini-3.5-flash-lite',      // يُستعمل إن تعذّر الأول
-    sdk: 'https://www.gstatic.com/firebasejs/13.5.0/'
-  };
-  var INFO = { address: 'طانجة، سطيف — بالقرب من برج القرآن', phone: '0552106947' };
-  var MAX_QUESTIONS = 30; // أسئلة الذكاء الاصطناعي لكل زيارة، لحماية الحصة المجانية
-
-  var $ = function (id) { return document.getElementById(id); };
-  var panel = $('taiPanel'), veil = $('taiVeil'), log = $('taiLog'), input = $('taiInput'), send = $('taiSend');
-  var history = [], asked = 0, sdkPromise = null, busy = false, last = [];
-
-  function menu() { return menuData === demoMenu ? [] : menuData; }
-  function status() {
-    if (ordersPaused) return 'الطلبات متوقفة مؤقتاً';
-    return isOpenNow() ? 'المطعم مفتوح الآن' : 'المطعم مغلق الآن';
+<!-- ===== TACOVA SMART ASSISTANT — rebuilt ===== -->
+<style id="tacova-assistant-v2">
+:root{--ta-green:#075e57;--ta-green2:#0b8176;--ta-gold:#efad43;--ta-ink:#183b36}
+#ta-launcher{position:fixed;z-index:1450;right:22px;bottom:calc(24px + env(safe-area-inset-bottom));width:64px;height:64px;border:0;border-radius:22px;background:linear-gradient(145deg,#0d9488,#034b46);color:#fff;box-shadow:0 12px 32px #003f3b55;display:grid;place-items:center;cursor:pointer;transition:.22s}
+#ta-launcher:hover{transform:translateY(-4px) rotate(-3deg);box-shadow:0 17px 38px #003f3b66}
+#ta-launcher:active{transform:scale(.94)}
+#ta-launcher svg{width:34px;height:34px}
+#ta-launcher:after{content:"";position:absolute;right:5px;top:5px;width:11px;height:11px;border:2px solid white;border-radius:50%;background:#39d98a}
+#ta-shell{position:fixed;z-index:2000000;right:22px;bottom:100px;width:min(430px,calc(100vw - 28px));height:min(690px,calc(100dvh - 125px));display:none;flex-direction:column;overflow:hidden;border-radius:26px;border:1px solid #d9e5df;background:#f7faf8;color:#183b36;box-shadow:0 28px 90px #001f1d45;font-family:inherit;direction:rtl}
+#ta-shell.ta-open{display:flex;animation:taEnter .24s ease-out}
+@keyframes taEnter{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+#ta-shade{position:fixed;inset:0;z-index:1999990;background:#001d1b66;display:none;backdrop-filter:blur(2px)}
+#ta-shade.ta-open{display:block}
+.ta-top{padding:15px 16px;background:linear-gradient(115deg,#034943,#087d72);color:white;display:flex;align-items:center;gap:11px}
+.ta-brandmark{width:45px;height:45px;display:grid;place-items:center;border-radius:15px;background:#ffffff1c;border:1px solid #ffffff2b;flex:none}
+.ta-brandmark svg{width:29px;height:29px}
+.ta-brand{flex:1;min-width:0}
+.ta-brand strong{display:block;font-size:1rem;font-weight:900}
+.ta-brand small{display:flex;align-items:center;gap:6px;color:#d8f4ed;font-size:.72rem;margin-top:3px}
+.ta-live{width:7px;height:7px;border-radius:50%;background:#4ee39a;box-shadow:0 0 0 3px #4ee39a28}
+.ta-iconbtn{width:35px;height:35px;border:1px solid #ffffff28;border-radius:12px;background:#ffffff14;color:white;font-size:19px;display:grid;place-items:center;cursor:pointer}
+.ta-intro{padding:15px 16px 11px;background:#fff;border-bottom:1px solid #e8efeb}
+.ta-intro b{display:block;font-size:.94rem;color:#123f39}
+.ta-intro p{margin:4px 0 0;color:#71837c;font-size:.78rem;line-height:1.55}
+#ta-thread{flex:1;overflow:auto;overscroll-behavior:contain;padding:16px 13px 18px;display:flex;flex-direction:column;gap:12px;background:radial-gradient(ellipse at 0 0,#dff3ec99,transparent 55%),#f5f8f6;scroll-behavior:smooth}
+.ta-row{display:flex;align-items:flex-end;gap:7px;max-width:94%}
+.ta-row.ta-user{align-self:flex-start;flex-direction:row-reverse}
+.ta-avatar{width:25px;height:25px;flex:none;border-radius:9px;background:#dcefe8;color:#07675e;display:grid;place-items:center;font-size:12px;font-weight:900}
+.ta-bubble{padding:10px 13px;border-radius:17px 17px 17px 5px;background:white;border:1px solid #e5ede8;color:#28443e;box-shadow:0 3px 10px #0b453408;font-size:.88rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.ta-user .ta-bubble{background:linear-gradient(135deg,#08796f,#056057);color:white;border:0;border-radius:17px 17px 5px 17px}
+.ta-suggestions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 4px 31px}
+.ta-suggestion{padding:11px 10px;text-align:right;border:1px solid #dce9e2;border-radius:15px;background:#fff;color:#24564d;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;min-height:52px;transition:.16s}
+.ta-suggestion:active{transform:scale(.97);background:#e8f5ef}
+.ta-suggestion span{display:block;font-size:1.1rem;margin-bottom:3px}
+.ta-products{display:flex;flex-direction:column;gap:8px;margin-inline:31px 0}
+.ta-product{display:flex;align-items:center;gap:10px;padding:9px;border:1px solid #e1ebe5;border-radius:16px;background:#fff}
+.ta-product img,.ta-product .ta-emoji{width:55px;height:55px;flex:none;border-radius:12px;object-fit:cover;background:#edf5f0;display:grid;place-items:center;font-size:1.55rem}
+.ta-product-info{flex:1;min-width:0}
+.ta-product-info b{display:block;font-size:.84rem;color:#183e37}
+.ta-product-info small{display:block;color:#80918a;font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ta-product-info strong{display:block;color:#bd7918;font-size:.82rem;margin-top:3px}
+.ta-add{border:0;border-radius:11px;background:#08776c;color:white;width:34px;height:34px;font-size:20px;cursor:pointer}
+.ta-add:active{transform:scale(.92)}
+.ta-typing{display:flex;gap:4px;padding:5px 0}
+.ta-typing i{width:6px;height:6px;background:#0b8176;border-radius:50%;animation:taPulse .9s infinite}
+.ta-typing i:nth-child(2){animation-delay:.15s}.ta-typing i:nth-child(3){animation-delay:.3s}
+@keyframes taPulse{50%{opacity:.3;transform:translateY(-3px)}}
+#ta-cartbar{display:none;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#fff5df;border-top:1px solid #f3dfb8;color:#67420e;font-size:.78rem;font-weight:800}
+#ta-cartbar.ta-visible{display:flex}
+#ta-cartbar button{border:0;border-radius:11px;background:#075e57;color:white;padding:8px 13px;font-weight:800}
+.ta-quick{display:flex;gap:7px;overflow:auto;padding:10px 12px;background:white;border-top:1px solid #e8efeb;scrollbar-width:none}
+.ta-quick::-webkit-scrollbar{display:none}
+.ta-quick button{white-space:nowrap;border:1px solid #dce9e2;border-radius:30px;padding:7px 12px;background:#f7faf8;color:#35645a;font:inherit;font-size:.73rem;font-weight:700;cursor:pointer}
+.ta-compose{display:flex;align-items:flex-end;gap:8px;padding:11px 12px 8px;background:#fff;border-top:1px solid #e8efeb}
+#ta-input{flex:1;min-width:0;min-height:46px;max-height:116px;resize:none;overflow:auto;border:1.5px solid #dce7e1;border-radius:17px;padding:11px 13px;background:#f7faf8;color:#173e37;font:inherit;font-size:16px;line-height:1.5;outline:none;transition:.18s}
+#ta-input:focus{border-color:#0b897c;box-shadow:0 0 0 3px #0b897c18;background:white}
+#ta-input::placeholder{color:#8b9c94}
+#ta-send{width:47px;height:47px;flex:none;border:0;border-radius:15px;background:linear-gradient(145deg,#0b897c,#034b46);color:white;display:grid;place-items:center;box-shadow:0 5px 13px #075e5730;cursor:pointer}
+#ta-send:disabled{opacity:.4;cursor:default}
+#ta-send svg{width:21px;height:21px}
+.ta-footnote{padding:0 15px 9px;background:#fff;color:#9aa8a1;font-size:.64rem;text-align:center}
+body.dark-mode #ta-shell{background:#12231f;border-color:#2b4940;color:#e7f3ed}
+body.dark-mode .ta-intro,body.dark-mode .ta-quick,body.dark-mode .ta-compose,body.dark-mode .ta-footnote{background:#172c26;border-color:#29463d}
+body.dark-mode .ta-intro b,body.dark-mode .ta-product-info b{color:#e5f5ed}
+body.dark-mode .ta-intro p,body.dark-mode .ta-footnote{color:#9db4aa}
+body.dark-mode #ta-thread{background:radial-gradient(ellipse at 0 0,#16483d66,transparent 55%),#10201c}
+body.dark-mode .ta-bubble:not(.ta-user .ta-bubble),body.dark-mode .ta-suggestion,body.dark-mode .ta-product{background:#1b332c;border-color:#315146;color:#e4f2eb}
+body.dark-mode .ta-product-info small{color:#a2b8ad}
+body.dark-mode #ta-input{background:#10231e;border-color:#36564b;color:#eff8f2}
+body.dark-mode #ta-input:focus{background:#172c26}
+body.dark-mode .ta-quick button{background:#10231e;border-color:#36564b;color:#c4e5d8}
+body.dark-mode #ta-cartbar{background:#49391d;color:#ffe6b1;border-color:#66502b}
+@media(max-width:768px){
+ #ta-launcher{right:15px;bottom:calc(var(--tai-bottom,124px) + env(safe-area-inset-bottom));width:59px;height:59px;border-radius:20px}
+ #ta-shell{inset:auto 0 0;width:100%;height:var(--ta-vh,90dvh);max-height:100dvh;border-radius:25px 25px 0 0;border-width:1px 0 0}
+ #ta-shell.ta-keyboard{bottom:var(--ta-kb,0px)}
+ .ta-top{padding:12px 14px}
+ .ta-intro{padding:12px 14px}
+ #ta-thread{padding:13px 11px}
+ .ta-bubble{font-size:.86rem}
+ .ta-compose{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){#ta-shell.ta-open{animation:none}#ta-launcher,.ta-suggestion,#ta-send{transition:none}.ta-typing i{animation:none}}
+</style>
+<div id="ta-shade" aria-hidden="true"></div>
+<section id="ta-shell" role="dialog" aria-modal="false" aria-label="مساعد TACOVA الذكي" data-no-i18n>
+ <header class="ta-top">
+  <div class="ta-brandmark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 7v5M17 12h14a9 9 0 0 1 9 9v11a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8V21a9 9 0 0 1 9-9Z" stroke="white" stroke-width="2.5"/><circle cx="18" cy="25" r="2.7" fill="#F4B64D"/><circle cx="30" cy="25" r="2.7" fill="#F4B64D"/><path d="M18 32q6 5 12 0" stroke="white" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="6" r="2" fill="#F4B64D"/></svg></div>
+  <div class="ta-brand"><strong>TACOVA Assistant</strong><small><i class="ta-live"></i><span id="ta-status">مساعدك لاختيار وجبتك</span></small></div>
+  <button class="ta-iconbtn" id="ta-reset" type="button" aria-label="محادثة جديدة" title="محادثة جديدة">↻</button>
+  <button class="ta-iconbtn" id="ta-call" type="button" aria-label="اتصل بالمطعم" title="اتصل بنا">☎</button>
+  <button class="ta-iconbtn" id="ta-close" type="button" aria-label="إغلاق">×</button>
+ </header>
+ <div class="ta-intro"><b>أهلاً بيك! 👋</b><p>نعاونك تلقى واش تشتهي، نقترح عليك حسب ميزانيتك ونوريك تفاصيل الأطباق.</p></div>
+ <main id="ta-thread" aria-live="polite"></main>
+ <div id="ta-cartbar"><span id="ta-carttext">السلة فارغة</span><button type="button" id="ta-cartgo">عرض السلة ←</button></div>
+ <nav class="ta-quick" id="ta-quick" aria-label="اقتراحات سريعة"></nav>
+ <form class="ta-compose" id="ta-form">
+  <textarea id="ta-input" rows="1" maxlength="600" autocomplete="off" enterkeyhint="send" placeholder="اكتب واش راك حاب..." aria-label="اكتب رسالتك"></textarea>
+  <button id="ta-send" type="submit" aria-label="إرسال"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.7 20.3 22 12 2.7 3.7l.1 6.5 13.8 1.8-13.8 1.8z"/></svg></button>
+ </form>
+ <div class="ta-footnote">Enter للإرسال · Shift + Enter لسطر جديد</div>
+</section>
+<button id="ta-launcher" type="button" aria-label="افتح مساعد TACOVA الذكي" aria-controls="ta-shell">
+ <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 7v5M17 12h14a9 9 0 0 1 9 9v11a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8V21a9 9 0 0 1 9-9Z" stroke="white" stroke-width="2.5"/><circle cx="18" cy="25" r="2.7" fill="#F4B64D"/><circle cx="30" cy="25" r="2.7" fill="#F4B64D"/><path d="M18 32q6 5 12 0" stroke="white" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="6" r="2" fill="#F4B64D"/></svg>
+</button>
+<script id="tacova-assistant-v2-script">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const shell=$('ta-shell'),shade=$('ta-shade'),thread=$('ta-thread'),field=$('ta-input'),send=$('ta-send'),launcher=$('ta-launcher');
+ if(!shell||!thread||!field||shell.dataset.ready)return;
+ shell.dataset.ready='1';
+ const CFG={apiKey:'AIzaSyBuZ3OkXS3d-lIztLPxh-XG3GZOmMO-YaI',projectId:'fivestars19-dc1a9',appId:'1:274764149558:web:a4ceefd96ad2c07d60f997',recaptchaKey:'6LdB90UuAAAAAM14PltQWzwvb7g8igt0MmL2K0zq',model:'gemini-3.8-flash',backup:'gemini-3.5-flash-lite',sdk:'https://www.gstatic.com/firebasejs/',sdkVersions:['13.4.0','12.19.0']};
+ const INFO={phone:'0552106947',address:'طانجة، سطيف — بالقرب من برج القرآن',hours:'من 10:00 صباحاً حتى 02:00 فجراً، والاثنين عطلة'};
+ const ENABLE_KEY='tacova_assistant_enabled_v1';
+ const debugOn=()=>{try{return /[?&]ta_debug=1/.test(location.search)||localStorage.getItem('ta_debug')==='1'}catch(x){return false}};
+ let sdkTask=null,history=[],busy=false,aiTurns=0;
+ const getMenu=()=>{const data=(typeof menuData!=='undefined'?menuData:window.menuData);return Array.isArray(data)?data.filter(x=>x&&x.id!=null&&x.name):[]};
+ const getCart=()=>{const data=(typeof cart!=='undefined'?cart:window.cart);return Array.isArray(data)?data:[]};
+ const money=n=>(typeof window.formatPrice==='function'?window.formatPrice(n):Number(n||0).toLocaleString('fr-DZ'))+' دج';
+ const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/[ً-ْـ]/g,'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).trim();
+ const status=()=>{try{const paused=(typeof ordersPaused!=='undefined'?ordersPaused:window.ordersPaused);return paused?'الطلبات متوقفة مؤقتاً':(typeof window.isOpenNow==='function'&&window.isOpenNow()?'مفتوح الآن':'مغلق الآن')}catch(e){return 'تواصل معنا لمعرفة الحالة'}};
+ const node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+ function isEnabled(){try{return localStorage.getItem(ENABLE_KEY)!=='0'}catch(e){return true}}
+ function syncToggleUI(){const on=isEnabled();document.querySelectorAll('[data-ta-toggle]').forEach(b=>{b.setAttribute('aria-checked',String(on));b.title=on?'تعطيل المساعد الذكي':'تفعيل المساعد الذكي'});document.querySelectorAll('[data-ta-state]').forEach(el=>el.textContent=on?'المساعد مفعّل':'المساعد معطّل');if(launcher){launcher.hidden=!on;if(!on)open(false)}}
+ function setEnabled(on){try{localStorage.setItem(ENABLE_KEY,on?'1':'0')}catch(e){}syncToggleUI();if(on){if(!thread.childElementCount)welcome()}else{history=[];}}
+ document.querySelectorAll('[data-ta-toggle]').forEach(b=>b.addEventListener('click',()=>setEnabled(!isEnabled())));
+ function scroll(){thread.scrollTop=thread.scrollHeight}
+ function bubble(text,who='bot'){const row=node('div','ta-row'+(who==='user'?' ta-user':''));if(who!=='user')row.append(node('div','ta-avatar','T'));row.append(node('div','ta-bubble',text));thread.append(row);scroll();return row.querySelector('.ta-bubble')}
+ function typing(){const b=bubble('');const d=node('span','ta-typing');for(let i=0;i<3;i++)d.append(node('i'));b.append(d);return b}
+ function cartSummary(){const c=getCart();return {count:c.reduce((s,x)=>s+(Number(x.quantity??x.qty)||0),0),total:c.reduce((s,x)=>s+(Number(x.price)||0)*(Number(x.quantity??x.qty)||0),0)}}
+ function updateCart(){const c=cartSummary(),bar=$('ta-cartbar');if(!bar)return;bar.classList.toggle('ta-visible',c.count>0);$('ta-carttext').textContent='🛒 '+c.count+' منتجات · '+money(c.total)}
+ function addItem(m,qty=1){if(typeof window.addToCart!=='function')return false;for(let i=0;i<qty;i++)window.addToCart(m.id);updateCart();return true}
+ function productCard(m){const row=node('article','ta-product'),url=String(m.imageUrl||m.image||'');if(url&&/^https?:\/\//i.test(url)){const img=node('img');img.loading='lazy';img.alt=m.name;img.src=url;img.onerror=()=>img.replaceWith(node('div','ta-emoji',m.emoji||'🍽️'));row.append(img)}else row.append(node('div','ta-emoji',m.emoji||'🍽️'));const info=node('div','ta-product-info');info.append(node('b','',m.name));if(m.desc||m.description)info.append(node('small','',m.desc||m.description));info.append(node('strong','',money(m.price)));const btn=node('button','ta-add','+');btn.type='button';btn.setAttribute('aria-label','أضف '+m.name+' للسلة');btn.onclick=()=>{if(addItem(m)){btn.textContent='✓';setTimeout(()=>btn.textContent='+',700)}};row.append(info,btn);return row}
+ function showProducts(items){if(!items||!items.length)return;const box=node('div','ta-products');items.slice(0,4).forEach(m=>box.append(productCard(m)));thread.append(box);scroll()}
+ function quick(items){const box=$('ta-quick');box.textContent='';(items&&items.length?items:['اقترحلي وجبة','أوقات العمل','كيفاش نطلب؟','اسألني أي سؤال']).slice(0,5).forEach(t=>{const b=node('button','',t);b.type='button';b.onclick=()=>ask(t);box.append(b)})}
+ function welcome(){history=[];thread.textContent='';bubble('مرحبا بيك في TACOVA! 👋\nنقدر نعاونك في اختيار الوجبات ومعلومات المطعم، وحتى نجاوبك على أسئلة عامة. اكتبلي واش حاب تعرف 😊');const box=node('div','ta-suggestions');[['🍔','اقترحلي وجبة'],['💰','عندي ميزانية محددة'],['👥','وجبة لزوج أشخاص'],['💬','اسألني أي سؤال']].forEach(([ic,t])=>{const b=node('button','ta-suggestion');b.append(node('span','',ic),document.createTextNode(t));b.onclick=()=>ask(t);box.append(b)});thread.append(box);quick();updateCart()}
+ function localAnswer(q,loose){
+  const t=norm(q).replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim(),menu=getMenu(),words=t?t.split(' ').length:0;
+  if(!t)return {reply:'',fact:false};
+  // رد محلي فقط على التحية/الشكر الخالصين (الرسالة كلها)
+  if(/^(السلام عليكم( و?رحمه الله( و?بركاته)?)?|سلام( عليكم)?|salam( alaykoum| alikoum| aleykoum)?|slm|bonjour|bonsoir|salut|hello|hi|hey|coucou|مرحبا|اهلا( وسهلا)?|صباح الخير|مساء الخير)$/.test(t))return {reply:'وعليكم السلام! نورت TACOVA 😊 واش راك حاب اليوم؟',fact:true};
+  if(/^(شكرا( جزيلا| بزاف)?|بارك الله فيك|merci( beaucoup)?|thanks|thank you|بصحه|تسلم|عيشك)$/.test(t))return {reply:'بالصحة والراحة! 😊 إذا تحتاج أي حاجة راني هنا.',fact:true};
+  // معلومات المطعم الصريحة: رسائل قصيرة فقط، وعبارات محددة (لا كلمات عامة مثل "ساع" أو "رقم" أو "مجموع")
+  if(words<=6){
+   if(/(اوقات|ساعات|مواعيد|وقت) ?(ال)?(عمل|دوام|فتح)|(^| )(مفتوح|مفتوحين|مفتحين|مغلق|مغلقين|ouvert|ouverts)( |$)|are you open|open now|تفتحو|تسدو|horaires?|opening hours/.test(t))return {reply:status()+'.\nأوقات العمل: '+INFO.hours,fact:true};
+   if(words<=5&&/(^| )(ال)?(توصيل|دليفري)( |$)|livraison|delivery/.test(t))return {reply:'تقدر تدير طلبك من الموقع: اختار الأطباق، زيدهم للسلة، ومن صفحة التوصيل كمّل معلوماتك. إذا حبيت تتأكد من منطقة التوصيل اتصل بينا على '+INFO.phone+'.',fact:true};
+   if(/(^| )(عنوانكم|عنوان المطعم|عنوانك|وينكم)( |$)|^(ال)?عنوان$|وين (تقعدو|تقعد|راكم|المطعم|تتواجدو)|adresse|where are you|your address|مكانكم|بلاصتكم/.test(t))return {reply:'العنوان: '+INFO.address,fact:true};
+   if(/رقم (ال)?(هاتف|تلفون|جوال|مطعم|اتصال)|(^| )(هاتفكم|رقمكم|رقمك)( |$)|^(ال)?هاتف$|numero (de )?(telephone|tel)|phone number|^contact$/.test(t))return {reply:'تقدر تتصل بالمطعم على '+INFO.phone+'.',fact:true};
+   if(/(^| )سلتي( |$)|panier|my cart|cart total|(مجموع|total|كم) (سلتي|السله|الطلب|الطلبيه)|السله (تاعي|تاعك|فيها|فارغه|متاعي)/.test(t)){const c=cartSummary();return {reply:c.count?'السلة فيها '+c.count+' منتجات، والمجموع '+money(c.total)+'.':'السلة تاعك مازال فارغة.',fact:true}}
   }
-  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
-  function sum(list) { return list.reduce(function (s, m) { return s + Number(m.price) * (m.quantity || 1); }, 0); }
-  function money(n) { return formatPrice(n) + ' دج'; }
-  function byId(id) { return menu().find(function (m) { return String(m.id) === String(id); }); }
-  function lineOf(id) { return cart.find(function (c) { return String(c.id) === String(id); }); }
-
-  /* ---------- الواجهة ---------- */
-  function down() { log.scrollTop = log.scrollHeight; }
-  function say(text, me) {
-    var d = el('div', 'tai-msg' + (me ? ' me' : ''), text); // textContent: لا يُنفَّذ أي HTML
-    d.dir = 'auto'; log.appendChild(d); down(); return d;
+  // البحث بالأسماء والميزانية: يُستعمل فقط كاحتياط عندما يتعذر الاتصال بالذكاء الاصطناعي،
+  // حتى لا يخطف الأسئلة العامة التي يجب أن يجيب عنها النموذج
+  if(loose){
+   const found=menu.filter(m=>t.includes(norm(m.name))||norm(m.name).split(/\s+/).some(w=>w.length>3&&t.includes(w)));
+   if(found.length)return {reply:'لقيتلك هاذ الأطباق في القائمة:',items:found.slice(0,4),fact:true};
+   const budget=Number((t.match(/\b\d{3,5}\b/)||[])[0]||0);
+   if(budget&&/(دج|دينار|ميزاني|عندي|بحدود|budget)/.test(t)){const picks=menu.filter(m=>Number(m.price)<=budget).sort((a,b)=>Number(b.price)-Number(a.price)).slice(0,4);return picks.length?{reply:'هاذي اقتراحات في حدود '+money(budget)+':',items:picks,fact:true}:{reply:'ما لقيتش طبق في القائمة بسعر أقل من '+money(budget)+'.',fact:true}}
   }
-  function refresh() {
-    log.querySelectorAll('.tai-item').forEach(function (row) {
-      var line = lineOf(row.dataset.id), n = line ? line.quantity : 0;
-      row.querySelector('.tai-qty b').textContent = n || '';
-      row.querySelector('.tai-minus').classList.toggle('zero', !n);
-    });
-    var count = cart.reduce(function (s, c) { return s + c.quantity; }, 0);
-    $('taiCart').classList.toggle('show', count > 0);
-    $('taiCartText').textContent = '🛒 ' + count + ' في السلة — ' + money(sum(cart));
-  }
-  function card(m) {
-    var row = el('div', 'tai-item'), pic = el('div', 'tai-pic', m.emoji || '🍽️'), info = el('div', 'tai-info'), qty = el('div', 'tai-qty');
-    row.dataset.id = m.id;
-    var url = safeImageUrl(m.imageUrl || m.image);
-    if (url) { var img = new Image(); img.alt = ''; img.onload = function () { pic.textContent = ''; pic.appendChild(img); }; img.src = url; }
-    info.appendChild(el('b', '', m.name));
-    if (m.desc) info.appendChild(el('small', '', m.desc));
-    info.appendChild(el('em', '', money(m.price)));
-    var minus = el('button', 'tai-minus zero', '−'), plus = el('button', '', '+');
-    minus.type = plus.type = 'button'; minus.setAttribute('aria-label', 'إنقاص'); plus.setAttribute('aria-label', 'أضف للسلة');
-    plus.onclick = function () { window.addToCart(m.id, plus); refresh(); };
-    minus.onclick = function () {
-      var line = lineOf(m.id); if (!line) return;
-      if (--line.quantity <= 0) cart = cart.filter(function (c) { return c !== line; });
-      updateCartUI(); refresh();
-    };
-    qty.appendChild(minus); qty.appendChild(el('b')); qty.appendChild(plus);
-    row.appendChild(pic); row.appendChild(info); row.appendChild(qty);
-    return row;
-  }
-  function chips(list) {
-    var box = $('taiChips'); box.textContent = '';
-    if (!list || !list.length) {
-      var cats = menu().map(function (m) { return m.category; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
-      list = ['اقترح لي'].concat(cats, ['أوقات العمل', 'التوصيل', 'العنوان']);
-    }
-    list.forEach(function (t) {
-      var b = el('button', '', t); b.type = 'button'; b.onclick = function () { ask(t); }; box.appendChild(b);
-    });
-    box.scrollLeft = 0;
-  }
-  function welcome() {
-    log.textContent = ''; history = []; last = [];
-    say('مرحباً 👋 أنا مساعد TACOVA.\nنعاونك تختار، نحسبلك الميزانية ونزيدلك للسلة. واش تحب؟');
-    var grid = el('div', 'tai-start');
-    [['✨', 'اقترح لي وجبة'], ['💰', 'عندي 1500 دج'], ['👥', 'وجبة لزوج أشخاص'], ['🛵', 'كيفاش نطلب التوصيل؟']].forEach(function (a) {
-      var b = el('button'); b.type = 'button'; b.appendChild(el('span', '', a[0])); b.appendChild(document.createTextNode(a[1])); b.onclick = function () { ask(a[1]); }; grid.appendChild(b);
-    });
-    log.appendChild(grid); chips(); log.scrollTop = 0;
-  }
-
-  /* ---------- الفهم البسيط (دون اتصال) ---------- */
-  function norm(s) {
-    return String(s).toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
-      .replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; }).replace(/([^0-9])\1{2,}/g, '$1');
-  }
-  function split(t) { return t.split(/[^a-z0-9À-ɏء-ي]+/).filter(Boolean).map(function (w) { return w.replace(/^(و|ب|ف)?ال/, ''); }); }
-  function near(a, b) { // يتسامح مع خطأ إملائي واحد في الكلمات الطويلة
-    if (a === b) return true;
-    if (a.length < 4 || b.length < 4 || Math.abs(a.length - b.length) > 1) return false;
-    var i = 0; while (i < a.length && a[i] === b[i]) i++;
-    return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
-  }
-  var SYN = ['بيتزا بيتزه pizza pizzas bitza', 'طاكوس تاكوس طاكو tacos taco', 'برغر برقر بورغر همبرغر burger hamburger', 'مشروب مشروبات عصير قازوز boisson drink jus', 'دجاج جاج poulet chicken djaj', 'لحم viande lham', 'جبن فرماج fromage cheese', 'بطاطا فريت frites', 'حلو تحليه ديسير dessert', 'ساندويتش sandwich'].map(function (g) { return split(norm(g)); });
-  var WORDS = {
-    hours: 'وقت اوقات ساعه ساعات وقتاش مفتوح مفتوحين محلول تفتح تفتحو تحلو تغلق تغلقو تبلعو مغلق عطله horaire horaires ouvert ferme waktach',
-    address: 'عنوان عنوانكم وين فين وينكم اين موقع موقعكم مكان بلاصه adresse address win',
-    phone: 'هاتف تلفون تيليفون رقم رقمكم نتصل اتصال tel telephone phone numero',
-    delivery: 'توصيل توصلو توصلوا دليفري livraison livrer delivery',
-    hello: 'سلام السلام سلامو اهلا مرحبا صباح مساء bonjour bonsoir salut salam hello cc',
-    thanks: 'شكرا مرسي يعطيك صحيت صحا merci thanks',
-    suggest: 'اقترح تنصح تنصحني ناكل ناكلو جوعان جيعان وجبه عرض ماكله conseil propose faim nakol',
-    cheap: 'ارخص رخيص رخيصه cher',
-    pricey: 'اغلي',
-    cartq: 'سله سلتي مجموع total panier'
-  };
-  Object.keys(WORDS).forEach(function (k) { WORDS[k] = split(norm(WORDS[k])); });
-  var STOP = split(norm('كاين كاينه عندكم نحب حاب حابه واش شحال نتاع تاع سعر ثمن prix chhal wach kayen اقترح لي'));
-  var DRINK = /مشروب|عصير|boisson|drink|jus|ماء/;
-
-  function find(words, list) {
-    var keys = words.filter(function (w) { return w.length > 2 && STOP.indexOf(w) < 0 && !/^\d+$/.test(w); });
-    SYN.forEach(function (g) { if (keys.some(function (k) { return g.some(function (x) { return near(k, x); }); })) keys = keys.concat(g); });
-    if (!keys.length) return [];
-    return list.map(function (m) {
-      var name = split(norm(m.name)), all = name.concat(split(norm(m.category + ' ' + (m.desc || ''))));
-      var score = 0;
-      keys.forEach(function (k) { if (name.some(function (w) { return near(w, k); })) score += 3; else if (all.some(function (w) { return near(w, k); })) score += 1; });
-      return { m: m, score: score };
-    }).filter(function (x) { return x.score; }).sort(function (a, b) { return b.score - a.score; }).map(function (x) { return x.m; });
-  }
-  function people(t, words) {
-    var map = { 'زوج': 2, 'شخصين': 2, 'اثنين': 2, 'ثلاثه': 3, 'تلاته': 3, 'ربعه': 4, 'اربعه': 4, 'خمسه': 5 };
-    for (var i = 0; i < words.length; i++) { var w = words[i].replace(/^ل(ل)?/, ''); if (map[w]) return map[w]; }
-    var m = t.match(/(\d{1,2})\s*(اشخاص|شخص|ناس|personnes|pers)/) || t.match(/(?:نحنا|حنا|احنا)\s+(\d{1,2})(?!\d)/); return m ? Math.min(10, Number(m[1])) : 0;
-  }
-  // وجبة لعدة أشخاص: طبق لكل شخص دون تجاوز الميزانية
-  function meal(list, n, budget) {
-    var mains = list.filter(function (m) { return !DRINK.test(norm(m.category)); });
-    if (!mains.length) mains = list;
-    var sorted = mains.slice().sort(function (a, b) { return b.price - a.price; }), picks = [], left = budget || Infinity;
-    for (var i = 0; i < n; i++) {
-      var share = left / (n - i);
-      var fits = sorted.filter(function (m) { return m.price <= share; });
-      if (!fits.length) return null;
-      var pick = fits.find(function (m) { return !picks.some(function (p) { return p.category === m.category; }); }) || fits[0];
-      picks.push(pick); left -= pick.price;
-    }
-    return picks;
-  }
-  function basic(q) {
-    var t = norm(q), words = split(t), list = menu();
-    var has = function (k) { return words.some(function (w) { return WORDS[k].indexOf(w) > -1; }); };
-    var short = words.length < 6;
-    if (has('hours')) return { fact: short, reply: status() + '.\nنعمل من 10:00 صباحاً إلى 02:00 فجراً، وعطلتنا يوم الاثنين.' };
-    if (has('delivery')) return { fact: short, reply: 'التوصيل داخل سطيف 🛵\n1. أضف الأطباق للسلة\n2. من صفحة التوصيل حدد موقعك\n3. اكتب اسمك وهاتفك وأكد الطلب' };
-    if (has('address')) return { fact: short, reply: 'تجدنا في: ' + INFO.address };
-    if (has('phone')) return { fact: short, reply: 'رقم المطعم: ' + INFO.phone };
-    if (has('thanks') && short) return { fact: true, reply: 'العفو، وصحّة فطورك 😋' };
-    if (has('cartq')) return { fact: true, reply: cart.length ? 'في سلتك:\n' + cart.map(function (c) { return c.quantity + ' × ' + c.name; }).join('\n') + '\nالمجموع: ' + money(sum(cart)) : 'سلتك فارغة.' };
-    var found = find(words, list), n = people(t, words), budget = Number((t.match(/\d{3,5}/) || [])[0]) || 0;
-    if (has('hello') && short && !found.length && !budget && !n) return { fact: true, reply: 'وعليكم السلام 👋 واش تحب تاكل اليوم؟ قل لي الميزانية، عدد الأشخاص أو النوع.' };
-    if (!list.length) return { reply: 'القائمة غير متاحة الآن. اتصل بنا: ' + INFO.phone };
-    var pool = found.length ? found : list;
-    if (has('cheap') || has('pricey')) {
-      var dir = has('cheap') ? 1 : -1;
-      return { reply: dir > 0 ? 'هذه الأرخص:' : 'هذه الأغلى:', items: pool.slice().sort(function (a, b) { return dir * (a.price - b.price); }).slice(0, 3) };
-    }
-    if (n) {
-      var picks = meal(pool, n, budget);
-      if (!picks) return { reply: 'الميزانية لا تكفي لـ' + n + ' أشخاص من هذه الأطباق.' };
-      var uniq = picks.filter(function (m, i) { return picks.indexOf(m) === i; });
-      var detail = uniq.map(function (m) { return picks.filter(function (p) { return p === m; }).length + ' × ' + m.name; }).join('\n');
-      return { reply: 'اقتراح لـ' + n + ' أشخاص:\n' + detail + '\nالمجموع ' + money(sum(picks)), items: uniq };
-    }
-    if (budget) {
-      var ok = pool.filter(function (m) { return m.price <= budget; }).sort(function (a, b) { return b.price - a.price; });
-      return ok.length ? { reply: 'في حدود ' + money(budget) + ' أنصحك بـ:', items: ok.slice(0, 4) } : { reply: 'ما لقيتش طبق بهذا السعر.' };
-    }
-    if (found.length) return { reply: 'هذا ما عندنا:', items: found.slice(0, 6) };
-    var seen = {}, mix = list.filter(function (m) { return seen[m.category] ? false : (seen[m.category] = true); }).slice(0, 4);
-    if (has('suggest')) return { reply: 'هذه اقتراحات من أقسام مختلفة، واش تميل ليه؟', items: mix };
-    return { reply: 'ما فهمتش مليح 🙏 اكتب اسم طبق، ميزانيتك أو عدد الأشخاص. أو اتصل بنا: ' + INFO.phone };
-  }
-
-  /* ---------- الذكاء الاصطناعي: Firebase AI Logic + Gemini ---------- */
-  function enabled() { return CFG.apiKey && CFG.projectId && CFG.appId && CFG.recaptchaKey; }
-  function loadSdk() {
-    if (!sdkPromise) sdkPromise = Promise.all(['firebase-app.js', 'firebase-app-check.js', 'firebase-ai.js'].map(function (f) { return import(CFG.sdk + f); })).then(function (m) {
-      var app = m[0].initializeApp({ apiKey: CFG.apiKey, projectId: CFG.projectId, appId: CFG.appId }, 'tacova-ai');
-      m[1].initializeAppCheck(app, { provider: new m[1].ReCaptchaEnterpriseProvider(CFG.recaptchaKey), isTokenAutoRefreshEnabled: true });
-      return { sdk: m[2], ai: m[2].getAI(app, { backend: new m[2].GoogleAIBackend() }) };
-    }).catch(function (e) { sdkPromise = null; throw e; });
-    return sdkPromise;
-  }
-  function instructions() {
-    var lines = menu().map(function (m) { return [m.id, m.category, m.name, m.price + ' دج', m.desc || '', m.badge || ''].join(' | '); });
-    var mine = cart.map(function (c) { return c.quantity + 'x ' + c.name + ' (' + c.price + ' دج)'; }).join('، ');
-    return [
-      'أنت "مساعد TACOVA"، نادل رقمي ذكي ولطيف في مطعم TACOVA 19 للبيتزا والطاكوس والبرغر في سطيف.',
-      '',
-      '# فهم الزبون',
-      '- الزبائن يكتبون بالدارجة الجزائرية (بالعربية أو اللاتينية مثل: wach kayen, chhal) أو العربية أو الفرنسية، مع أخطاء إملائية. افهم القصد ورد بنفس اللغة.',
-      '- "كاين" تعني هل يوجد، "شحال" تعني كم، "زوج" تعني اثنين، "حاجة" تعني شيء.',
-      '- استعمل سياق المحادثة: "الثانية"، "نفسها"، "أرخص منها" تعود على آخر ما اقترحته.',
-      '- الأسعار بالدينار. بعض الجزائريين يتكلمون بالسنتيم (مثلاً "مية ألف" = 1000 دج)، فإن التبس المبلغ فاسأل.',
-      '',
-      '# طريقة الرد',
-      '- من 1 إلى 3 جمل قصيرة وطبيعية، ورمز تعبيري واحد على الأكثر. بلا Markdown.',
-      '- أجب عن السؤال أولاً. إن كان مبهماً فاقترح ثم اسأل سؤالاً واحداً.',
-      '- مع الميزانية أو عدد الأشخاص: ركّب وجبة لا يتجاوز مجموعها الميزانية، واحسب المجموع بدقة واذكره.',
-      '',
-      '# حقول الرد',
-      '- reply: نص الرد، دون معرّفات.',
-      '- ids: معرّفات الأطباق التي تتحدث عنها (6 على الأكثر) لتظهر للزبون بطاقاتها.',
-      '- add: املأها فقط إن طلب الزبون صراحة الإضافة إلى السلة (مثل: زيدلي 2 طاكوس) وكان الطبق محدداً دون لبس. وإلا اتركها فارغة واسأله.',
-      '- next: من 2 إلى 3 أسئلة أو ردود قصيرة قد يريد الزبون إرسالها بعد ذلك.',
-      '',
-      '# حدود صارمة',
-      '- اعتمد على المعلومات أدناه فقط. لا تخترع أطباقاً أو أسعاراً أو أحجاماً أو عروضاً أو مكوّنات أو رسوم توصيل أو مدة توصيل أو طرق دفع.',
-      '- إن لم تعرف، أو كان السؤال عن حساسية غذائية أو شكوى أو طلب سابق، فقل ذلك وأعط رقم المطعم.',
-      '- لا تستطيع إرسال الطلب. الزبون يؤكده بنفسه من صفحة التوصيل بعد تحديد موقعه واسمه وهاتفه. التوصيل داخل سطيف.',
-      '- موضوع لا علاقة له بالمطعم: اعتذر بلطف وارجع للأكل.',
-      '',
-      '# معلومات المطعم',
-      'الهاتف: ' + INFO.phone,
-      'العنوان: ' + INFO.address,
-      'أوقات العمل: من 10:00 صباحاً إلى 02:00 فجراً، والاثنين عطلة.',
-      'الحالة الآن: ' + status(),
-      'سلة الزبون الآن: ' + (mine || 'فارغة'),
-      '',
-      '# القائمة (المعرّف | القسم | الاسم | السعر | الوصف | الشارة)',
-      lines.join('\n') || 'غير متاحة الآن'
-    ].join('\n');
-  }
-  function callModel(q, name) {
-    return loadSdk().then(function (f) {
-      var S = f.sdk.Schema;
-      var model = f.sdk.getGenerativeModel(f.ai, {
-        model: name,
-        systemInstruction: instructions(),
-        generationConfig: { temperature: 0.5, maxOutputTokens: 4096, responseMimeType: 'application/json',
-          responseSchema: S.object({ properties: { reply: S.string(), ids: S.array({ items: S.string() }), add: S.array({ items: S.object({ properties: { id: S.string(), qty: S.integer() } }) }), next: S.array({ items: S.string() }) } }) }
-      });
-      var turn = { role: 'user', parts: [{ text: q }] };
-      return model.generateContent({ contents: history.concat(turn) }).then(function (res) { return { turn: turn, data: JSON.parse(res.response.text()) }; });
-    });
-  }
-  // لا ننتظر الاتصال إلى ما لا نهاية
-  function limit(p, ms) {
-    return new Promise(function (ok, no) {
-      var t = setTimeout(function () { no(new Error('انتهت مهلة الاتصال بالذكاء الاصطناعي')); }, ms);
-      p.then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); no(e); });
-    });
-  }
-  function smart(q) {
-    return limit(callModel(q, CFG.model).catch(function () { return callModel(q, CFG.backup); }), 25000).then(function (r) {
-      var data = r.data;
-      history = history.concat(r.turn, { role: 'model', parts: [{ text: JSON.stringify(data) }] }).slice(-12);
-      var added = (data.add || []).map(function (a) { return { m: byId(a.id), qty: Math.max(1, Math.min(10, Math.round(a.qty) || 1)) }; }).filter(function (a) { return a.m; });
-      var ids = (data.ids || []).concat(added.map(function (a) { return String(a.m.id); }));
-      var items = ids.filter(function (id, i) { return ids.indexOf(id) === i; }).map(byId).filter(Boolean).slice(0, 6);
-      return { reply: String(data.reply || '').replace(/\*\*|__|^#+\s*/gm, ''), items: items, add: added, next: (data.next || []).slice(0, 3) };
-    });
-  }
-
-  function ask(q) {
-    q = q.trim();
-    if (!q || busy) return;
-    var grid = log.querySelector('.tai-start'); if (grid) grid.remove();
-    say(q, true); input.value = '';
-    if (q === 'تشخيص') { // لصاحب الموقع: يُظهر هل الذكاء الاصطناعي متصل
-      var box = say('أفحص الاتصال...');
-      limit(callModel('سلام', CFG.model), 25000).then(function () { box.textContent = 'الذكاء الاصطناعي يعمل ✅'; })
-        .catch(function (e) { box.textContent = 'خطأ: ' + (e && e.code || '') + ' ' + (e && e.message || e); });
-      return;
-    }
-    busy = send.disabled = true;
-    var wait = say(''), dots = el('span', 'tai-dots');
-    for (var i = 0; i < 3; i++) dots.appendChild(el('i'));
-    wait.appendChild(dots); down();
-    var local = basic(q);
-    var useAi = !local.fact && enabled() && asked < MAX_QUESTIONS;
-    if (useAi) asked++;
-    (useAi ? smart(q) : Promise.resolve(local))
-      .catch(function (e) {
-        console.warn('المساعد:', e);
-        if (/taidebug/.test(location.search)) say('خطأ: ' + (e && e.message || e));
-        return local;
-      })
-      .then(function (r) {
-        wait.textContent = r.reply;
-        (r.add || []).forEach(function (a) { for (var k = 0; k < a.qty; k++) window.addToCart(a.m.id); });
-        (r.items || []).forEach(function (m) { log.appendChild(card(m)); });
-        refresh(); chips(r.next);
-        busy = send.disabled = false;
-        // اعرض بداية الرد لا نهايته
-        log.scrollTop = wait.offsetTop - log.offsetTop - 60;
-      });
-  }
-
-  /* ---------- الفتح والإغلاق ---------- */
-  var phone = window.matchMedia('(max-width: 768px)');
-  function place() { // ضع الزر فوق الشريط السفلي حسب ارتفاعه الفعلي
-    var nav = $('mobileBottomNav'), r = nav && nav.getBoundingClientRect();
-    if (r && r.height && r.top < window.innerHeight) document.documentElement.style.setProperty('--tai-bottom', Math.round(window.innerHeight - r.top + 22) + 'px');
-  }
-  function fit() { // ابقَ فوق لوحة المفاتيح
-    var v = window.visualViewport; if (!v) return;
-    var kb = Math.max(0, window.innerHeight - v.height - v.offsetTop);
-    panel.style.setProperty('--tai-kb', kb + 'px');
-    panel.style.setProperty('--tai-h', Math.round(v.height * (kb > 80 ? .98 : .88)) + 'px');
-  }
-  window.addEventListener('load', function () { setTimeout(place, 600); });
-  window.addEventListener('resize', place);
-  if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
-  function toggle(open) {
-    if (open) {
-      place(); fit(); $('taiStatus').textContent = status();
-      if (!log.childElementCount) welcome();
-      refresh();
-    }
-    panel.classList.toggle('open', open); veil.classList.toggle('open', open);
-    if (open && !phone.matches) input.focus();
-  }
-  $('taiFab').onclick = function () { toggle(!panel.classList.contains('open')); };
-  $('taiClose').onclick = veil.onclick = function () { toggle(false); };
-  $('taiNew').onclick = function () { if (!busy) welcome(); };
-  $('taiGo').onclick = function (e) { e.stopPropagation(); toggle(false); openCart(); };
-  $('taiForm').onsubmit = function (e) { e.preventDefault(); ask(input.value); };
-  // النقر داخل النافذة لا يصل إلى مستمعي الصفحة
-  [panel, veil].forEach(function (box) {
-    box.addEventListener('click', function (e) { e.stopPropagation(); });
-    ['touchstart', 'touchmove', 'touchend', 'wheel'].forEach(function (n) { box.addEventListener(n, function (e) { e.stopPropagation(); }, { passive: true }); });
-  });
-  panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle(false); e.stopPropagation(); });
+  return {reply:'',fact:false}
+ }
+ function enabled(){return !!(CFG.apiKey&&CFG.projectId&&CFG.appId&&CFG.recaptchaKey)}
+ function loadAI(){if(!sdkTask)sdkTask=(async()=>{const errs=[];for(const v of CFG.sdkVersions){try{const mods=await Promise.all(['firebase-app.js','firebase-app-check.js','firebase-ai.js'].map(f=>import(CFG.sdk+v+'/'+f)));let app;try{app=mods[0].getApp('tacova-assistant-v2')}catch(e){app=mods[0].initializeApp({apiKey:CFG.apiKey,projectId:CFG.projectId,appId:CFG.appId},'tacova-assistant-v2')}try{mods[1].initializeAppCheck(app,{provider:new mods[1].ReCaptchaEnterpriseProvider(CFG.recaptchaKey),isTokenAutoRefreshEnabled:true})}catch(e){console.info('App Check already initialized')}return {sdk:mods[2],ai:mods[2].getAI(app,{backend:new mods[2].GoogleAIBackend()})}}catch(e){errs.push(v+': '+((e&&e.message)||e));console.warn('TACOVA assistant: Firebase SDK '+v+' failed to load',e)}}throw new Error('SDK load failed ['+errs.join(' | ')+']')})().catch(e=>{sdkTask=null;throw e});return sdkTask}
+ function systemPrompt(){const rows=getMenu().map(m=>({id:String(m.id),category:m.category||'',name:m.name,price:Number(m.price),description:m.desc||m.description||''}));const c=getCart().map(x=>({name:x.name,quantity:x.quantity??x.qty,price:x.price}));return `أنت مساعد محادثة ذكي ومفيد مدمج في موقع TACOVA 19 بمدينة سطيف. مهمتك الأساسية خدمة زوار الموقع، لكن لا تقتصر على المطعم: أجب أيضاً عن الأسئلة العامة في الدراسة والعلوم والتقنية والرياضة واللغة والثقافة والحياة اليومية والكتابة والحساب وغيرها، بنفس جودة مساعد عام.\nاللغة والأسلوب: افهم الدارجة الجزائرية المكتوبة بالعربية أو بالحروف اللاتينية، والعربية الفصحى والفرنسية والإنجليزية. أجب بلغة المستخدم؛ إذا كتب بالدارجة أجب بدارجة جزائرية طبيعية وواضحة، ودوداً ومباشراً ومن دون مبالغة أو تكرار التحية. نظّم الإجابات الطويلة بعناوين ونقاط وأمثلة. اسأل سؤال توضيح واحد فقط إذا كانت المعلومة الناقصة تمنع إجابة صحيحة. تابع سياق المحادثة ولا تطلب إعادة معلومات سبق ذكرها.\nالموثوقية: أجب عن المعرفة العامة التي تعرفها، وصرّح بعدم اليقين عند الحاجة. لا تدّعِ أنك بحثت في الإنترنت أو تملك معلومات لحظية. إذا كان السؤال عن معلومة حديثة جداً فنبّه أنها قد تحتاج تحققاً. لا تختلق حقائق تخص TACOVA. معلومات المطعم فقط: الهاتف ${INFO.phone}؛ العنوان ${INFO.address}؛ ساعات العمل ${INFO.hours}؛ الحالة الآن ${status()}. لا تخمّن رسوم التوصيل أو مناطق التغطية أو مكونات الأطباق أو الحساسية أو العروض؛ عند عدم توفر معلومة وجّه الزبون للاتصال بالمطعم.\nالقائمة المتاحة (المعرف والسعر والوصف كما هي في الموقع): ${JSON.stringify(rows)}. سلة المستخدم الحالية: ${JSON.stringify(c)}.\nقواعد السلة: لا تضف أي شيء إلا بطلب صريح وواضح من المستخدم؛ إذا كان قصده اقتراحاً فقط فلا تضف. لا تؤكد الطلب ولا تدّعي إتمام الدفع.\nأعد JSON صالحاً فقط بهذا الشكل: {"reply":"الجواب الكامل للمستخدم","ids":["معرفات الأطباق المقترحة"],"add":[{"id":"معرف","qty":1}],"next":["اقتراح متابعة اختياري"]}. اترك ids وadd وnext مصفوفات فارغة عند عدم الحاجة. لا تضع إلا معرفات حقيقية من القائمة، وبحد أقصى 4 أطباق و2 اقتراح متابعة. لا تضع أي نص خارج JSON.`}
+ async function askAI(q){const f=await loadAI(),S=f.sdk.Schema,turn={role:'user',parts:[{text:q}]};const schema=S.object({properties:{reply:S.string(),ids:S.array({items:S.string()}),add:S.array({items:S.object({properties:{id:S.string(),qty:S.integer()}})}),next:S.array({items:S.string()})}});async function run(modelName){const model=f.sdk.getGenerativeModel(f.ai,{model:modelName,systemInstruction:systemPrompt(),generationConfig:{temperature:.5,maxOutputTokens:8192,responseMimeType:'application/json',responseSchema:schema}});const result=await model.generateContent({contents:history.concat(turn)});let raw=String(result.response.text()||'').trim();if(!raw)throw new Error('empty response');try{return JSON.parse(raw)}catch(e){const match=raw.match(/\{[\s\S]*\}/);if(match){try{return JSON.parse(match[0])}catch(e2){}}if(raw[0]!=='{')return {reply:raw,ids:[],add:[],next:[]};throw e}}let data;try{data=await run(CFG.model)}catch(primaryError){data=await run(CFG.backup)}history=history.concat(turn,{role:'model',parts:[{text:JSON.stringify(data)}]}).slice(-16);const menu=getMenu(),items=(data.ids||[]).map(id=>menu.find(m=>String(m.id)===String(id))).filter(Boolean);const adds=(data.add||[]).map(a=>({m:menu.find(m=>String(m.id)===String(a.id)),qty:Math.max(1,Math.min(10,Number(a.qty)||1))})).filter(a=>a.m);return {reply:String(data.reply||'نقدر نعاونك، وضّحلي أكثر واش تقصد.'),items,adds,next:(data.next||[]).filter(x=>typeof x==='string').slice(0,3)}}
+ async function ask(q){
+  q=String(q||'').trim();if(!q||busy||!isEnabled())return;
+  const suggestions=thread.querySelector('.ta-suggestions');if(suggestions)suggestions.remove();
+  bubble(q,'user');field.value='';resize();busy=true;send.disabled=true;const wait=typing();let result,dbgMsg='';
+  try{
+   const local=localAnswer(q,false);
+   if(local.fact){result=local;}
+   else if(!enabled()){const fb=localAnswer(q,true);result=fb.fact?fb:{reply:'المساعد الذكي غير متصل حالياً. نقدر نعطيك معلومات المطعم الأساسية، أو تواصل معانا على '+INFO.phone+'.'};}
+   else{
+    try{result=await Promise.race([askAI(q),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),25000))]);}
+    catch(e){console.warn('TACOVA assistant error',e);if(debugOn())dbgMsg='\n\n[debug] '+String((e&&e.message)||e).slice(0,400);const fb=localAnswer(q,true);result=fb.fact?fb:{reply:'صار خلل مؤقت في الاتصال بالمساعد. جرّب بعد لحظات، أو عاود صياغة السؤال. إذا كان طلبك يخص المطعم تقدر تتصل بينا على '+INFO.phone+'.'};}
+   }
+  }finally{busy=false;send.disabled=false;}
+  if(dbgMsg)result.reply=(result.reply||'')+dbgMsg;
+  wait.textContent=result.reply||'كيف نقدر نعاونك؟';
+  if(result.adds)result.adds.forEach(a=>addItem(a.m,a.qty));
+  showProducts(result.items||[]);quick(result.next);updateCart();scroll();
+ }
+ function resize(){field.style.height='auto';field.style.height=Math.min(field.scrollHeight,116)+'px';field.style.overflowY=field.scrollHeight>116?'auto':'hidden'}
+ function open(on){shell.classList.toggle('ta-open',on);shade.classList.toggle('ta-open',on);if(on){if(!thread.childElementCount)welcome();updateCart();fitViewport();if(innerWidth>768)field.focus()}else field.blur()}
+ function fitViewport(){const v=window.visualViewport;if(!v)return;const kb=Math.max(0,innerHeight-v.height-v.offsetTop);shell.style.setProperty('--ta-kb',kb+'px');shell.style.setProperty('--ta-vh',Math.round(v.height*(kb>80?.98:.9))+'px');shell.classList.toggle('ta-keyboard',kb>80)}
+ if(launcher)launcher.onclick=()=>open(!shell.classList.contains('ta-open'));$('ta-close').onclick=()=>open(false);shade.onclick=()=>open(false);$('ta-reset').onclick=()=>{if(!busy)welcome()};$('ta-call').onclick=()=>location.href='tel:'+INFO.phone;$('ta-cartgo').onclick=()=>{open(false);if(typeof window.openCart==='function')window.openCart()};
+ $('ta-form').addEventListener('submit',e=>{e.preventDefault();ask(field.value)});field.addEventListener('input',resize);field.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(field.value.trim()&&!busy)$('ta-form').requestSubmit()}});if(window.visualViewport)window.visualViewport.addEventListener('resize',fitViewport);
+ window.addEventListener('resize',()=>{if(innerWidth>768){shell.classList.remove('ta-keyboard');shell.style.removeProperty('--ta-kb')}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shell.classList.contains('ta-open'))open(false)});
+ [shell,shade].forEach(x=>['click','touchstart','touchmove','wheel'].forEach(n=>x.addEventListener(n,e=>e.stopPropagation(),{passive:true})));
+ quick();resize();syncToggleUI();
 })();
 </script>
 </body>
